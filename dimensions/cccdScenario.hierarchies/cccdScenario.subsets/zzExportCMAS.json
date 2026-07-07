@@ -1,0 +1,10 @@
+{
+	"@type":"Subset",
+	"Name":"zzExportCMAS",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('cccdScenario')/Hierarchies('cccdScenario')/Elements('Forecast')"
+		}
+	]
+}

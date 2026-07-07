@@ -1,0 +1,16 @@
+{
+	"@type":"Subset",
+	"Name":"zzAll_Roots",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('cccdAccount')/Hierarchies('cccdAccount')/Elements('Net Income')"
+		},
+		{
+			"@id":"Dimensions('cccdAccount')/Hierarchies('cccdAccount')/Elements('Net Income Alt Hier')"
+		},
+		{
+			"@id":"Dimensions('cccdAccount')/Hierarchies('cccdAccount')/Elements('Net Income Global Submission')"
+		}
+	]
+}

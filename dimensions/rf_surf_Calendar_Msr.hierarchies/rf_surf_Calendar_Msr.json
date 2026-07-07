@@ -1,0 +1,12 @@
+{
+	"@type":"Hierarchy",
+	"Name":"rf_surf_Calendar_Msr",
+	"Elements":
+	[
+		{
+			"Name":"Calendar_ID",
+			"Type":"String"
+		}
+	],
+	"Subsets@Code.links":[]
+}

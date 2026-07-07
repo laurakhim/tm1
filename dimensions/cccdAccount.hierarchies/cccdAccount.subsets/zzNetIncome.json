@@ -1,0 +1,5 @@
+{
+	"@type":"Subset",
+	"Name":"zzNetIncome",
+	"Expression":"{TM1DRILLDOWNMEMBER( {TM1FILTERBYPATTERN( {TM1SUBSETALL( [cccdAccount] )}, \"net income\")}, ALL, RECURSIVE )}"
+}

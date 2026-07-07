@@ -1,0 +1,10 @@
+{
+	"@type":"Subset",
+	"Name":"zzAlloc",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('cccdScenario')/Hierarchies('cccdScenario')/Elements('Actuals')"
+		}
+	]
+}

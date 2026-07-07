@@ -1,0 +1,10 @@
+{
+	"@type":"Subset",
+	"Name":"zzAlloc",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('cccdShip')/Hierarchies('cccdShip')/Elements('000')"
+		}
+	]
+}

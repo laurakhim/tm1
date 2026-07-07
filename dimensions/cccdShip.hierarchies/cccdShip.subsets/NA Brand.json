@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"NA Brand",
+	"Alias":"CodeName",
+	"Expression":"{TM1FILTERBYPATTERN( {TM1SUBSETALL( [cccdShip] )}, \"Carnival Cruise Lines\"),TM1FILTERBYPATTERN( {TM1SUBSETALL( [cccdShip] )}, \"Princess Cruises\"),TM1FILTERBYPATTERN( {TM1SUBSETALL( [cccdShip] )}, \"Holland America\"),TM1FILTERBYPATTERN( {TM1SUBSETALL( [cccdShip] )}, \"Seabourn\")}"
+}

@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"cccdRev_Operating_Days",
+	"Hierarchies@Code.links":
+	[
+		"cccdRev_Operating_Days.hierarchies/cccdRev_Operating_Days.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('cccdRev_Operating_Days')/Hierarchies('cccdRev_Operating_Days')"
+	}
+}

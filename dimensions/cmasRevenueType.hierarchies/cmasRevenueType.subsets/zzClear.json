@@ -1,0 +1,10 @@
+{
+	"@type":"Subset",
+	"Name":"zzClear",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('cmasRevenueType')/Hierarchies('cmasRevenueType')/Elements('VOYAGE STATS')"
+		}
+	]
+}

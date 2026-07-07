@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"glbFXRptCurrency",
+	"Hierarchies@Code.links":
+	[
+		"glbFXRptCurrency.hierarchies/glbFXRptCurrency.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('glbFXRptCurrency')/Hierarchies('glbFXRptCurrency')"
+	}
+}

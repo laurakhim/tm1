@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"cmasScenario",
+	"Hierarchies@Code.links":
+	[
+		"cmasScenario.hierarchies/cmasScenario.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('cmasScenario')/Hierarchies('cmasScenario')"
+	}
+}

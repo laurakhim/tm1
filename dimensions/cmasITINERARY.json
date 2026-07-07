@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"cmasITINERARY",
+	"Hierarchies@Code.links":
+	[
+		"cmasITINERARY.hierarchies/cmasITINERARY.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('cmasITINERARY')/Hierarchies('cmasITINERARY')"
+	}
+}

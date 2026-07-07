@@ -1,0 +1,13 @@
+{
+	"@type":"Subset",
+	"Name":"eric test",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('cmasRevenueType')/Hierarchies('cmasRevenueType')/Elements('Total Revenue Type')"
+		},
+		{
+			"@id":"Dimensions('cmasRevenueType')/Hierarchies('cmasRevenueType')/Elements('CMAS Reporting')"
+		}
+	]
+}

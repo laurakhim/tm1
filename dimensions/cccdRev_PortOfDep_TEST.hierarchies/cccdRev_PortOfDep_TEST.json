@@ -1,0 +1,1635 @@
+{
+	"@type":"Hierarchy",
+	"Name":"cccdRev_PortOfDep_TEST",
+	"Elements":
+	[
+		{
+			"Name":"All Ports",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"Acapulco",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Adelaide",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Alexandria",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Amsterdam",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Anchorage",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Antalya",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Aruba",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Auckland",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Baltimore",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Bangkok",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Barbados",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Barcelona",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Bari",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Beijing (Xingang)",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Benoa",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Bergen",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Bilbao",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Boston",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Brisbane",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Buenos Aires",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Busan",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Cairns",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Calais",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Caldera",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Cape Town",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Charleston",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Charlotte Amalie",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Christchurch",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Civitavecchia",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"CIVITAVECHIA",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Cochin",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Copenhagen",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Corfu",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"DAESAN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Dalian",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"DONGHAE",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Dover",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Dubai",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Dublin",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Dunkirk",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Edinburgh (Leith)",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Ensenada",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Fort Lauderdale",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Fremantle",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Fukuoka",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Galveston",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Genoa",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Gibraltar",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Grand Turk",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Greenwich",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Guadaloupe",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Guayaquil",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Hainan",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Hakata",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"HAKATA/FUKUOKA",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Hamburg",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Harwich",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"HAWAII",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Helsinki",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Heraklion",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Hong Kong",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Honolulu",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Houston",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Ijmuiden",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Ilhabela",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Incheon",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Iraklion",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Istanbul",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Jacksonville",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Juneau",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"KANAZAWA",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Kaohsiung",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Keelung",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Kiel",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Kobe",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Koge",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Laem Chabang",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"La Romana",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Las Palmas",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LE HARVE",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Le Havre",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LIMA",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Lima (Callao)",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Limassol",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Lisbon",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"London",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Los Angeles",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Malaga",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Maldives",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Male",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Malta (Valletta)",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Manaus",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Manila",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Marghera",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Marseille",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MARSEILLES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Melbourne",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Miami",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Mobile",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Monte Carlo",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Montego Bay",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Montreal",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Mumbai",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Naha",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Nansha",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"NAPLES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Newcastle",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"New Orleans",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"New York",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Nice",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"No Rev_PortOfDep",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Norfolk",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Okinawa",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Oran",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Osaka",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Oslo",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Otaru",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Palma",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Palma de Mallorca",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Papeete",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Philipsburg",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Piraeus",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Pohang",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Port Canaveral",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"PORT KELANG",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Port Louis",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Puerto Limon",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"PUSAN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Qingdao",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Quebec City",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Reykjavik",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Rhodes",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Rio de Janeiro",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ROSTOCK",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Rotterdam",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"SALERNO",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"San Diego",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"San Francisco",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"San Juan",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Santa Cruz",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Santiago (Valparaiso)",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Santo Domingo",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Santos",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"SANYA",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Savona",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Seattle",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Seward",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Shanghai",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Sharm el Sheikh",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Shekou",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Shenzhen",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Shichiri-Nagahama",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Singapore",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Sokcho",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Southampton",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"St Maarten",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Stockholm",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Sydney",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Taipei (Keelung)",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Tampa",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"TARANTO",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Tianjin",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Tokyo",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Toulon",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Trieste",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Tromso",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Turku",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Unithai Port",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Valencia",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Vancouver",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Venice",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Vietnam",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Vigo",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Warnemunde",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Wenzhou",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Whittier",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Xiaman",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"XIAMEN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Yokohama",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Zhoushan",
+			"Type":"Numeric"
+		}
+	],
+	"Edges":
+	[
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Acapulco",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Adelaide",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Alexandria",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Amsterdam",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Anchorage",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Antalya",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Aruba",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Auckland",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Baltimore",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Bangkok",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Barbados",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Barcelona",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Bari",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Beijing (Xingang)",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Benoa",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Bergen",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Bilbao",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Boston",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Brisbane",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Buenos Aires",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Busan",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Cairns",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Calais",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Caldera",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Cape Town",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Charleston",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Charlotte Amalie",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Christchurch",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Civitavecchia",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"CIVITAVECHIA",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Cochin",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Copenhagen",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Corfu",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"DAESAN",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Dalian",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"DONGHAE",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Dover",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Dubai",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Dublin",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Dunkirk",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Edinburgh (Leith)",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Ensenada",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Fort Lauderdale",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Fremantle",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Fukuoka",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Galveston",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Genoa",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Gibraltar",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Grand Turk",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Greenwich",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Guadaloupe",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Guayaquil",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Hainan",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Hakata",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"HAKATA/FUKUOKA",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Hamburg",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Harwich",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"HAWAII",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Helsinki",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Heraklion",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Hong Kong",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Honolulu",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Houston",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Ijmuiden",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Ilhabela",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Incheon",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Iraklion",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Istanbul",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Jacksonville",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Juneau",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"KANAZAWA",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Kaohsiung",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Keelung",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Kiel",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Kobe",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Koge",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Laem Chabang",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"La Romana",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Las Palmas",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"LE HARVE",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Le Havre",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"LIMA",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Lima (Callao)",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Limassol",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Lisbon",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"London",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Los Angeles",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Malaga",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Maldives",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Male",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Malta (Valletta)",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Manaus",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Manila",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Marghera",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Marseille",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"MARSEILLES",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Melbourne",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Miami",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Mobile",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Monte Carlo",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Montego Bay",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Montreal",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Mumbai",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Naha",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Nansha",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"NAPLES",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Newcastle",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"New Orleans",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"New York",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Nice",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"No Rev_PortOfDep",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Norfolk",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Okinawa",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Oran",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Osaka",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Oslo",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Otaru",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Palma",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Palma de Mallorca",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Papeete",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Philipsburg",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Piraeus",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Pohang",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Port Canaveral",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"PORT KELANG",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Port Louis",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Puerto Limon",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"PUSAN",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Qingdao",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Quebec City",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Reykjavik",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Rhodes",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Rio de Janeiro",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"ROSTOCK",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Rotterdam",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"SALERNO",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"San Diego",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"San Francisco",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"San Juan",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Santa Cruz",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Santiago (Valparaiso)",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Santo Domingo",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Santos",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"SANYA",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Savona",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Seattle",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Seward",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Shanghai",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Sharm el Sheikh",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Shekou",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Shenzhen",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Shichiri-Nagahama",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Singapore",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Sokcho",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Southampton",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"St Maarten",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Stockholm",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Sydney",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Taipei (Keelung)",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Tampa",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"TARANTO",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Tianjin",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Tokyo",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Toulon",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Trieste",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Tromso",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Turku",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Unithai Port",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Valencia",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Vancouver",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Venice",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Vietnam",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Vigo",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Warnemunde",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Wenzhou",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Whittier",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Xiaman",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"XIAMEN",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Yokohama",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Ports",
+			"ComponentName":"Zhoushan",
+			"Weight":1
+		}
+	],
+	"Subsets@Code.links":[]
+}

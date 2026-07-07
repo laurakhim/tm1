@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"cccdRev_Charter",
+	"Hierarchies@Code.links":
+	[
+		"cccdRev_Charter.hierarchies/cccdRev_Charter.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')"
+	}
+}

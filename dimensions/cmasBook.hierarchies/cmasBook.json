@@ -1,0 +1,73 @@
+{
+	"@type":"Hierarchy",
+	"Name":"cmasBook",
+	"Elements":
+	[
+		{
+			"Name":"Balance",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"Original",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Adjustment",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"COS_AID_IBC_GL",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"FX Reporting",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"RPT USD CYAR",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"COS_AID_IBC_GL FX ADJ",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"RPT USD CYBR",
+			"Type":"Numeric"
+		}
+	],
+	"Edges":
+	[
+		{
+			"ParentName":"Balance",
+			"ComponentName":"Original",
+			"Weight":1
+		},
+		{
+			"ParentName":"Balance",
+			"ComponentName":"Adjustment",
+			"Weight":1
+		},
+		{
+			"ParentName":"Balance",
+			"ComponentName":"COS_AID_IBC_GL",
+			"Weight":1
+		},
+		{
+			"ParentName":"FX Reporting",
+			"ComponentName":"RPT USD CYAR",
+			"Weight":1
+		},
+		{
+			"ParentName":"FX Reporting",
+			"ComponentName":"COS_AID_IBC_GL FX ADJ",
+			"Weight":1
+		}
+	],
+	"Subsets@Code.links":
+	[
+		"cmasBook.subsets/Default.json",
+		"cmasBook.subsets/zzClear.json",
+		"cmasBook.subsets/zzClearCCCDBudget.json"
+	]
+}

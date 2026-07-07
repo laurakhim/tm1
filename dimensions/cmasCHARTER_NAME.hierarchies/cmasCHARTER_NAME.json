@@ -1,0 +1,379 @@
+{
+	"@type":"Hierarchy",
+	"Name":"cmasCHARTER_NAME",
+	"Elements":
+	[
+		{
+			"Name":"Total CHARTER_NAME",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"NO CHARTER",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"CHARTER",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"INSPIRATION",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"TEMPLETON",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MKTG-VIP GROUPS",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"OLIVIA",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MKTG-SPECIAL_EVENTS",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MKTG-THIRD PARTY GROUPS",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MKTG-DIRECT_SOURCED_GROUPS",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"GERMAN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"JAZZ CRUISE",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MKTG_DIRECT_MARKETING",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"GERTRUDE BYRNE",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"CHRISTIAN_GROUPS_CRUISES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"NO CHATER",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ABC_SUPPLY",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"RSVP",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"A simple Man",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"K-Love",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Mathworks",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Girls Getaway",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Summit of the Americas",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Bare Necessities",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Cruise Charter Ventures",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ABC Supply",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Christian Group/Cruises",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Koz",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Legendary R&B",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Delbert McClinton",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Distinguished Members",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Brazilian",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"French",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"BARE_NECESSITIES",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MKTG-Direct Marketing",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Smooth Jazz",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MKTG-Direct Sourced Groups",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"MKTG-Special Events",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"The Nation",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"FULL CASINO CHARTER",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"CASINO CHARTER",
+			"Type":"Numeric"
+		}
+	],
+	"Edges":
+	[
+		{
+			"ParentName":"Total CHARTER_NAME",
+			"ComponentName":"NO CHARTER",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total CHARTER_NAME",
+			"ComponentName":"CHARTER",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total CHARTER_NAME",
+			"ComponentName":"FULL CASINO CHARTER",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total CHARTER_NAME",
+			"ComponentName":"INSPIRATION",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total CHARTER_NAME",
+			"ComponentName":"TEMPLETON",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total CHARTER_NAME",
+			"ComponentName":"MKTG-VIP GROUPS",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total CHARTER_NAME",
+			"ComponentName":"OLIVIA",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total CHARTER_NAME",
+			"ComponentName":"MKTG-SPECIAL_EVENTS",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total CHARTER_NAME",
+			"ComponentName":"MKTG-THIRD PARTY GROUPS",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total CHARTER_NAME",
+			"ComponentName":"MKTG-DIRECT_SOURCED_GROUPS",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total CHARTER_NAME",
+			"ComponentName":"GERMAN",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total CHARTER_NAME",
+			"ComponentName":"JAZZ CRUISE",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total CHARTER_NAME",
+			"ComponentName":"MKTG_DIRECT_MARKETING",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total CHARTER_NAME",
+			"ComponentName":"GERTRUDE BYRNE",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total CHARTER_NAME",
+			"ComponentName":"CHRISTIAN_GROUPS_CRUISES",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total CHARTER_NAME",
+			"ComponentName":"NO CHATER",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total CHARTER_NAME",
+			"ComponentName":"ABC_SUPPLY",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total CHARTER_NAME",
+			"ComponentName":"RSVP",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total CHARTER_NAME",
+			"ComponentName":"A simple Man",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total CHARTER_NAME",
+			"ComponentName":"K-Love",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total CHARTER_NAME",
+			"ComponentName":"Mathworks",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total CHARTER_NAME",
+			"ComponentName":"Girls Getaway",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total CHARTER_NAME",
+			"ComponentName":"Summit of the Americas",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total CHARTER_NAME",
+			"ComponentName":"Bare Necessities",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total CHARTER_NAME",
+			"ComponentName":"Cruise Charter Ventures",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total CHARTER_NAME",
+			"ComponentName":"ABC Supply",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total CHARTER_NAME",
+			"ComponentName":"Christian Group/Cruises",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total CHARTER_NAME",
+			"ComponentName":"Koz",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total CHARTER_NAME",
+			"ComponentName":"Legendary R&B",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total CHARTER_NAME",
+			"ComponentName":"Delbert McClinton",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total CHARTER_NAME",
+			"ComponentName":"Distinguished Members",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total CHARTER_NAME",
+			"ComponentName":"Brazilian",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total CHARTER_NAME",
+			"ComponentName":"French",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total CHARTER_NAME",
+			"ComponentName":"BARE_NECESSITIES",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total CHARTER_NAME",
+			"ComponentName":"MKTG-Direct Marketing",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total CHARTER_NAME",
+			"ComponentName":"Smooth Jazz",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total CHARTER_NAME",
+			"ComponentName":"MKTG-Direct Sourced Groups",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total CHARTER_NAME",
+			"ComponentName":"MKTG-Special Events",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total CHARTER_NAME",
+			"ComponentName":"The Nation",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total CHARTER_NAME",
+			"ComponentName":"CASINO CHARTER",
+			"Weight":1
+		}
+	],
+	"Subsets@Code.links":
+	[
+		"cmasCHARTER_NAME.subsets/zzClear.json",
+		"cmasCHARTER_NAME.subsets/zzClearCCCDBudget.json"
+	]
+}

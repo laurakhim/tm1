@@ -1,0 +1,10 @@
+{
+	"@type":"Subset",
+	"Name":"zzDATA - Copy cccdRev_Info_Time to cccdRev_Analysis",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('cccdScenario')/Hierarchies('cccdScenario')/Elements('Forecast')"
+		}
+	]
+}

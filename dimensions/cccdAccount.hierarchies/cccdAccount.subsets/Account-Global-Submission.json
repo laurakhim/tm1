@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"Account-Global-Submission",
+	"Alias":"CodeName",
+	"Expression":"{ DRILLDOWNMEMBER( { DRILLDOWNMEMBER( { DRILLUPMEMBER( { DRILLDOWNMEMBER( { DRILLDOWNMEMBER( { DRILLDOWNMEMBER( {TM1FILTERBYPATTERN( {TM1SUBSETALL( [cccdAccount] )}, \"Net Income Global Submission\")}, {[cccdAccount].[Net Income Global Submission]} ) }, {[cccdAccount].[Adjusted Net Income]} ) }, {[cccdAccount].[Non-GAAP Adjustments]} ) }, {[cccdAccount].[Non-GAAP Adjustments]} ) }, {[cccdAccount].[Other (Expense) Income]} ) }, {[cccdAccount].[Operating Income (Loss)]} ) }"
+}

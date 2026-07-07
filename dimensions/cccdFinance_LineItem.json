@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"cccdFinance_LineItem",
+	"Hierarchies@Code.links":
+	[
+		"cccdFinance_LineItem.hierarchies/cccdFinance_LineItem.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('cccdFinance_LineItem')/Hierarchies('cccdFinance_LineItem')"
+	}
+}

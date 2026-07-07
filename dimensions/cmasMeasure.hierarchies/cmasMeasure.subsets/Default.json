@@ -1,0 +1,65 @@
+{
+	"@type":"Subset",
+	"Name":"Default",
+	"Alias":"Description",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('cmasMeasure')/Hierarchies('cmasMeasure')/Elements('Total Revenue')"
+		},
+		{
+			"@id":"Dimensions('cmasMeasure')/Hierarchies('cmasMeasure')/Elements('CMAS_Calculated')"
+		},
+		{
+			"@id":"Dimensions('cmasMeasure')/Hierarchies('cmasMeasure')/Elements('Win per PCD')"
+		},
+		{
+			"@id":"Dimensions('cmasMeasure')/Hierarchies('cmasMeasure')/Elements('Win per ALBD')"
+		},
+		{
+			"@id":"Dimensions('cmasMeasure')/Hierarchies('cmasMeasure')/Elements('Drop per PCD')"
+		},
+		{
+			"@id":"Dimensions('cmasMeasure')/Hierarchies('cmasMeasure')/Elements('Drop per ALBD')"
+		},
+		{
+			"@id":"Dimensions('cmasMeasure')/Hierarchies('cmasMeasure')/Elements('Tips as %25 of Drop')"
+		},
+		{
+			"@id":"Dimensions('cmasMeasure')/Hierarchies('cmasMeasure')/Elements('Hold %25')"
+		},
+		{
+			"@id":"Dimensions('cmasMeasure')/Hierarchies('cmasMeasure')/Elements('COIN IN per PCD')"
+		},
+		{
+			"@id":"Dimensions('cmasMeasure')/Hierarchies('cmasMeasure')/Elements('COIN IN per ALBD')"
+		},
+		{
+			"@id":"Dimensions('cmasMeasure')/Hierarchies('cmasMeasure')/Elements('Hold %25 Slots')"
+		},
+		{
+			"@id":"Dimensions('cmasMeasure')/Hierarchies('cmasMeasure')/Elements('CMAS_Sourced')"
+		},
+		{
+			"@id":"Dimensions('cmasMeasure')/Hierarchies('cmasMeasure')/Elements('OPERATING_DAYS')"
+		},
+		{
+			"@id":"Dimensions('cmasMeasure')/Hierarchies('cmasMeasure')/Elements('PCD')"
+		},
+		{
+			"@id":"Dimensions('cmasMeasure')/Hierarchies('cmasMeasure')/Elements('ALBD')"
+		},
+		{
+			"@id":"Dimensions('cmasMeasure')/Hierarchies('cmasMeasure')/Elements('PAX_COUNT')"
+		},
+		{
+			"@id":"Dimensions('cmasMeasure')/Hierarchies('cmasMeasure')/Elements('COIN_IN')"
+		},
+		{
+			"@id":"Dimensions('cmasMeasure')/Hierarchies('cmasMeasure')/Elements('DROP')"
+		},
+		{
+			"@id":"Dimensions('cmasMeasure')/Hierarchies('cmasMeasure')/Elements('TIPS')"
+		}
+	]
+}

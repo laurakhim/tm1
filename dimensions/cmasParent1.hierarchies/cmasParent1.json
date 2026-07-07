@@ -1,0 +1,656 @@
+{
+	"@type":"Hierarchy",
+	"Name":"cmasParent1",
+	"Elements":
+	[
+		{
+			"Name":"Prizes - End of Cruise Drawing",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"21 + 3",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"6 Bay Pusher",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"All In Stud",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"American Roulette",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"AUD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Baccarat Pro",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Big Spin Superwin",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Bingo (Manual)",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Bingo Dabber Sales",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"BJ_TOURN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Blackbeard's Bounty",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Blackjack",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Blackjack Pro",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Card Sales",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Caribbean Draw Poker",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Caribbean Stud Poker",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Caribbean Stud Poker Adjustment",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Cash Crane",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Cash Craze",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Cash Cube",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Cash Star",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Casino Merchandise",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Casino Raffle",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Casino Vault",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Casino War",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Champions League Sweepstakes",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Chips",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Coins Found",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"CORE",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Count Discrepancies - Slots",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Count Discrepancies - Tables",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Deal or No Deal",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Dice",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Dicey",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Digi Casino",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Dueling for Dollars",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"EUR",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Face Up Blackjack",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Fantastic Prize",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Foreign Exchange Fees",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Fortune Wheel",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Fun 21",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Fun 21 Pro",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Gaming Workshop",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"GBP",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"GCA",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Gluckspaket",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Golden Arrow",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Halloween",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"High Card Flush",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Hotwire SWP",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Hybrid Games Other",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Jackpot Blitz",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Jackpot Digital",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Let It Ride",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Lottery",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Lucky Cards",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Mahjong Game",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Manual Entry",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Match Play",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Melbourne Cup",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Mini Baccarat",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Misc Promo",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Mobile",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Munzprager",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"National Rugby League Sweepstakes",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Non-Value",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Non-Video",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Ocean Play",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Ocean Poker",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Pachinko",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Pachislo",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Pai Gow Poker",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Penny Press",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"PK_TOURN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Poker Tournament",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"PokerPro",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"PokerPro Challenge",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"PokerPro Rake",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Pontoon",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Pool Table",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Pre-Booked Packages",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Private Group Tournament Fees",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Roulette",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"RW_TOURN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Safe Cracker",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 1",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 10",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 11",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 12",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 13",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 14",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 15",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 16",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 17",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 18",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 19",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 2",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 20",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 21",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 22",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 23",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 24",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 25",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 26",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 27",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 28",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 29",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 3",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 30",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 31",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 32",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 33",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 34",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 35",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 36",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 37",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 38",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 39",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 4",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 40",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 41",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 42",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 43",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 44",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 45",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 46",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 47",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 48",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 49",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 5",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 50",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 51",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 6",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 7",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 8",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Session 9",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Sic Bo",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Single / Double Pusher",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"SLOT_TOURN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Sports Betting",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Super Bowl",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Tchibo",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"TCP_TOURN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Texas Hold 'Em Poker",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Texas Hold 'Em Tournament",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Three Card Poker",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Tokens",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Total Session Revenue",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Tower of Cash",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"TP_TOURN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Ultimate Texas Hold 'Em",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"USD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Vacation Vault",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Value",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Video",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Virtual Sports",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Electronic Table Games",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Pushers",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Physical Scratch Cards",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Lottery_iLottery_Digital Scratch Cards",
+			"Type":"Numeric"
+		}
+	],
+	"Subsets@Code.links":[]
+}

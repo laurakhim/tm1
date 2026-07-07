@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"cccdShip_MonthInfo",
+	"Hierarchies@Code.links":
+	[
+		"cccdShip_MonthInfo.hierarchies/cccdShip_MonthInfo.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('cccdShip_MonthInfo')/Hierarchies('cccdShip_MonthInfo')"
+	}
+}

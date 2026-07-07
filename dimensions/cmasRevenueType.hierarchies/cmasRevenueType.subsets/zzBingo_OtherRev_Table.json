@@ -1,0 +1,5 @@
+{
+	"@type":"Subset",
+	"Name":"zzBingo_OtherRev_Table",
+	"Expression":"{TM1DRILLDOWNMEMBER( {TM1FILTERBYPATTERN( {TM1SUBSETALL( [cmasRevenueType] )}, \"Total Bingo\")}, ALL, RECURSIVE ), TM1DRILLDOWNMEMBER( {TM1FILTERBYPATTERN( {TM1SUBSETALL( [cmasRevenueType] )}, \"Other Revenue\")}, ALL, RECURSIVE ), TM1DRILLDOWNMEMBER( {TM1FILTERBYPATTERN( {TM1SUBSETALL( [cmasRevenueType] )}, \"Total Tables\")}, ALL, RECURSIVE )}"
+}

@@ -1,0 +1,118 @@
+{
+	"@type":"Hierarchy",
+	"Name":"cmasScenario",
+	"Elements":
+	[
+		{
+			"Name":"Actual",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Budget V1",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Actual_Test",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Planning Scenarios",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"Budget",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Final Budget",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Forecast",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Forecast 1",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Forecast 4",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Forecast 7",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Forecast 10",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Forecast 1 Adj",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Test",
+			"Type":"Numeric"
+		}
+	],
+	"Edges":
+	[
+		{
+			"ParentName":"Planning Scenarios",
+			"ComponentName":"Budget",
+			"Weight":0
+		},
+		{
+			"ParentName":"Planning Scenarios",
+			"ComponentName":"Final Budget",
+			"Weight":0
+		},
+		{
+			"ParentName":"Planning Scenarios",
+			"ComponentName":"Budget V1",
+			"Weight":0
+		},
+		{
+			"ParentName":"Planning Scenarios",
+			"ComponentName":"Forecast",
+			"Weight":0
+		},
+		{
+			"ParentName":"Planning Scenarios",
+			"ComponentName":"Forecast 1",
+			"Weight":0
+		},
+		{
+			"ParentName":"Planning Scenarios",
+			"ComponentName":"Forecast 4",
+			"Weight":0
+		},
+		{
+			"ParentName":"Planning Scenarios",
+			"ComponentName":"Forecast 7",
+			"Weight":0
+		},
+		{
+			"ParentName":"Planning Scenarios",
+			"ComponentName":"Forecast 10",
+			"Weight":0
+		},
+		{
+			"ParentName":"Planning Scenarios",
+			"ComponentName":"Forecast 1 Adj",
+			"Weight":0
+		},
+		{
+			"ParentName":"Planning Scenarios",
+			"ComponentName":"Test",
+			"Weight":0
+		}
+	],
+	"Subsets@Code.links":
+	[
+		"cmasScenario.subsets/zzClear.json",
+		"cmasScenario.subsets/zzClearCCCDBudget.json",
+		"cmasScenario.subsets/zzDataManager.json"
+	]
+}

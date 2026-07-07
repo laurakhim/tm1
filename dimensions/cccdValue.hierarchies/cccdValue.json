@@ -1,0 +1,16 @@
+{
+	"@type":"Hierarchy",
+	"Name":"cccdValue",
+	"Elements":
+	[
+		{
+			"Name":"Value",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Comment",
+			"Type":"Numeric"
+		}
+	],
+	"Subsets@Code.links":[]
+}

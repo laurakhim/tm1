@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"cccdFinance_MonthInfo",
+	"Hierarchies@Code.links":
+	[
+		"cccdFinance_MonthInfo.hierarchies/cccdFinance_MonthInfo.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('cccdFinance_MonthInfo')/Hierarchies('cccdFinance_MonthInfo')"
+	}
+}

@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"Test Selection Parameter",
+	"Hierarchies@Code.links":
+	[
+		"Test Selection Parameter.hierarchies/Test Selection Parameter.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('Test Selection Parameter')/Hierarchies('Test Selection Parameter')"
+	}
+}

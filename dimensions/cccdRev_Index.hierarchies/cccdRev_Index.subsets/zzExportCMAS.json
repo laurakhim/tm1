@@ -1,0 +1,5 @@
+{
+	"@type":"Subset",
+	"Name":"zzExportCMAS",
+	"Expression":"ORDER(TM1FILTERBYLEVEL(TM1SUBSETALL([cccdRev_Index].[cccdRev_Index]) , 0) , [cccdRev_Index].[cccdRev_Index].CURRENTMEMBER.Name , BASC)"
+}

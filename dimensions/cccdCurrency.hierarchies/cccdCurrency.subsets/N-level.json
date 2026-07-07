@@ -1,0 +1,10 @@
+{
+	"@type":"Subset",
+	"Name":"N-level",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('cccdCurrency')/Hierarchies('cccdCurrency')/Elements('AUD')"
+		}
+	]
+}

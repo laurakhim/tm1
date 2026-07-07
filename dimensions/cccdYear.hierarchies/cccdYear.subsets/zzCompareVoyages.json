@@ -1,0 +1,10 @@
+{
+	"@type":"Subset",
+	"Name":"zzCompareVoyages",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('cccdYear')/Hierarchies('cccdYear')/Elements('2025')"
+		}
+	]
+}

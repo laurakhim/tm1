@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"cmasRevenueType",
+	"Hierarchies@Code.links":
+	[
+		"cmasRevenueType.hierarchies/cmasRevenueType.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('cmasRevenueType')/Hierarchies('cmasRevenueType')"
+	}
+}

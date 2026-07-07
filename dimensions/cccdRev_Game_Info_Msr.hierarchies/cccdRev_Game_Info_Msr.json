@@ -1,0 +1,16 @@
+{
+	"@type":"Hierarchy",
+	"Name":"cccdRev_Game_Info_Msr",
+	"Elements":
+	[
+		{
+			"Name":"Contribution %",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Hold %",
+			"Type":"Numeric"
+		}
+	],
+	"Subsets@Code.links":[]
+}

@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"SelfRef",
+	"Alias":"MEMBER_NAME",
+	"Expression":"TM1IGNORE_BADTUPLES {[Test Selection Parameter].[Test Selection Parameter].MEMBERS}"
+}

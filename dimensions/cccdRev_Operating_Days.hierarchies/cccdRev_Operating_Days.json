@@ -1,0 +1,1469 @@
+{
+	"@type":"Hierarchy",
+	"Name":"cccdRev_Operating_Days",
+	"Elements":
+	[
+		{
+			"Name":"No Rev_Operating_Days",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"1-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"2-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"3-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"4-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"5-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"6-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"7-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"8-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"9-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"10-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"11-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"12-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"13-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"14-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"15-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"16-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"17-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"18-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"19-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"20-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"21-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"22-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"23-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"24-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"25-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"26-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"27-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"28-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"29-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"30-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"31-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"32-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"33-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"34-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"35-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"36-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"37-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"38-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"39-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"40-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"41-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"42-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"43-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"44-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"45-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"46-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"47-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"48-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"49-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"50-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"51-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"52-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"53-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"54-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"55-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"56-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"57-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"58-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"59-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"60-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"61-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"62-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"63-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"64-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"65-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"66-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"67-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"68-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"69-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"70-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"71-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"72-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"73-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"74-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"75-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"76-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"77-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"78-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"79-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"80-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"81-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"82-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"83-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"84-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"85-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"86-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"87-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"88-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"89-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"90-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"91-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"92-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"93-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"94-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"95-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"96-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"97-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"98-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"99-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"100-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"101-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"102-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"103-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"104-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"105-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"106-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"107-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"108-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"109-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"110-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"111-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"112-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"113-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"114-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"115-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"116-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"117-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"118-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"119-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"120-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"121-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"122-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"123-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"124-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"125-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"126-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"127-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"128-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"129-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"130-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"131-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"132-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"All Operating Days",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"133-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"134-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"135-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"136-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"137-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"138-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"139-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"140-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"141-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"142-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"143-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"144-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"145-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"146-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"147-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"148-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"149-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"150-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"151-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"152-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"153-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"154-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"155-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"156-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"157-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"158-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"159-Day",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"160-Day",
+			"Type":"Numeric"
+		}
+	],
+	"Edges":
+	[
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"1-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"2-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"3-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"4-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"5-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"6-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"7-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"8-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"9-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"10-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"11-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"12-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"13-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"14-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"15-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"16-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"17-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"18-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"19-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"20-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"21-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"22-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"23-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"24-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"25-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"26-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"27-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"28-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"29-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"30-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"31-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"32-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"33-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"34-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"35-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"36-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"37-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"38-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"39-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"40-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"41-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"42-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"43-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"44-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"45-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"46-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"47-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"48-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"49-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"50-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"51-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"52-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"53-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"54-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"55-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"56-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"57-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"58-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"59-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"60-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"61-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"62-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"63-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"64-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"65-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"66-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"67-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"68-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"69-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"70-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"71-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"72-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"73-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"74-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"75-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"76-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"77-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"78-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"79-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"80-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"81-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"82-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"83-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"84-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"85-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"86-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"87-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"88-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"89-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"90-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"91-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"92-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"93-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"94-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"95-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"96-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"97-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"98-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"99-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"100-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"101-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"102-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"103-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"104-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"105-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"106-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"107-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"108-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"109-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"110-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"111-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"112-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"113-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"114-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"115-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"116-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"117-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"118-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"119-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"120-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"121-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"122-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"123-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"124-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"125-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"126-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"127-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"128-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"129-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"130-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"131-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"132-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"133-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"134-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"135-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"136-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"137-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"138-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"139-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"140-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"141-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"142-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"143-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"144-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"145-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"146-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"147-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"148-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"149-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"150-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"151-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"152-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"153-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"154-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"155-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"156-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"157-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"158-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"159-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"160-Day",
+			"Weight":1
+		},
+		{
+			"ParentName":"All Operating Days",
+			"ComponentName":"No Rev_Operating_Days",
+			"Weight":1
+		}
+	],
+	"Subsets@Code.links":
+	[
+		"cccdRev_Operating_Days.subsets/Default.json",
+		"cccdRev_Operating_Days.subsets/N-level.json",
+		"cccdRev_Operating_Days.subsets/zzExportforCMAS.json"
+	]
+}

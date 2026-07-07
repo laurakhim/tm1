@@ -1,0 +1,16 @@
+{
+	"@type":"Hierarchy",
+	"Name":"Test Users",
+	"Elements":
+	[
+		{
+			"Name":"user1@test.com",
+			"Type":"String"
+		},
+		{
+			"Name":"user2@test.com",
+			"Type":"String"
+		}
+	],
+	"Subsets@Code.links":[]
+}

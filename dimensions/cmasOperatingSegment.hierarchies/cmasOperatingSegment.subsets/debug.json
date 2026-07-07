@@ -1,0 +1,13 @@
+{
+	"@type":"Subset",
+	"Name":"debug",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('cmasOperatingSegment')/Hierarchies('cmasOperatingSegment')/Elements('7082012JUN23')"
+		},
+		{
+			"@id":"Dimensions('cmasOperatingSegment')/Hierarchies('cmasOperatingSegment')/Elements('FS.7082012JUN23')"
+		}
+	]
+}

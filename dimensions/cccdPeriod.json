@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"cccdPeriod",
+	"Hierarchies@Code.links":
+	[
+		"cccdPeriod.hierarchies/cccdPeriod.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('cccdPeriod')/Hierarchies('cccdPeriod')"
+	}
+}

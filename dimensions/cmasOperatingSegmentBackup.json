@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"cmasOperatingSegmentBackup",
+	"Hierarchies@Code.links":
+	[
+		"cmasOperatingSegmentBackup.hierarchies/cmasOperatingSegmentBackup.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('cmasOperatingSegmentBackup')/Hierarchies('cmasOperatingSegmentBackup')"
+	}
+}

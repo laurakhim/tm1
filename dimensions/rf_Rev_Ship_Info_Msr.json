@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"rf_Rev_Ship_Info_Msr",
+	"Hierarchies@Code.links":
+	[
+		"rf_Rev_Ship_Info_Msr.hierarchies/rf_Rev_Ship_Info_Msr.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('rf_Rev_Ship_Info_Msr')/Hierarchies('rf_Rev_Ship_Info_Msr')"
+	}
+}

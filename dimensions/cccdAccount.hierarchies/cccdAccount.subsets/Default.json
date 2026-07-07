@@ -1,0 +1,6 @@
+{
+	"@type":"Subset",
+	"Name":"Default",
+	"Alias":"CodeName",
+	"Expression":"{ DRILLDOWNMEMBER( { DRILLDOWNMEMBER( { DRILLDOWNMEMBER( { DRILLDOWNMEMBER( { DRILLDOWNMEMBER( {TM1FILTERBYPATTERN( {TM1SUBSETALL( [cccdAccount] )}, \"Net Income Alt Hier\")}, {[cccdAccount].[Net Income Alt Hier]} ) }, {[cccdAccount].[Total Profit]} ) }, {[cccdAccount].[Operating Income]} ) }, {[cccdAccount].[Operating Expenses]} ) }, {[cccdAccount].[Total Gross Revenues]} ),{TM1FILTERBYPATTERN( {TM1SUBSETALL( [cccdAccount] )}, \"Stats\")} }"
+}

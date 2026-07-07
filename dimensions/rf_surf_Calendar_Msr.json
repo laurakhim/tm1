@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"rf_surf_Calendar_Msr",
+	"Hierarchies@Code.links":
+	[
+		"rf_surf_Calendar_Msr.hierarchies/rf_surf_Calendar_Msr.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('rf_surf_Calendar_Msr')/Hierarchies('rf_surf_Calendar_Msr')"
+	}
+}

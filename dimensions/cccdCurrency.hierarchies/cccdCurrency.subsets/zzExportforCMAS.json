@@ -1,0 +1,22 @@
+{
+	"@type":"Subset",
+	"Name":"zzExportforCMAS",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('cccdCurrency')/Hierarchies('cccdCurrency')/Elements('AUD')"
+		},
+		{
+			"@id":"Dimensions('cccdCurrency')/Hierarchies('cccdCurrency')/Elements('EUR')"
+		},
+		{
+			"@id":"Dimensions('cccdCurrency')/Hierarchies('cccdCurrency')/Elements('GBP')"
+		},
+		{
+			"@id":"Dimensions('cccdCurrency')/Hierarchies('cccdCurrency')/Elements('USD')"
+		},
+		{
+			"@id":"Dimensions('cccdCurrency')/Hierarchies('cccdCurrency')/Elements('Total USD')"
+		}
+	]
+}

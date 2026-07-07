@@ -1,0 +1,5 @@
+{
+	"@type":"Subset",
+	"Name":"N-level",
+	"Expression":"{TM1FILTERBYLEVEL( {TM1SUBSETALL( [cccdYear] )}, 0)}"
+}

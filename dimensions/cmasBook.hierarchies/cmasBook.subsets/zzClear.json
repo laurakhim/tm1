@@ -1,0 +1,10 @@
+{
+	"@type":"Subset",
+	"Name":"zzClear",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('cmasBook')/Hierarchies('cmasBook')/Elements('Original')"
+		}
+	]
+}

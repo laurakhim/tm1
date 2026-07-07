@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"cccdAgentID",
+	"Hierarchies@Code.links":
+	[
+		"cccdAgentID.hierarchies/cccdAgentID.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('cccdAgentID')/Hierarchies('cccdAgentID')"
+	}
+}

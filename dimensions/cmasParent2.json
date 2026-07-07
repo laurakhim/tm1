@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"cmasParent2",
+	"Hierarchies@Code.links":
+	[
+		"cmasParent2.hierarchies/cmasParent2.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('cmasParent2')/Hierarchies('cmasParent2')"
+	}
+}

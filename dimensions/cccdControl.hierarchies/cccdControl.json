@@ -1,0 +1,76 @@
+{
+	"@type":"Hierarchy",
+	"Name":"cccdControl",
+	"Elements":
+	[
+		{
+			"Name":"MonthEnd Actual Month",
+			"Type":"String"
+		},
+		{
+			"Name":"MonthEnd Actual Year",
+			"Type":"String"
+		},
+		{
+			"Name":"Revenue Forecast Year",
+			"Type":"String"
+		},
+		{
+			"Name":"Revenue Budget Year",
+			"Type":"String"
+		},
+		{
+			"Name":"Application Name",
+			"Type":"String"
+		},
+		{
+			"Name":"CleanUp Path",
+			"Type":"String"
+		},
+		{
+			"Name":"Export_Import Path",
+			"Type":"String"
+		},
+		{
+			"Name":"Log Path",
+			"Type":"String"
+		},
+		{
+			"Name":"Server Data Directory",
+			"Type":"String"
+		},
+		{
+			"Name":"Current Actual Month",
+			"Type":"String"
+		},
+		{
+			"Name":"Current Actual Year",
+			"Type":"String"
+		},
+		{
+			"Name":"SURF Load Month",
+			"Type":"String"
+		},
+		{
+			"Name":"SURF Load Year",
+			"Type":"String"
+		},
+		{
+			"Name":"Query Address BIS2",
+			"Type":"String"
+		},
+		{
+			"Name":"Query Address CMASCORP",
+			"Type":"String"
+		},
+		{
+			"Name":"Query Address EBS",
+			"Type":"String"
+		},
+		{
+			"Name":"Query Credential Name EBS",
+			"Type":"String"
+		}
+	],
+	"Subsets@Code.links":[]
+}

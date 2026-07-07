@@ -1,0 +1,28 @@
+{
+	"@type":"Subset",
+	"Name":"zzExportforCMAS",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('cccdRev_Analysis_Msr')/Hierarchies('cccdRev_Analysis_Msr')/Elements('Drop')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Analysis_Msr')/Hierarchies('cccdRev_Analysis_Msr')/Elements('Coin In')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Analysis_Msr')/Hierarchies('cccdRev_Analysis_Msr')/Elements('WIN')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Analysis_Msr')/Hierarchies('cccdRev_Analysis_Msr')/Elements('Operating Days')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Analysis_Msr')/Hierarchies('cccdRev_Analysis_Msr')/Elements('PAX Count')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Analysis_Msr')/Hierarchies('cccdRev_Analysis_Msr')/Elements('ALBD')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Analysis_Msr')/Hierarchies('cccdRev_Analysis_Msr')/Elements('PCD')"
+		}
+	]
+}

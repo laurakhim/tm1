@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"cccdRev_PortOfDep_TEST",
+	"Hierarchies@Code.links":
+	[
+		"cccdRev_PortOfDep_TEST.hierarchies/cccdRev_PortOfDep_TEST.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('cccdRev_PortOfDep_TEST')/Hierarchies('cccdRev_PortOfDep_TEST')"
+	}
+}

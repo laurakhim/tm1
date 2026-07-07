@@ -1,0 +1,10 @@
+{
+	"@type":"Subset",
+	"Name":"zzDataManager",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('cmasYear')/Hierarchies('cmasYear')/Elements('2018')"
+		}
+	]
+}

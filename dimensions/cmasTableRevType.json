@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"cmasTableRevType",
+	"Hierarchies@Code.links":
+	[
+		"cmasTableRevType.hierarchies/cmasTableRevType.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('cmasTableRevType')/Hierarchies('cmasTableRevType')"
+	}
+}

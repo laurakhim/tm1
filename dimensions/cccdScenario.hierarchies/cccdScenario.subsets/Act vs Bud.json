@@ -1,0 +1,13 @@
+{
+	"@type":"Subset",
+	"Name":"Act vs Bud",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('cccdScenario')/Hierarchies('cccdScenario')/Elements('Actuals')"
+		},
+		{
+			"@id":"Dimensions('cccdScenario')/Hierarchies('cccdScenario')/Elements('Final Budget')"
+		}
+	]
+}

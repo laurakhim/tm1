@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"cccdFxRatesMsr",
+	"Hierarchies@Code.links":
+	[
+		"cccdFxRatesMsr.hierarchies/cccdFxRatesMsr.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('cccdFxRatesMsr')/Hierarchies('cccdFxRatesMsr')"
+	}
+}

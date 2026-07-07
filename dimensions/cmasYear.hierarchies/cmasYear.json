@@ -1,0 +1,176 @@
+{
+	"@type":"Hierarchy",
+	"Name":"cmasYear",
+	"Elements":
+	[
+		{
+			"Name":"Total Year",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"2011",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"2012",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"2013",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"2014",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"2015",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"2016",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"2017",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"2018",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"2019",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"2020",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"2021",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"2022",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"2023",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"2024",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"2025",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"2026",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"2027",
+			"Type":"Numeric"
+		}
+	],
+	"Edges":
+	[
+		{
+			"ParentName":"Total Year",
+			"ComponentName":"2011",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Year",
+			"ComponentName":"2012",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Year",
+			"ComponentName":"2013",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Year",
+			"ComponentName":"2014",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Year",
+			"ComponentName":"2015",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Year",
+			"ComponentName":"2016",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Year",
+			"ComponentName":"2017",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Year",
+			"ComponentName":"2018",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Year",
+			"ComponentName":"2019",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Year",
+			"ComponentName":"2020",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Year",
+			"ComponentName":"2021",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Year",
+			"ComponentName":"2022",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Year",
+			"ComponentName":"2023",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Year",
+			"ComponentName":"2024",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Year",
+			"ComponentName":"2025",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Year",
+			"ComponentName":"2026",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Year",
+			"ComponentName":"2027",
+			"Weight":1
+		}
+	],
+	"Subsets@Code.links":
+	[
+		"cmasYear.subsets/Default.json",
+		"cmasYear.subsets/Recent 5 Years.json",
+		"cmasYear.subsets/zzActualYear.json",
+		"cmasYear.subsets/zzClear.json",
+		"cmasYear.subsets/zzClearCCCDBudget.json",
+		"cmasYear.subsets/zzDataManager.json"
+	]
+}

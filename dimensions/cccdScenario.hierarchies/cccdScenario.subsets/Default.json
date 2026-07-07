@@ -1,0 +1,29 @@
+{
+	"@type":"Subset",
+	"Name":"Default",
+	"Alias":"Name",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('cccdScenario')/Hierarchies('cccdScenario')/Elements('Actuals')"
+		},
+		{
+			"@id":"Dimensions('cccdScenario')/Hierarchies('cccdScenario')/Elements('Final Budget')"
+		},
+		{
+			"@id":"Dimensions('cccdScenario')/Hierarchies('cccdScenario')/Elements('Budget')"
+		},
+		{
+			"@id":"Dimensions('cccdScenario')/Hierarchies('cccdScenario')/Elements('Forecast 1')"
+		},
+		{
+			"@id":"Dimensions('cccdScenario')/Hierarchies('cccdScenario')/Elements('Forecast 4')"
+		},
+		{
+			"@id":"Dimensions('cccdScenario')/Hierarchies('cccdScenario')/Elements('Forecast 7')"
+		},
+		{
+			"@id":"Dimensions('cccdScenario')/Hierarchies('cccdScenario')/Elements('Forecast 10')"
+		}
+	]
+}

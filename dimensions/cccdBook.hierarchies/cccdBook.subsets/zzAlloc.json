@@ -1,0 +1,5 @@
+{
+	"@type":"Subset",
+	"Name":"zzAlloc",
+	"Expression":"{TM1FILTERBYLEVEL( {TM1DRILLDOWNMEMBER( {[Balance]}, ALL, RECURSIVE )}, 0)}"
+}

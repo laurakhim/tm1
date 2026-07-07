@@ -1,0 +1,10 @@
+{
+	"@type":"Subset",
+	"Name":"zzDataManager",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('cccdYear')/Hierarchies('cccdYear')/Elements('2020')"
+		}
+	]
+}

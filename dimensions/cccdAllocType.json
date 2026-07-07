@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"cccdAllocType",
+	"Hierarchies@Code.links":
+	[
+		"cccdAllocType.hierarchies/cccdAllocType.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('cccdAllocType')/Hierarchies('cccdAllocType')"
+	}
+}

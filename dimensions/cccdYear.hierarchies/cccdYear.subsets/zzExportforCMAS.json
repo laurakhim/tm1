@@ -1,0 +1,10 @@
+{
+	"@type":"Subset",
+	"Name":"zzExportforCMAS",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('cccdYear')/Hierarchies('cccdYear')/Elements('2027')"
+		}
+	]
+}

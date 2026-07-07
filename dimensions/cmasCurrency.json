@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"cmasCurrency",
+	"Hierarchies@Code.links":
+	[
+		"cmasCurrency.hierarchies/cmasCurrency.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('cmasCurrency')/Hierarchies('cmasCurrency')"
+	}
+}

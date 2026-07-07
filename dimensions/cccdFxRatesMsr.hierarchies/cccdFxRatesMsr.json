@@ -1,0 +1,12 @@
+{
+	"@type":"Hierarchy",
+	"Name":"cccdFxRatesMsr",
+	"Elements":
+	[
+		{
+			"Name":"Rate",
+			"Type":"Numeric"
+		}
+	],
+	"Subsets@Code.links":[]
+}

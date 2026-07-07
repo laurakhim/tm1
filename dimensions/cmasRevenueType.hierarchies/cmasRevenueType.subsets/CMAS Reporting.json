@@ -1,0 +1,28 @@
+{
+	"@type":"Subset",
+	"Name":"CMAS Reporting",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('cmasRevenueType')/Hierarchies('cmasRevenueType')/Elements('CMAS Reporting')"
+		},
+		{
+			"@id":"Dimensions('cmasRevenueType')/Hierarchies('cmasRevenueType')/Elements('CMAS Reporting Total Slots')"
+		},
+		{
+			"@id":"Dimensions('cmasRevenueType')/Hierarchies('cmasRevenueType')/Elements('CMAS Reporting Total Tables')"
+		},
+		{
+			"@id":"Dimensions('cmasRevenueType')/Hierarchies('cmasRevenueType')/Elements('CMAS Reporting Total Arcade')"
+		},
+		{
+			"@id":"Dimensions('cmasRevenueType')/Hierarchies('cmasRevenueType')/Elements('CMAS Reporting Total Bingo')"
+		},
+		{
+			"@id":"Dimensions('cmasRevenueType')/Hierarchies('cmasRevenueType')/Elements('CMAS Reporting Total Tournaments')"
+		},
+		{
+			"@id":"Dimensions('cmasRevenueType')/Hierarchies('cmasRevenueType')/Elements('CMAS Reporting Total Other')"
+		}
+	]
+}

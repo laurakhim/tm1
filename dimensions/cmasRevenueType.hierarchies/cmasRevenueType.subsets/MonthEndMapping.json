@@ -1,0 +1,5 @@
+{
+	"@type":"Subset",
+	"Name":"MonthEndMapping",
+	"Expression":"{TM1FILTERBYPATTERN( {TM1SUBSETALL( [cmasRevenueType] )}, \"total bingo\"), TM1FILTERBYPATTERN( {TM1SUBSETALL( [cmasRevenueType] )}, \"Other Revenue\"),TM1FILTERBYPATTERN( {TM1SUBSETALL( [cmasRevenueType] )}, \"total tables\"),\rTM1FILTERBYPATTERN( {TM1SUBSETALL( [cmasRevenueType] )}, \"total tournaments\")}"
+}

@@ -1,0 +1,132 @@
+{
+	"@type":"Hierarchy",
+	"Name":"cmasPlayers",
+	"Elements":
+	[
+		{
+			"Name":"Total Players",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"PWXYZD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ABCDEFG",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"LMPMPNODOQ",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"593PL21",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"528PK814",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"103MH82",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"40NTZ12",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"5K7H7N02_623600",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"98220001511867",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"5DWNMH01_523700",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"5X3P4R01_922800",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"6C7L4K02_A31000",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"6X7X3N02_H31000",
+			"Type":"Numeric"
+		}
+	],
+	"Edges":
+	[
+		{
+			"ParentName":"Total Players",
+			"ComponentName":"PWXYZD",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Players",
+			"ComponentName":"ABCDEFG",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Players",
+			"ComponentName":"LMPMPNODOQ",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Players",
+			"ComponentName":"593PL21",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Players",
+			"ComponentName":"528PK814",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Players",
+			"ComponentName":"103MH82",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Players",
+			"ComponentName":"40NTZ12",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Players",
+			"ComponentName":"5K7H7N02_623600",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Players",
+			"ComponentName":"98220001511867",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Players",
+			"ComponentName":"5DWNMH01_523700",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Players",
+			"ComponentName":"5X3P4R01_922800",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Players",
+			"ComponentName":"6C7L4K02_A31000",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Players",
+			"ComponentName":"6X7X3N02_H31000",
+			"Weight":1
+		}
+	],
+	"Subsets@Code.links":[]
+}

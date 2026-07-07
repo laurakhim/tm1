@@ -1,0 +1,10 @@
+{
+	"@type":"Subset",
+	"Name":"CMAS Reporting Total Bingo",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('cmasRevenueType')/Hierarchies('cmasRevenueType')/Elements('CMAS Reporting Total Bingo')"
+		}
+	]
+}

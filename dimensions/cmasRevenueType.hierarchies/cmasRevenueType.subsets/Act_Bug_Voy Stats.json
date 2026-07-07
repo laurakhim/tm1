@@ -1,0 +1,16 @@
+{
+	"@type":"Subset",
+	"Name":"Act_Bug_Voy Stats",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('cmasRevenueType')/Hierarchies('cmasRevenueType')/Elements('CMAS Reporting')"
+		},
+		{
+			"@id":"Dimensions('cmasRevenueType')/Hierarchies('cmasRevenueType')/Elements('VOYAGE STATS')"
+		},
+		{
+			"@id":"Dimensions('cmasRevenueType')/Hierarchies('cmasRevenueType')/Elements('NO REV TYPE')"
+		}
+	]
+}

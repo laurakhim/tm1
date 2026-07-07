@@ -1,0 +1,41 @@
+{
+	"@type":"Hierarchy",
+	"Name":"cccdShip_MonthInfo",
+	"Elements":
+	[
+		{
+			"Name":"ALBD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"PCD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Total Operating Days",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"Operating Days",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Holidays",
+			"Type":"Numeric"
+		}
+	],
+	"Edges":
+	[
+		{
+			"ParentName":"Total Operating Days",
+			"ComponentName":"Operating Days",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Operating Days",
+			"ComponentName":"Holidays",
+			"Weight":1
+		}
+	],
+	"Subsets@Code.links":[]
+}

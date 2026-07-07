@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"cccdScenario",
+	"Hierarchies@Code.links":
+	[
+		"cccdScenario.hierarchies/cccdScenario.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('cccdScenario')/Hierarchies('cccdScenario')"
+	}
+}

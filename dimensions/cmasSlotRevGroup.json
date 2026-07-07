@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"cmasSlotRevGroup",
+	"Hierarchies@Code.links":
+	[
+		"cmasSlotRevGroup.hierarchies/cmasSlotRevGroup.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('cmasSlotRevGroup')/Hierarchies('cmasSlotRevGroup')"
+	}
+}

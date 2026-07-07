@@ -1,0 +1,5 @@
+{
+	"@type":"Subset",
+	"Name":"Default",
+	"Expression":"{[cccdVoyage2].[cccdVoyage2].MEMBERS}"
+}

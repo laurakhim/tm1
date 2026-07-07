@@ -1,0 +1,10 @@
+{
+	"@type":"Subset",
+	"Name":"zzAlloc",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('cccdYear')/Hierarchies('cccdYear')/Elements('2009')"
+		}
+	]
+}

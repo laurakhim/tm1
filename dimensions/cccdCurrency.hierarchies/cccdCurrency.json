@@ -1,0 +1,32 @@
+{
+	"@type":"Hierarchy",
+	"Name":"cccdCurrency",
+	"Elements":
+	[
+		{
+			"Name":"Total USD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"USD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"GBP",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"AUD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"EUR",
+			"Type":"Numeric"
+		}
+	],
+	"Subsets@Code.links":
+	[
+		"cccdCurrency.subsets/N-level.json",
+		"cccdCurrency.subsets/zzExportforCMAS.json"
+	]
+}

@@ -1,0 +1,222 @@
+{
+	"@type":"Hierarchy",
+	"Name":"cccdRev_GameType",
+	"Elements":
+	[
+		{
+			"Name":"Total Games",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"Tables",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Slots",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Tournaments",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"Table Tournament",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Slot Tournament",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Other Tournament",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Poker",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"PokerPro",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Texas Hold 'Em",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Casino Vault",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Safe Cracker",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Blackjack Pro",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Scratch",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Paradise Lotto",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Bingo",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Arcade",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Other",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"6 Bay Pusher",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Pushers Other",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Lottery",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Misc Income",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Virtual Sports",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Mobile",
+			"Type":"Numeric"
+		}
+	],
+	"Edges":
+	[
+		{
+			"ParentName":"Total Games",
+			"ComponentName":"Tables",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Games",
+			"ComponentName":"Slots",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Games",
+			"ComponentName":"Tournaments",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Games",
+			"ComponentName":"Poker",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Games",
+			"ComponentName":"Casino Vault",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Games",
+			"ComponentName":"Safe Cracker",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Games",
+			"ComponentName":"Blackjack Pro",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Games",
+			"ComponentName":"Scratch",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Games",
+			"ComponentName":"Paradise Lotto",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Games",
+			"ComponentName":"Bingo",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Games",
+			"ComponentName":"Arcade",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Games",
+			"ComponentName":"Other",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Games",
+			"ComponentName":"6 Bay Pusher",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Games",
+			"ComponentName":"Pushers Other",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Games",
+			"ComponentName":"Lottery",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Games",
+			"ComponentName":"Misc Income",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Games",
+			"ComponentName":"Virtual Sports",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Games",
+			"ComponentName":"Mobile",
+			"Weight":1
+		},
+		{
+			"ParentName":"Tournaments",
+			"ComponentName":"Table Tournament",
+			"Weight":1
+		},
+		{
+			"ParentName":"Tournaments",
+			"ComponentName":"Slot Tournament",
+			"Weight":1
+		},
+		{
+			"ParentName":"Tournaments",
+			"ComponentName":"Other Tournament",
+			"Weight":1
+		},
+		{
+			"ParentName":"Poker",
+			"ComponentName":"PokerPro",
+			"Weight":1
+		},
+		{
+			"ParentName":"Poker",
+			"ComponentName":"Texas Hold 'Em",
+			"Weight":1
+		}
+	],
+	"Subsets@Code.links":[]
+}

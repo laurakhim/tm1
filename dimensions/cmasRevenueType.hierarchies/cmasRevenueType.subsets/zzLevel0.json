@@ -1,0 +1,5 @@
+{
+	"@type":"Subset",
+	"Name":"zzLevel0",
+	"Expression":"{{TM1FILTERBYLEVEL(TM1SUBSETALL([cmasRevenueType].[cmasRevenueType]) , 0)}}"
+}

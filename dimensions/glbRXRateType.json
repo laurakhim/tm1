@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"glbRXRateType",
+	"Hierarchies@Code.links":
+	[
+		"glbRXRateType.hierarchies/glbRXRateType.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('glbRXRateType')/Hierarchies('glbRXRateType')"
+	}
+}

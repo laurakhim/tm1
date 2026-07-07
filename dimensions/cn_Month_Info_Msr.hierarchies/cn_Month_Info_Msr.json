@@ -1,0 +1,12 @@
+{
+	"@type":"Hierarchy",
+	"Name":"cn_Month_Info_Msr",
+	"Elements":
+	[
+		{
+			"Name":"ACT or FCST",
+			"Type":"String"
+		}
+	],
+	"Subsets@Code.links":[]
+}

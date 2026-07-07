@@ -1,0 +1,13 @@
+{
+	"@type":"Subset",
+	"Name":"zzSURF Ships",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('cccdShip')/Hierarchies('cccdShip')/Elements('469')"
+		},
+		{
+			"@id":"Dimensions('cccdShip')/Hierarchies('cccdShip')/Elements('453')"
+		}
+	]
+}

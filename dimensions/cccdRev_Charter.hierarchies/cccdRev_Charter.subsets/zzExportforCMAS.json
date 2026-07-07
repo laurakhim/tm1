@@ -1,0 +1,142 @@
+{
+	"@type":"Subset",
+	"Name":"zzExportforCMAS",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')/Elements('No Charter')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')/Elements('Full Casino Charter')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')/Elements('MKTG-Special_Events')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')/Elements('MKTG-Glenn Group')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')/Elements('MKTG-In-House Promotions')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')/Elements('MKTG-Special Events')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')/Elements('MKTG-Acquisition')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')/Elements('MKTG-Debarkation Offer')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')/Elements('MKTG-Direct Marketing')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')/Elements('MKTG-Direct Sourced Groups')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')/Elements('MKTG-Third Party Groups')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')/Elements('MKTG-VIP Groups')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')/Elements('MKTG-Diamond Stream')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')/Elements('Wells Fargo')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')/Elements('Unity Group')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')/Elements('The Rock the Boat IX')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')/Elements('The Nation')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')/Elements('Templeton')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')/Elements('Summit of the Americas')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')/Elements('Smooth Jazz')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')/Elements('Sixthman')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')/Elements('Rose Tours & Travel, Inc')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')/Elements('RSVP')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')/Elements('Olivia')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')/Elements('Mathworks')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')/Elements('Legendary R&B')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')/Elements('Koz')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')/Elements('K-Love')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')/Elements('Jazz Cruise')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')/Elements('Inspiration')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')/Elements('Girls Getaway')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')/Elements('Gertrude Byrne')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')/Elements('German')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')/Elements('French')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')/Elements('Festival at Sea')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')/Elements('Distinguished Members')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')/Elements('Delbert McClinton')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')/Elements('Cruise Charter Ventures')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')/Elements('Christian Group/Cruises')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')/Elements('Brazilian')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')/Elements('Bare Necessities')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')/Elements('ABC Supply')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')/Elements('A simple Man')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')/Elements('Charter')"
+		},
+		{
+			"@id":"Dimensions('cccdRev_Charter')/Hierarchies('cccdRev_Charter')/Elements('No Charter')"
+		}
+	]
+}

@@ -1,0 +1,97 @@
+{
+	"@type":"Hierarchy",
+	"Name":"cccdRev_Analysis_Msr",
+	"Elements":
+	[
+		{
+			"Name":"WIN",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Coin In",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Drop",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"PCD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"ALBD",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"PAX Count",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Operating Days",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Win per PCD",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"Win per ALBD",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"Coin In per PCD",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"Coin In per ALBD",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"Drop per PCD",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"Drop per ALBD",
+			"Type":"Consolidated"
+		}
+	],
+	"Edges":
+	[
+		{
+			"ParentName":"Win per PCD",
+			"ComponentName":"WIN",
+			"Weight":1
+		},
+		{
+			"ParentName":"Win per ALBD",
+			"ComponentName":"WIN",
+			"Weight":1
+		},
+		{
+			"ParentName":"Coin In per PCD",
+			"ComponentName":"Coin In",
+			"Weight":1
+		},
+		{
+			"ParentName":"Coin In per ALBD",
+			"ComponentName":"Coin In",
+			"Weight":1
+		},
+		{
+			"ParentName":"Drop per PCD",
+			"ComponentName":"Drop",
+			"Weight":1
+		},
+		{
+			"ParentName":"Drop per ALBD",
+			"ComponentName":"Drop",
+			"Weight":1
+		}
+	],
+	"Subsets@Code.links":
+	[
+		"cccdRev_Analysis_Msr.subsets/N-level.json",
+		"cccdRev_Analysis_Msr.subsets/zzExportforCMAS.json"
+	]
+}

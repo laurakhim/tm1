@@ -1,0 +1,13 @@
+{
+	"@type":"Subset",
+	"Name":"zzCompareVoyages",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('cccdScenario')/Hierarchies('cccdScenario')/Elements('Forecast 7')"
+		},
+		{
+			"@id":"Dimensions('cccdScenario')/Hierarchies('cccdScenario')/Elements('Forecast 4')"
+		}
+	]
+}

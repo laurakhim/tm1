@@ -1,0 +1,10 @@
+{
+	"@type":"Subset",
+	"Name":"zzDataManager",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('cccdShip')/Hierarchies('cccdShip')/Elements('000')"
+		}
+	]
+}

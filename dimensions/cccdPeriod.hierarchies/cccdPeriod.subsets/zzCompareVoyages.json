@@ -1,0 +1,25 @@
+{
+	"@type":"Subset",
+	"Name":"zzCompareVoyages",
+	"Elements":
+	[
+		{
+			"@id":"Dimensions('cccdPeriod')/Hierarchies('cccdPeriod')/Elements('Nov')"
+		},
+		{
+			"@id":"Dimensions('cccdPeriod')/Hierarchies('cccdPeriod')/Elements('Oct')"
+		},
+		{
+			"@id":"Dimensions('cccdPeriod')/Hierarchies('cccdPeriod')/Elements('Sep')"
+		},
+		{
+			"@id":"Dimensions('cccdPeriod')/Hierarchies('cccdPeriod')/Elements('Aug')"
+		},
+		{
+			"@id":"Dimensions('cccdPeriod')/Hierarchies('cccdPeriod')/Elements('Jul')"
+		},
+		{
+			"@id":"Dimensions('cccdPeriod')/Hierarchies('cccdPeriod')/Elements('Jun')"
+		}
+	]
+}

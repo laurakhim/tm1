@@ -1,0 +1,35 @@
+{
+	"@type":"Hierarchy",
+	"Name":"Test Selection Parameter",
+	"Elements":
+	[
+		{
+			"Name":"OPSector",
+			"Type":"String"
+		},
+		{
+			"Name":"Business Unit",
+			"Type":"String"
+		},
+		{
+			"Name":"Organization",
+			"Type":"String"
+		},
+		{
+			"Name":"Segment",
+			"Type":"String"
+		},
+		{
+			"Name":"Subset Name",
+			"Type":"String"
+		},
+		{
+			"Name":"ORG Element",
+			"Type":"String"
+		}
+	],
+	"Subsets@Code.links":
+	[
+		"Test Selection Parameter.subsets/SelfRef.json"
+	]
+}

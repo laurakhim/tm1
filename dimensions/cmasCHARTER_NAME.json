@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"cmasCHARTER_NAME",
+	"Hierarchies@Code.links":
+	[
+		"cmasCHARTER_NAME.hierarchies/cmasCHARTER_NAME.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('cmasCHARTER_NAME')/Hierarchies('cmasCHARTER_NAME')"
+	}
+}

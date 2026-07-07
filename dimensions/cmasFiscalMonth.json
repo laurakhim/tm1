@@ -1,0 +1,12 @@
+{
+	"@type":"Dimension",
+	"Name":"cmasFiscalMonth",
+	"Hierarchies@Code.links":
+	[
+		"cmasFiscalMonth.hierarchies/cmasFiscalMonth.json"
+	],
+	"DefaultHierarchy":
+	{
+		"@id":"Dimensions('cmasFiscalMonth')/Hierarchies('cmasFiscalMonth')"
+	}
+}

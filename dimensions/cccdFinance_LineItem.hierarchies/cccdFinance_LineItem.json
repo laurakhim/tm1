@@ -1,0 +1,690 @@
+{
+	"@type":"Hierarchy",
+	"Name":"cccdFinance_LineItem",
+	"Elements":
+	[
+		{
+			"Name":"Total Line Items",
+			"Type":"Consolidated"
+		},
+		{
+			"Name":"Line 1",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 2",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 3",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 4",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 5",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 6",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 7",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 8",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 9",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 10",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 11",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 12",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 13",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 14",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 15",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 16",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 17",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 18",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 19",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 20",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 21",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 22",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 23",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 24",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 25",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 26",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 27",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 28",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 29",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 30",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 31",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 32",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 33",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 34",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 35",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 36",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 37",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 38",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 39",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 40",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 41",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 42",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 43",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 44",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 45",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 46",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 47",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 48",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 49",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 50",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 51",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 52",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 53",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 54",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 55",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 56",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 57",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 58",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 59",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 60",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 61",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 62",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 63",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 64",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 65",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 66",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 67",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 68",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 69",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 70",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 71",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 72",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 73",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 74",
+			"Type":"Numeric"
+		},
+		{
+			"Name":"Line 75",
+			"Type":"Numeric"
+		}
+	],
+	"Edges":
+	[
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 1",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 2",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 3",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 4",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 5",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 6",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 7",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 8",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 9",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 10",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 11",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 12",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 13",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 14",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 15",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 16",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 17",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 18",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 19",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 20",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 21",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 22",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 23",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 24",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 25",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 26",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 27",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 28",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 29",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 30",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 31",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 32",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 33",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 34",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 35",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 36",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 37",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 38",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 39",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 40",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 41",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 42",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 43",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 44",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 45",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 46",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 47",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 48",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 49",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 50",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 51",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 52",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 53",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 54",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 55",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 56",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 57",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 58",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 59",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 60",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 61",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 62",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 63",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 64",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 65",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 66",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 67",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 68",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 69",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 70",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 71",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 72",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 73",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 74",
+			"Weight":1
+		},
+		{
+			"ParentName":"Total Line Items",
+			"ComponentName":"Line 75",
+			"Weight":1
+		}
+	],
+	"Subsets@Code.links":[]
+}

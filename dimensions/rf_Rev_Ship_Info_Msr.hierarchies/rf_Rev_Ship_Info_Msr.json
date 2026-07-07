@@ -1,0 +1,16 @@
+{
+	"@type":"Hierarchy",
+	"Name":"rf_Rev_Ship_Info_Msr",
+	"Elements":
+	[
+		{
+			"Name":"ALB Override",
+			"Type":"String"
+		},
+		{
+			"Name":"ALB",
+			"Type":"Numeric"
+		}
+	],
+	"Subsets@Code.links":[]
+}

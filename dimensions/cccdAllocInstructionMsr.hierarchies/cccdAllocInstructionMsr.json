@@ -1,0 +1,24 @@
+{
+	"@type":"Hierarchy",
+	"Name":"cccdAllocInstructionMsr",
+	"Elements":
+	[
+		{
+			"Name":"Location",
+			"Type":"String"
+		},
+		{
+			"Name":"Center",
+			"Type":"String"
+		},
+		{
+			"Name":"Account",
+			"Type":"String"
+		},
+		{
+			"Name":"AllocType",
+			"Type":"String"
+		}
+	],
+	"Subsets@Code.links":[]
+}
