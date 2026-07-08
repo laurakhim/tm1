@@ -1,0 +1,21 @@
+{
+	"@type":"Process",
+	"Name":"DATA - Export - SURF0 - Zero SURF_Voyage_Export",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"DATA - Export - SURF0 - Zero SURF_Voyage_Export.ti",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":
+	[
+		{
+			"Name":"pBrand",
+			"Prompt":"Brand",
+			"Value":"",
+			"Type":"String"
+		}
+	],
+	"Variables":[],
+	"UID": "176703196400010"
+}

@@ -1,0 +1,42 @@
+#region Prolog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#SaveDataAll;
+
+# The following code calls the CLEANUP.BAT file in the server data directory.
+# NOTE:  all parameters to the batch file have spaces on the edges of the strings.
+#===============================================================
+
+strServerPath= CELLGETS( '}cccdControls', 'Value', 'CleanUp Path');
+strAppName = ' ' | CELLGETS( '}cccdControls', 'Value', 'Application Name') | ' ';
+strBATCall= strServerPath | 'CleanUp.bat ';
+strDataPath= CELLGETS( '}cccdControls', 'Value', 'Server Data Directory');
+strDataDir= ' ' | strDataPath | ' ';
+strTimeStamp = ' ' | TIMST (NOW, '\Y\m\d\h\i\s' ) | ' ';
+strLogDays=' 30 ';
+strZipDays=' 30 ';
+
+
+
+
+
+#endregion
+#region Metadata
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion
+#region Data
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion
+#region Epilog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#ExecuteCommand( strBATCall | strDataDir | strTimeStamp | strLogDays | strZipDays | strAppName, 1 );
+#endregion

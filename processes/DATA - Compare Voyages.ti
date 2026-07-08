@@ -1,0 +1,180 @@
+#region Prolog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+IF( pScenario1 @= pScenario2 % pStartMonth @= 'Dec' );
+
+  ProcesSquit;
+  
+ENDIF;
+
+
+strRevAnalysisCube= 'cccdRev_Analysis';
+strRevInfoCube = 'cccdRev_Info';
+strFxRatesCube = '}cccdFxRates';
+strControlCube = '}cccdControls';
+strScenario1= pScenario1;
+strScenario2= pScenario2;
+strYear = pYear;
+numHeaderFlag = 0;
+strDim1 = 'cccdVoyage1';
+strDim2 = 'cccdVoyage2';
+
+#====================================================
+#>>> Source View
+#====================================================
+ 
+strCube = strRevAnalysisCube;
+strView = 'zzCompareVoyages';
+strSub = strView;
+ 
+IF ( VIEWEXISTS ( strCube, strView) =1);
+     VIEWDESTROY ( strCube, strView);
+ENDIF;
+ 
+VIEWCREATE ( strCube, strView);
+ 
+###### Scenario Subset
+strDim = 'cccdScenario';
+ 
+IF ( SUBSETEXISTS ( strDim, strSub) = 1);
+     SUBSETDESTROY ( strDim, strSub);
+ENDIF;
+ 
+SUBSETCREATE ( strDim, strSub);
+
+SUBSETELEMENTINSERT ( strDim, strSub, strScenario1, 1);
+SUBSETELEMENTINSERT ( strDim, strSub, strScenario2, 1);
+
+VIEWSUBSETASSIGN ( strCube, strView, strDim, strSub);
+ 
+###### Year Subset
+strDim = 'cccdYear';
+ 
+IF ( SUBSETEXISTS ( strDim, strSub) = 1);
+     SUBSETDESTROY ( strDim, strSub);
+ENDIF;
+ 
+SUBSETCREATE ( strDim, strSub);
+SUBSETELEMENTINSERT ( strDim, strSub, strYear, 1);
+ 
+VIEWSUBSETASSIGN ( strCube, strView, strDim, strSub);
+
+###### Period Subset
+###### Not factoring in December since will not need to compare December in this type of analysis.
+
+strDim = 'cccdPeriod';
+
+IF ( SUBSETEXISTS ( strDim, strSub) = 1);
+     SUBSETDESTROY ( strDim, strSub);
+ENDIF;
+
+SUBSETCREATE ( strDim, strSub);
+
+      
+    intCtr = numbr( ATTRS ( strDim, pStartMonth , 'MonthVal' ) );
+    
+      WHILE ( intCtr <= 11 );
+
+		IF( intCtr < 10 );
+        
+        Month = '0' | numbertostring( intCtr );
+        
+        ELSE;
+        
+        Month = numbertostring( intCtr );
+        
+        ENDIF;
+        
+		strMonth = DimensionElementPrincipalName ( strDim, Month) ;
+        
+		SUBSETELEMENTINSERT ( strDim, strSub, strMonth, 1);
+
+		intCtr = intCtr + 1;
+
+      END;
+
+VIEWSUBSETASSIGN ( strCube, strView, strDim, strSub);
+ 
+ 
+###### View setting
+
+ViewExtractSkipCalcsSet (strCube, strView, 1);
+ViewExtractSkipZeroesSet (strCube, strView, 1);
+ViewExtractSkipRuleValuesSet (strCube, strView, 0);
+ViewSuppressZeroesSet(strCube, strView, 1);
+
+DatasourceCubeview= strView;
+
+DimensionDeleteAllElements( strDim1);
+DimensionDeleteAllElements( strDim2);
+
+
+#Processbreak;
+
+#endregion
+#region Metadata
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+
+
+#Pull data from info cube
+
+#  numStartDate = CELLGETN(strRevInfoCube, vScenario, vYear, vShip, vRev_Index, 'Start Date - Period ' | '1') - 21916;
+#  numEndDate = CELLGETN(strRevInfoCube, vScenario, vYear, vShip, vRev_Index, 'End Date - Period ' | '2' ) - 21916;
+#  strOPCOVoyageID = CELLGETS(strRevInfoCube, vScenario, vYear, vShip, vRev_Index, 'OPCO Voyage ID');
+
+dimFinPeriods = 'cccdFinPeriods';
+strRevInfoFinPeriodCube = 'cccdRev_Info_FinPeriod';
+
+i = 1;
+numDimSize = DIMSIZ(dimFinPeriods);
+WHILE (i <= numDimSize); 
+    strFinPeriod = DIMNM( dimFinPeriods, i );
+    IF (CELLGETS(strRevInfoFinPeriodCube, vScenario, vYear, strFinPeriod, vShip, vRev_Index, 'Year' ) @= vYear &
+       CELLGETS(strRevInfoFinPeriodCube, vScenario, vYear, strFinPeriod, vShip, vRev_Index, 'Period' ) @= vPeriod);
+          numStartDate = CELLGETN(strRevInfoFinPeriodCube, vScenario, vYear, strFinPeriod, vShip, vRev_Index, 'Start Date')- 21916;
+          numEndDate = CELLGETN(strRevInfoFinPeriodCube, vScenario, vYear, strFinPeriod, vShip, vRev_Index, 'End Date')- 21916;
+
+        #Pull data from info cube
+          strOPCOVoyageID = CELLGETS(strRevInfoCube, vScenario, vYear, vShip, vRev_Index, 'OPCO Voyage ID');
+
+        #Create unique Voyage ID
+
+        strVoyage= vship | '_' | DATE(numStartDate , 1) | '_' | DATE(numEndDate , 1) |  '_' | vRev_Itinerary;
+
+        #IF (vScenario @= strScenario1) ;
+        #IF( vship @= '228') ;
+
+
+        IF ( vScenario @= strScenario1 &  DIMIX ( strDim1, strVoyage) =0 );
+          DIMENSIONELEMENTINSERT ( strDim1, '', strVoyage, 'N');
+        ENDIF;
+
+        IF ( vScenario @= strScenario2 &  DIMIX ( strDim2, strVoyage) =0 );
+            DIMENSIONELEMENTINSERT ( strDim2, '', strVoyage, 'N');
+        ENDIF;
+  
+    ENDIF; 
+    i = i+ 1;
+END;
+
+
+#endregion
+#region Data
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+
+
+
+#endregion
+#region Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+EXECUTEPROCESS ( 'DATA - Compare Voyages2');
+#endregion

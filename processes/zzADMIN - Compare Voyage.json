@@ -1,0 +1,25 @@
+{
+	"@type":"Process",
+	"Name":"zzADMIN - Compare Voyage",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"zzADMIN - Compare Voyage.ti",
+	"DataSource":
+	{
+		"Type":"TM1DimensionSubset",
+		"dataSourceNameForServer":"cccdVoyage1",
+		"dataSourceNameForClient":"cccdVoyage1",
+		"subset":"All"
+	},
+	"Parameters":[],
+	"Variables":
+	[
+		{
+			"Name":"vElem",
+			"Type":"String",
+			"Position":1,
+			"StartByte":0,
+			"EndByte":0
+		}
+	],
+	"UID": "176703196400046"
+}

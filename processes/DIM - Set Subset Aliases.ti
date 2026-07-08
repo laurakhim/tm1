@@ -1,0 +1,42 @@
+#region Prolog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#endregion
+#region Metadata
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion
+#region Data
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion
+#region Epilog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+
+SubsetAliasSet( 'cccdAccount', 'Default', 'CodeName' );
+SubsetAliasSet( 'cccdAccount', 'Account-N-Level-Desc', 'CodeName' );
+SubsetAliasSet( 'cccdAccount', 'Account-N-Level-Exclude 7xxxxx', 'CodeName' );
+SubsetAliasSet( 'cccdAccount', 'Account-Global-Submission', 'CodeName' );
+SubsetAliasSet( 'cccdAccount', 'Account-N-Level-Exclude 7xxxxx', 'CodeName' );
+
+SubsetAliasSet( 'cccdCenter', 'Default', 'CodeName' );
+SubsetAliasSet( 'cccdCenter', 'Center-N-Level-Exclude-T', 'CodeName' );
+
+SubsetAliasSet( 'cccdAnalysis', 'Default', 'CodeName' );
+SubsetAliasSet( 'cccdAnalysis', 'Analysis-N-Level-Exclude-T', 'CodeName' );
+
+SubsetAliasSet( 'cccdShip', 'Default', 'CodeName' );
+SubsetAliasSet( 'cccdShip', 'N-level-Desc', 'CodeName' );
+SubsetAliasSet( 'cccdShip', 'N-level-Desc with Total', 'CodeName' );
+SubsetAliasSet( 'cccdShip', 'Ship-N-Level-Exclude-T', 'CodeName' );
+SubsetAliasSet( 'cccdShip', 'NA Brand', 'CodeName' );
+SubsetAliasSet( 'cccdShip', 'cccdFinance default', 'CodeName' );
+#endregion

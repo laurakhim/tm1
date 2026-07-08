@@ -1,0 +1,136 @@
+#region Prolog
+
+#EXECUTEPROCESS ( 'CMAS - Operating Segments');
+#EXECUTEPROCESS ( 'SURF - Operating Segments New');
+
+strCube = 'cmasOperatingSegmentAnalysis';
+strRevenueTypeParent = 'Total Slots';
+strScen = 'Actual_Test';
+strSURFShips = 'Datasource from SURF';
+strControlCube = '}cccdControls';
+
+#strMonthEndYear = CELLGETS ( strControlCube, 'Value', 'MonthEnd Actual Year' );
+#strMonthEndMonth = CELLGETS ( strControlCube, 'Value', 'MonthEnd Actual Month' );
+strMonthEndYear = CELLGETS ( strControlCube, 'Value', 'SURF Load Year' );
+strMonthEndMonth = CELLGETS ( strControlCube, 'Value', 'SURF Load Month' );
+#
+#====================================================
+#>>> Zeroout Total SLOT Revenue
+#====================================================
+
+# Will not need when go live because zero out will happen during the CMAS Slots load TI
+#EXECUTEPROCESS ('Zero Cube View', 'pCube', strCube, 
+#				'pFilterDim1', 'cmasScenario', 'pFilterElement1', strScen, 
+#				'pFilterDim2', 'cmasYear', 'pFilterElement2', strMonthEndYear,
+#				'pFilterDim3', 'cmasMonth', 'pFilterElement3', strMonthEndMonth,
+#                'pRollupDim1', 'cmasRevenueType','pRollupElement1', strRevenueTypeParent);
+#                'pRollupDim2', 'cccdShip','pRollupElement2', strSURFShips);
+
+#PROCESSBREAK;
+
+#endregion
+#region Metadata
+strYear = FYEAR;
+strMonth =  SUBST ( PERIODNAME , 1, 3 ) ;
+StartDate =  DAYNO( SUBST( ACTSTARTDATE, 1, 10 ) )  + 21916 ;
+GoLiveDate = CELLGETN ( 'cn_surf_dates' , GSTID , 'Serial Date' ) ;
+
+IF ( ( strYear @<> strMonthEndYear % strMonth @<> strMonthEndMonth ) % value = 0 );
+     ITEMSKIP;
+ENDIF;   
+
+IF(  StartDate < GoLiveDate  ) ;
+    ItemSkip;
+ENDIF;
+
+#=======================
+# Add base level types
+#=======================
+
+# Convert game type.  i.e. 0.1 to 010
+
+strRev =  REVENUE_GROUP ;
+  IF(strRev @= 'Est Slot Drop Current Period' % strRev @= 'Est Slot Drop Previous Period');
+       strRev = strRev;
+  ELSEIf ( SCAN ( '.'  , strRev ) = 2 & LONG ( strRev ) = 3);
+      strRev = subst ( strRev, 1 , 1 ) | subst ( strRev, 3 , 1 ) | '0' ;
+  ELSEIF( SCAN (  '.'  , strRev  ) = 2 & LONG ( strRev ) = 4) ;
+      strRev =  subst ( strRev, 1 , 1 ) | subst ( strRev, 3 , 2 ) ;
+  ELSEIF( SCAN (  '.'  , strRev ) = 0 );
+      strRev =  strRev | '00'  ;
+  ENDIF;
+
+  IF( strRev @= 'Est Slot Drop Current Period' % strRev @= 'Est Slot Drop Previous Period' );
+        strElem = strRev;
+  ELSE;
+        strElem = CURRENCY | '_' | strRev;
+  ENDIF;
+      
+strDim = 'cmasRevenueType';
+strParent = strRevenueTypeParent;
+
+IF ( DIMIX ( strDim,  strElem ) =0);
+    DIMENSIONELEMENTINSERT ( strDim, ' ', strElem, 'N');
+    DIMENSIONELEMENTCOMPONENTADD ( strDim, strParent, strElem, 1);
+ENDIF;
+#endregion
+#region Data
+strYear = FYEAR;
+strMonth =  SUBST ( PERIODNAME , 1, 3 ) ;
+StartDate =  DAYNO( SUBST( ACTSTARTDATE, 1, 10 ) )  + 21916 ;
+GoLiveDate = CELLGETN ( 'cn_surf_dates' , GSTID , 'Serial Date' ) ;
+
+IF(  StartDate < GoLiveDate  ) ;
+    ItemSkip;
+ENDIF;
+
+IF ( ( strYear @<> strMonthEndYear % strMonth @<> strMonthEndMonth ) % value = 0 );
+     ITEMSKIP;
+ENDIF;   
+
+OS_ID = 'OS.' | TRIM( SUBST ( FS_ID, 4, 100 ) );
+strItinerary = CELLGETS ( 'cmasOperatingSegmentInfo', OS_ID, 'ITINERARY_ID');
+strPort = CELLGETS ( 'cmasOperatingSegmentInfo', OS_ID, 'PORT_OF_DEPARTURE');
+strCharter = CELLGETS ( 'cmasOperatingSegmentInfo', OS_ID, 'CHARTER_NAME');
+
+# 01/28/26 WG Use GSTID until Location_Code is field is fixed in SURF 
+strShip = IF(LONG(SHIP_ID)=2, '0' | GSTID, GSTID);
+#strShip = IF(LONG(SHIP_ID)=2, '0' | SHIP_ID, SHIP_ID);
+
+strCurrency = CELLGETS ( 'cmasOperatingSegmentInfo', OS_ID, 'CURRENCY_ID');
+strOpDays = NUMBERTOSTRING ( CELLGETN ( 'cmasOperatingSegmentInfo', OS_ID, 'OPERATING_DAYS') ) | '-Day';
+
+strRev =  REVENUE_GROUP ;
+  IF(strRev @= 'Est Slot Drop Current Period' % strRev @= 'Est Slot Drop Previous Period');
+       strRev = strRev;
+  ELSEIf ( SCAN ( '.'  , strRev ) = 2 & LONG ( strRev ) = 3);
+      strRev = subst ( strRev, 1 , 1 ) | subst ( strRev, 3 , 1 ) | '0' ;
+  ELSEIF( SCAN (  '.'  , strRev  ) = 2 & LONG ( strRev ) = 4) ;
+      strRev =  subst ( strRev, 1 , 1 ) | subst ( strRev, 3 , 2 ) ;
+  ELSEIF( SCAN (  '.'  , strRev ) = 0 );
+      strRev =  strRev | '00'  ;
+  ENDIF;
+
+  IF( strRev @= 'Est Slot Drop Current Period' % strRev @= 'Est Slot Drop Previous Period' );
+        strRevType = strRev;
+  ELSE;
+        strRevType = CURRENCY | '_' | strRev;
+  ENDIF;
+
+#ASCIIOUTPUT ( strExportFile ,strCube, strShip, OS_ID,  revenue_group, strRev, strRevType);
+ 
+#SLOTWIN_ACTUAL
+#COIN_IN
+#DROP
+
+IF ( MEASURE @='WIN' % MEASURE @='COININ' % MEASURE @='DROP' % MEASURE @='COUNT_DISCREPANCY');
+
+  IF(MEASURE @= 'WIN');
+  	MEASURE = 'SLOTWIN_ACTUAL';
+  ENDIF;
+
+CellIncrementN ( VALUE, strCube, strShip, OS_ID,  strPort, strCharter, strItinerary, strOpDays, strRevType, strCurrency, strScen, 
+'Original', strYear, strMonth, MEASURE);
+
+ENDIF;
+#endregion

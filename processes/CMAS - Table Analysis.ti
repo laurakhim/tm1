@@ -1,0 +1,175 @@
+#region Prolog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+
+strCube = 'cmasOperatingSegmentAnalysis';
+strRevenueTypeParent = 'Total Tables';
+#strScen = 'Actual';
+strScen = 'Actual_Test' ;
+
+strCube2 = 'cmasGamingDays_OperatingSegmentAnalysis';
+
+strControlCube = '}cccdControls';
+strMonthEndYear = CELLGETS ( strControlCube, 'Value', 'MonthEnd Actual Year' );
+strMonthEndMonth = CELLGETS ( strControlCube, 'Value', 'MonthEnd Actual Month' );
+
+#--------------------
+#TURN LOGGING OFF
+#--------------------
+#CUBESETLOGCHANGES  ( strCube , 0 ) ;
+
+#====================================================
+#>>> Zeroout Total TOURNAMENT Revenue
+#====================================================
+
+EXECUTEPROCESS ('Zero Cube View', 'pCube', strCube, 
+				'pFilterDim1', 'cmasScenario', 'pFilterElement1', strScen, 
+				'pFilterDim2', 'cmasYear', 'pFilterElement2', strMonthEndYear,
+				'pFilterDim3', 'cmasMonth', 'pFilterElement3', strMonthEndMonth,
+                'pRollupDim1', 'cmasRevenueType','pRollupElement1', strRevenueTypeParent);
+
+strFinMonthInfoCube = '}cccdFinance_MonthInfo';
+strCCLCutYear = '2019';
+strCCLCutMonth = 'Mar';
+numSunriseCutOff = CELLGETN(strFinMonthInfoCube,strCCLCutYear,strCCLCutMonth,'Start-Of-Month');
+
+strFinMonthInfoCube = '}cccdFinance_MonthInfo';
+strCCLCutYear = '2020';
+strCCLCutMonth = 'Mar';
+numRadianceCutOff = CELLGETN(strFinMonthInfoCube,strCCLCutYear,strCCLCutMonth,'Start-Of-Month');
+
+#endregion
+#region Metadata
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#strYear = SUBST ( CELLGETS ( 'cmasOperatingSegmentInfo', OS_ID, 'FY_ID'), 3, 4);
+
+strYear = SUBST ( FY, 3, 4 );
+strMonth = ATTRS ( 'cmasFiscalMonth', SUBST ( FM , 8, 2 ), 'Month');
+
+IF ( ( strYear @<> strMonthEndYear % strMonth @<> strMonthEndMonth ) % value = 0 );
+#IF ( strYear @<> strMonthEndYear % value = 0 );
+     ITEMSKIP;
+ENDIF;   
+
+#=======================
+# Add base level types
+#=======================
+
+### 06/07/23 WG Map poker games that's not PokerPro to Poker Table which goes under Other Rev
+
+IF ( GAME_TYPE @= 'PK' & SUBST( GAME_ID, 5, 3) @<> 'PKR' );
+  SESSION_ID = 'Poker TABLE';
+ELSE;
+  SESSION_ID = GAME_ID | ' - ' | GAME_DESC | ' - ' | GAME_TYPE;
+ENDIF;
+
+
+strElem = SESSION_ID;
+strDim = 'cmasRevenueType';
+strParent = strRevenueTypeParent;
+
+IF ( DIMIX ( strDim, strElem) =0);
+    DIMENSIONELEMENTINSERT ( strDim, ' ', strElem, 'N');
+    DIMENSIONELEMENTCOMPONENTADD ( strDim, strParent, strElem, 1);
+ENDIF;
+
+
+strElem = MEASURE;
+strDim = 'cmasMeasure';
+
+IF ( DIMIX ( strDim, strElem) =0);
+    DIMENSIONELEMENTINSERT ( strDim, ' ', strElem, 'N');
+ENDIF;
+
+
+#endregion
+#region Data
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#strYear = SUBST ( CELLGETS ( 'cmasOperatingSegmentInfo', OS_ID, 'FY_ID'), 3, 4);
+#strMonth = ATTRS ( 'cmasFiscalMonth', SUBST ( CELLGETS ( 'cmasOperatingSegmentInfo', OS_ID, 'FM_ID'), 8, 2), 'Month');
+
+strYear = SUBST ( FY, 3, 4 );
+strMonth = ATTRS ( 'cmasFiscalMonth', SUBST ( FM , 8, 2 ), 'Month');
+
+IF ( ( strYear @<> strMonthEndYear % strMonth @<> strMonthEndMonth ) % value = 0 );
+#IF ( strYear @<> strMonthEndYear % value = 0 );
+     ITEMSKIP;
+ENDIF;   
+
+### 06/07/23 WG Map poker games that's not PokerPro to Poker Table which goes under Other Rev
+IF ( GAME_TYPE @= 'PK' & SUBST( GAME_ID, 5, 3) @<> 'PKR' );
+  SESSION_ID = 'Poker TABLE';
+ELSE;
+  SESSION_ID = GAME_ID | ' - ' | GAME_DESC | ' - ' | GAME_TYPE;
+ENDIF;
+
+strItinerary = CELLGETS ( 'cmasOperatingSegmentInfo', OS_ID, 'ITINERARY_ID');
+strPort = CELLGETS ( 'cmasOperatingSegmentInfo', OS_ID, 'PORT_OF_DEPARTURE');
+strCharter = CELLGETS ( 'cmasOperatingSegmentInfo', OS_ID, 'CHARTER_NAME');
+strShip = CELLGETS ( 'cmasOperatingSegmentInfo', OS_ID, 'CASINO_CODE');
+strCurrency = CELLGETS ( 'cmasOperatingSegmentInfo', OS_ID, 'CURRENCY_ID');
+strOpDays = NUMBERTOSTRING ( CELLGETN ( 'cmasOperatingSegmentInfo', OS_ID, 'OPERATING_DAYS') ) | '-Day';
+
+# for voyages on Sunrise after 4/1/19, put into 217)
+IF (strShip @= 'X217');
+   numDateStamp = CELLGETN(strFinMonthInfoCube,strYear,strMonth,'Start-Of-Month');
+   IF ((numDateStamp > numSunriseCutOff));
+       strShip = '217';
+   ENDIF;
+ENDIF;
+
+# for voyages on Radiance after 3/2/20, put into 218)
+IF (strShip @= 'X218');
+   numDateStamp = CELLGETN(strFinMonthInfoCube,strYear,strMonth,'Start-Of-Month');
+   IF ((numDateStamp > numRadianceCutOff));
+       strShip = '218';
+   ENDIF;
+ENDIF;
+
+CellIncrementN ( VALUE, strCube, strShip, OS_ID,  strPort, strCharter, strItinerary, strOpDays, SESSION_ID, strCurrency, strScen, 'Original', 
+strYear, strMonth, MEASURE);
+
+
+#====Update Parent 1 based on last two initials of the session ID
+# SC.TBL.00013 - BJ-04 - PK
+IF ( ATTRS ( 'cmasRevenueType', SESSION_ID, 'Parent 1') @= ' ');
+
+     # Look for string that starts with "-" in the last 4 characters
+     strLast4 = SUBST ( SESSION_ID , LONG ( SESSION_ID ) -4 +1, 4);
+     IF( SUBST( strLast4, 1, 1 ) @= '-' );
+        strLast2 = SUBST ( strLast4, 3, 2 );
+     ELSE;
+        ITEMSKIP;
+     ENDIF;
+
+
+     IF( DIMIX ( 'cmasTableRevType' , strLast2 ) <> 0 );
+        strParent1= ATTRS ( 'cmasTableRevType' , strLast2, 'Parent 1');
+        ATTRPUTS ( strParent1, 'cmasRevenueType', SESSION_ID, 'Parent 1');
+     ELSE;
+        ITEMSKIP;
+     ENDIF;
+
+
+ENDIF;
+
+
+#endregion
+#region Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+#--------------------
+#SET LOGGING BACK TO ORIINGAL LOGGING PARAMETER
+#--------------------
+#CUBESETLOGCHANGES  ( strCube , 1 ) ;
+
+
+#endregion

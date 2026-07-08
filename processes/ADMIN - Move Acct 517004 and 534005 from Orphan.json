@@ -1,0 +1,13 @@
+{
+	"@type":"Process",
+	"Name":"ADMIN - Move Acct 517004 and 534005 from Orphan",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"ADMIN - Move Acct 517004 and 534005 from Orphan.ti",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":[],
+	"Variables":[],
+	"UID": "17670319630001"
+}

@@ -1,0 +1,90 @@
+#region Prolog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+###  10/15/25   to load Oracle entries that's not in CMAS like Everi Comissions 201-SSS-5225-426805-0000-000-999999 (Analysis code 0000 for Oracle, 7508 for CMAS) and Arcade Pre-Sales
+###  CMAS item:  GCA CHECK CASHING COMMISSION	SYS.GCA.FEE 426805-7508	.  About 1 % of  total Everi comission that does go through CMAS.
+###  Oracle item:  GCA CASH ACCESS CHECK CASHING FEES 426805-0000
+
+
+
+strCube = 'cmasOperatingSegmentAnalysis';
+strRevenueTypeParent = 'Total Adjustments';
+#strScen = 'Actual';
+strScen = 'Actual_Test' ;
+strBook = 'Adjustment';
+
+strControlCube = '}cccdControls';
+strMonthEndYear = CELLGETS ( strControlCube, 'Value', 'MonthEnd Actual Year' );
+#strCurrentActualYear = '2021';
+strMonthEndMonth = CELLGETS ( strControlCube, 'Value', 'MonthEnd Actual Month' );
+
+#====================================================
+#>>> Zeroout Total ADJUSTMENTS Revenue
+#====================================================
+
+EXECUTEPROCESS ('Zero Cube View', 'pCube', strCube, 
+				'pFilterDim1', 'cmasScenario', 'pFilterElement1', strScen, 
+				'pFilterDim2', 'cmasYear', 'pFilterElement2', strMonthEndYear,
+				'pFilterDim3', 'cmasMonth', 'pFilterElement3', strMonthEndMonth,
+                'pFilterDim4', 'cmasBook', 'pFilterElement4', strBook ,
+                'pRollupDim1', 'cmasRevenueType','pRollupElement1', strRevenueTypeParent);
+
+#--------------------
+#TURN LOGGING OFF
+#--------------------
+
+#CUBESETLOGCHANGES  ( strCube , 0 ) ;
+
+#endregion
+#region Metadata
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+
+#endregion
+#region Data
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+strYear = vYear;
+strMonth = vMonth;
+
+IF ( ( strYear @<> strMonthEndYear % strMonth @<> strMonthEndMonth ));
+#IF ( strYear @<> strMonthEndYear % value = 0 );
+     ITEMSKIP;
+ENDIF;
+
+strShip = vShip;
+OS_ID = 'OS ADJ';
+strPort = 'NO REV_PORTOFDEP';
+strCharter = 'NO CHARTER';
+strItinerary = 'OTHER';
+strOpDays = 'No Rev_Operating_Days';
+strRevenueType = 'GCA CASH ACCESS CHECK CASHING FEES';
+strCurrency = 'USD';
+strMsr = 'FM_ADJUSTMENT';
+
+###  voyage ID 999999
+
+IF ( vVoyage @= '999999'  ) ;
+
+    CellIncrementN ( -1*VALUE, strCube, strShip, OS_ID,  strPort, strCharter, strItinerary, strOpDays, strRevenueType, strCurrency, strScen, strBook, 
+    strYear, strMonth, strMsr);
+
+ELSE;
+
+    ITEMSKIP;
+
+ENDIF;
+
+#endregion
+#region Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#--------------------
+#SET LOGGING BACK TO ORIINGAL LOGGING PARAMETER
+#--------------------
+#CUBESETLOGCHANGES  ( strCube , 1 ) ;
+#endregion

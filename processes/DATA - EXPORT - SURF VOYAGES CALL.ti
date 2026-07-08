@@ -1,0 +1,14 @@
+#region Prolog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+EXECUTEPROCESS (  'DATA - Export - SURF1 - FiscalSeg' , 'pYear' , pYear , 'pBrand' , pBrand , 'pStartPeriod' , pStartPeriod );
+EXECUTEPROCESS ( 'DATA - Export - SURF2 - VoyageDef' , 'pYear' , pYear , 'pBrand' , pBrand , 'pStartPeriod' , pStartPeriod );
+EXECUTEPROCESS ( 'DATA - Export - SURF3 - Voyage_Seg' , 'pYear' , pYear , 'pBrand' , pBrand , 'pStartPeriod' , pStartPeriod );
+EXECUTEPROCESS ( 'DATA - Export - SURF4 - FiscalSegCustom' , 'pYear' , pYear , 'pBrand' , pBrand , 'pStartPeriod' , pStartPeriod);
+
+#endregion
+#region Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion

@@ -1,0 +1,14 @@
+{
+	"@type":"Process",
+	"Name":"DATA - Export - cmasOperatingSegmentAnalysis",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"DATA - Export - cmasOperatingSegmentAnalysis.ti",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":[],
+	"Variables":[],
+	"UID": "17670319640008",
+	"VariablesUIData": []
+}

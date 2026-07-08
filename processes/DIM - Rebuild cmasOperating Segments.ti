@@ -1,0 +1,142 @@
+#region Prolog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+#==========================
+# Build Op Segment Dim
+#==========================
+strDim = 'cmasOperatingSegment';
+strTopParent = 'Total Voyages';
+
+
+
+
+#=========================
+# Remove Children
+#=========================
+EXECUTEPROCESS ( 'CMAS - Remove Childern' ,'pDimName', strDim);
+
+#endregion
+#region Metadata
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+IF ( ( SUBST ( vElement, 1, 2 ) @= 'FQ' % SUBST ( vElement, 1, 2 ) @= 'FM' ) );
+     DIMENSIONELEMENTDELETE ( strDim, vElement );
+ENDIF;
+
+     IF ( vElement @= 'No Rev Index' );
+         DIMENSIONELEMENTCOMPONENTADD( strDim, strTopParent, vElement, 1);
+     ENDIF;
+
+     IF ( vElement @= 'OS ADJ' );
+         DIMENSIONELEMENTCOMPONENTADD( strDim, strTopParent, vElement, 1);
+     ENDIF;
+
+     IF ( vElement @= '2011' );
+         DIMENSIONELEMENTCOMPONENTADD( strDim, strTopParent, vElement, 1);
+     ENDIF;
+
+     IF ( vElement @= '2012' );
+         DIMENSIONELEMENTCOMPONENTADD( strDim, strTopParent, vElement, 1);
+     ENDIF;
+
+     IF ( SUBST ( vElement, 1, 2 ) @= 'FY' );
+         DIMENSIONELEMENTCOMPONENTADD( strDim, strTopParent, vElement, 1);
+     ENDIF;
+
+
+
+
+IF ( SUBST ( vElement, 1, 3 ) @= 'OS.' );
+
+     IF (vElement @= 'OS.249202OCT43');
+        stryear = 'FY2012';
+     ELSEIF(SUBST ( vElement, 4, 2 ) @= 'EP');
+        strYear = 'FY' | SUBST ( vElement, 6, 4 );
+     ELSE;   
+     	strYear = 'FY' | SUBST ( vElement, 7, 4 );
+     ENDIF;
+
+     IF ( SUBST ( vElement, 1, 4) @= 'OS.X' );
+          strYear = 'FY' | SUBST ( vElement, 8, 4 );
+     ENDIF;
+
+     strMainParent = TRIM( SUBST ( vElement, 4, 100 ) );
+     strParent = 'FS.' | strMainParent;
+     strChild = 'OS.' | strMainParent;
+
+     #Examples of Different strMainParents
+          #OS.2082015DEC1
+          #OS.2082015DEC11
+          #OS.2082015DEC1.A
+          #OS.2082015DEC11.A
+          #OS.X3512015DEC1
+          #OS.X3512015DEC11
+          #OS.X3512015DEC1.A
+          #OS.X3512015DEC11.A
+
+     IF ( LONG ( strMainParent ) = 11 );
+          strMainParent = SUBST ( strMainParent, 1, 10 ) | '0' | SUBST ( strMainParent, 11, 1 );
+     ENDIF;
+
+     IF ( LONG ( strMainParent ) = 12 & SUBST ( strMainParent, 1,1 ) @<> 'X' );
+          strMainParent = strMainParent;
+     ENDIF;
+
+     IF ( LONG ( strMainParent ) = 12 & SUBST ( strMainParent, 1,1 ) @= 'X' );
+          strMainParent = SUBST ( strMainParent, 1, 11) | '0' | SUBST ( strMainParent, 12, 1);
+     ENDIF;
+
+     IF ( LONG ( strMainParent ) = 13 & SUBST ( strMainParent, 1,1 ) @<> 'X' & SUBST ( strMainParent, 12, 1) @= '.' );
+          strMainParent = SUBST ( strMainParent, 1, 10) | '0' | SUBST ( strMainParent, 11, 3);
+     ENDIF;
+
+     IF ( LONG ( strMainParent ) = 13 & SUBST ( strMainParent, 1,1 ) @<> 'X' & SUBST ( strMainParent, 12, 1) @<> '.' );
+          strMainParent = strMainParent;
+     ENDIF;
+
+     IF ( LONG ( strMainParent ) = 13 & SUBST ( strMainParent, 1,1 ) @= 'X' );
+          strMainParent = strMainParent;
+     ENDIF;
+
+     IF ( LONG ( strMainParent ) = 14 & SUBST ( strMainParent, 1,1 ) @<> 'X' );
+          strMainParent = strMainParent;
+     ENDIF;
+
+     IF ( LONG ( strMainParent ) = 14 & SUBST ( strMainParent, 1,1 ) @= 'X' );
+          strMainParent = SUBST ( strMainParent, 1, 11) | '0' | SUBST ( strMainParent, 12, 3);
+     ENDIF;
+
+     IF ( LONG ( strMainParent ) = 15 );
+          strMainParent = strMainParent;
+     ENDIF;
+
+
+
+     DIMENSIONELEMENTCOMPONENTADD ( strDim, strTopParent, strYear, 1);
+     DIMENSIONELEMENTCOMPONENTADD ( strDim, strYear, strMainParent, 1);
+     DIMENSIONELEMENTCOMPONENTADD ( strDim, strMainParent, strParent, 1);
+     DIMENSIONELEMENTCOMPONENTADD ( strDim, strParent, strChild, 1);
+
+ENDIF;
+
+
+
+
+
+
+#endregion
+#region Data
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+
+
+#endregion
+#region Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion

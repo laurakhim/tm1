@@ -1,0 +1,70 @@
+#region Prolog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+strCube = 'cccdRev_Info';
+
+strSrcView = 'zz' | GetProcessName();
+strSrcSub = strSrcView;
+
+numTemporary = 1;
+
+IF(VIEWEXISTS(strCube, strSrcView) = 1);
+   VIEWDESTROY(strCube, strSrcView);
+ENDIF;
+VIEWCREATE(strCube, strSrcView, numTemporary);
+
+VIEWEXTRACTSKIPCALCSSET(strCube, strSrcView, 1);
+VIEWEXTRACTSKIPRULEVALUESSET(strCube, strSrcView, 1);
+VIEWEXTRACTSKIPZEROESSET(strCube, strSrcView, 1);
+
+i = 1;
+WHILE(TABDIM(strCube, i) @<> '');
+   strDim = TABDIM(strCube, i);
+
+   IF(SUBSETEXISTS(strDim, strSrcSub) = 0);
+      SUBSETCREATE(strDim, strSrcSub, numTemporary);
+   ENDIF;
+   SUBSETDELETEALLELEMENTS(strDim, strSrcSub);
+
+   VIEWSUBSETASSIGN(strCube, strSrcView, strDim, strSrcSub);
+
+   IF(strDim @= 'cccdRev_Info_Msr');
+       SUBSETELEMENTINSERT(strDim, strSrcSub, 'Operating Days (Number)',1);
+   ELSE;
+      p = 1;
+      WHILE(p <= DIMSIZ(strDim));
+         strEle = DIMNM(strDim, p);
+         IF(ELLEV(strDim, strEle) = 0);
+            SUBSETELEMENTINSERT(strDim, strSrcSub, strEle, SUBSETGETSIZE(strDim, strSrcSub) + 1);
+         ENDIF;
+         p = p + 1;
+      END;
+   ENDIF;
+   i = i + 1;
+END;
+
+DATASOURCECUBEVIEW = strSrcView;
+
+
+#CUBESETLOGCHANGES  ( strCube , 0 ) ;
+
+#endregion
+#region Metadata
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#endregion
+#region Data
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+CELLPUTS( numbertostring(value) , 'cccdRev_Info' , vScenario, vYear, vShip , vIndex, 'Operating Days' );
+
+#endregion
+#region Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#CUBESETLOGCHANGES  ( strCube , 1 ) ;
+#endregion

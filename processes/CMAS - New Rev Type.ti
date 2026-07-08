@@ -1,0 +1,76 @@
+#region Prolog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+###   Export as tab delimited file
+DatasourceASCIIDelimiter=Char(9);
+DatasourceASCIIQuoteCharacter='';
+
+strControlCube = '}cccdControls';
+numHeaderFlag = 0;
+strDim = 'cmasRevenueType';
+
+#strExpPath = '/model_upload/' ;
+strExportFile =  'NewRevenueType.txt';
+
+IF(numHeaderFlag = 0);
+        ASCIIOUTPUT( strExportFile, 'Game Type' , 'Games' , 'Parent 1' , 'Parent 2', 'Parent 3' );
+       numHeaderFlag = 1;
+ENDIF;
+#endregion
+#region Metadata
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion
+#region Data
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+###  Total Bingos
+
+strGameType = ELPAR ( strDim, Games, 1 );
+
+   Par1 = ATTRS ( strDim, Games, 'Parent 1');
+   Par2 = ATTRS ( strDim, Games, 'Parent 2');
+   Par3 = ATTRS ( strDim, Games, 'Parent 3');
+
+
+
+IF ( strGameType@= 'Other Revenue' & SCAN (  'E-BINGO UNIT RENTAL', Games ) = 0 );
+
+   IF ( Par1@= '' );
+      ASCIIOUTPUT( strExportFile, strGameType, Games, Par1, Par2, Par3  );
+   ENDIF;
+
+   IF ( Par1@<> '' & Par2@='' & SCAN (  'Total', Par1 ) = 0  );
+      ASCIIOUTPUT( strExportFile, strGameType, Games, Par1, Par2, Par3  );
+   ENDIF;
+
+   IF ( SCAN (  'Total', Par3 ) = 0 & SCAN (  'Total', Par2 ) = 0 & SCAN (  'Total', Par1 ) = 0  );
+      ASCIIOUTPUT( strExportFile, strGameType, Games, Par1, Par2, Par3  );
+   ENDIF;
+
+
+ENDIF;
+
+IF ( strGameType@= 'Total Tables' );
+
+   IF ( Par1@= '' );
+      ASCIIOUTPUT( strExportFile, strGameType, Games, Par1, Par2, Par3  );
+   ENDIF;
+
+   IF ( Par1@<> '' & Par2@='' );
+      ASCIIOUTPUT( strExportFile, strGameType, Games, Par1, Par2, Par3  );
+   ENDIF;
+
+   IF ( SCAN (  'Total', Par3 ) = 0 & SCAN (  'Total', Par2 ) = 0 & SCAN (  'Total', Par1 ) = 0  );
+      ASCIIOUTPUT( strExportFile, strGameType, Games, Par1, Par2, Par3  );
+   ENDIF;
+
+
+ENDIF;
+#endregion
+#region Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion

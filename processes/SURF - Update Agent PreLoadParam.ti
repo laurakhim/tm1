@@ -1,0 +1,36 @@
+#region Prolog
+
+cubAgent = 'cccdAgent' ;
+cubControl= '}cccdControls' ;
+cubPeriod = 'cccdPeriod' ;
+
+strYear = CELLGETS ( cubControl, 'Value', 'SURF Load Year' ) ;
+
+strPeriodMMM = UPPER( CELLGETS ( cubControl, 'Value', 'SURF Load Month' ) );
+
+strPeriod = ATTRS ( cubPeriod , strPeriodMMM, 'PeriodVal' ) ;
+
+strParameter1 = '''' | strYear | '''' ;
+
+strParameter2 = '''' | strPeriod | '''' ;
+
+strAgentMsr1 = 'QueryParamValue1' ;
+strAgentMsr2 = 'QueryParamValue2' ;
+#strAgentMsr3 = 'QueryParamValue3' ;
+
+strJob1 = 'Job 27' ;
+strJob2 = 'Job 28' ;
+strJob3 = 'Job 29' ;
+strJob4 = 'Job 30' ;
+
+CellPutS( strParameter1, cubAgent, strJob1, strAgentMsr1);
+CellPutS( strParameter1, cubAgent, strJob2, strAgentMsr1);
+CellPutS( strParameter1, cubAgent, strJob3, strAgentMsr1);
+CellPutS( strParameter1, cubAgent, strJob4, strAgentMsr1);
+
+CellPutS( strParameter2, cubAgent, strJob1, strAgentMsr2);
+CellPutS( strParameter2, cubAgent, strJob2, strAgentMsr2);
+CellPutS( strParameter2, cubAgent, strJob3, strAgentMsr2);
+CellPutS( strParameter2, cubAgent, strJob4, strAgentMsr2);
+
+#endregion

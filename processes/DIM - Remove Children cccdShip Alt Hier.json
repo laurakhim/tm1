@@ -1,0 +1,33 @@
+{
+	"@type":"Process",
+	"Name":"DIM - Remove Children cccdShip Alt Hier",
+	"HasSecurityAccess":true,
+	"Code@Code.link":"DIM - Remove Children cccdShip Alt Hier.ti",
+	"DataSource":
+	{
+		"Type":"TM1DimensionSubset",
+		"dataSourceNameForServer":"cccdShip:cccdShip",
+		"dataSourceNameForClient":"cccdShip:cccdShip",
+		"subset":"All"
+	},
+	"Parameters":
+	[
+		{
+			"Name":"pDimName",
+			"Prompt":"",
+			"Value":"cccdShip",
+			"Type":"String"
+		}
+	],
+	"Variables":
+	[
+		{
+			"Name":"vElem",
+			"Type":"String",
+			"Position":1,
+			"StartByte":0,
+			"EndByte":0
+		}
+	],
+	"UID": "176703196400028"
+}

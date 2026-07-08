@@ -1,0 +1,52 @@
+{
+	"@type":"Process",
+	"Name":"DATA - Archive Scenario",
+	"HasSecurityAccess":true,
+	"Code@Code.link":"DATA - Archive Scenario.ti",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":
+	[
+		{
+			"Name":"pYear",
+			"Prompt":"Enter Year for Export Rev Analysis and load to OpSegAnalysis",
+			"Value":"2026",
+			"Type":"String"
+		},
+		{
+			"Name":"pScenario",
+			"Prompt":"Enter Scenario for Export Rev Analysis and Load to Operating Seg Analysis",
+			"Value":"Forecast",
+			"Type":"String"
+		},
+		{
+			"Name":"pFilter",
+			"Prompt":"Enter Dimensions to filter.  Format: cccdYear�2022&cccdScenario�Forecast",
+			"Value":"cccdYear�2026&cccdScenario�Forecast",
+			"Type":"String"
+		},
+		{
+			"Name":"pEleMapping",
+			"Prompt":"Enter Dimension and version from and to.  Format:  cccdScenario�Forecast->Forecast 4",
+			"Value":"cccdScenario�Forecast->Test",
+			"Type":"String"
+		},
+		{
+			"Name":"pFilterCMAS",
+			"Prompt":"Enter Dimensions to filter.  Format: cmasYear�2022&cmasScenario�Forecast",
+			"Value":"cmasYear�2026&cmasScenario�Forecast",
+			"Type":"String"
+		},
+		{
+			"Name":"pEleMappingCMAS",
+			"Prompt":"Enter Dimension and version from and to.  Format:  cmasScenario�Forecast->Forecast 4",
+			"Value":"cmasScenario�Forecast->Test",
+			"Type":"String"
+		}
+	],
+	"Variables":[],
+	"UID": "176703196300030",
+	"VariablesUIData": []
+}

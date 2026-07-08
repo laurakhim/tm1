@@ -1,0 +1,19 @@
+#region Prolog
+
+cubAgent = 'cccdAgent' ;
+cubControl= '}cccdControls';
+strYear =  '''' | CELLGETS ( cubControl, 'Value', 'MonthEnd Actual Year' )  | '''' ;
+strMonth =  '''' | UPPER( CELLGETS ( cubControl, 'Value', 'MonthEnd Actual Month' ) )  | ''''  ;
+#strParameter = '''' | strPeriod | '-' | SUBST( strYear, 3, 2 ) | '''' ;
+
+strAgentMsr1 = 'QueryParamValue1' ;
+strAgentMsr2 = 'QueryParamValue2' ;
+strJob1 = 'Job 11' ;
+strJob2 = 'Job 12' ;
+
+CellPutS( strYear, cubAgent, strJob1, strAgentMsr1);
+CellPutS( strMonth, cubAgent, strJob1, strAgentMsr2);
+CellPutS( strYear, cubAgent, strJob2, strAgentMsr1);
+CellPutS( strMonth, cubAgent, strJob2, strAgentMsr2);
+
+#endregion

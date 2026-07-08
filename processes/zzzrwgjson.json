@@ -1,0 +1,12 @@
+{
+	"@type":"Process",
+	"Name":"zzzrwgjson",
+	"HasSecurityAccess":false,
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":[],
+	"Variables":[],
+	"UID": "1779904051000"
+}

@@ -1,0 +1,31 @@
+#region Prolog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+
+# Sort Dimensions
+
+#DIMENSIONSORTORDER ( 'cccdShip' , 'ByName' , 'Ascending' , 'ByHierarchy' , '' );
+
+#DIMENSIONSORTORDER ( 'cccdAnalysis' , 'ByName' , 'Ascending' , 'ByHierarchy' , '' );
+
+#DIMENSIONSORTORDER ( 'cccdCenter' , 'ByName' , 'Ascending' , 'ByHierarchy' , '' );
+
+#DIMENSIONSORTORDER ( 'cccdAccount', 'ByInput' , '' , 'ByHierarchy' , '' );
+
+#DIMENSIONSORTORDER ( 'cmasRevenueType', 'ByInput' , '' , 'ByHierarchy' , '' );
+
+DIMENSIONSORTORDER ( 'cccdRev_PortOfDep', 'ByName' , 'Ascending' , 'ByHierarchy' , '' );
+
+DIMENSIONSORTORDER ( 'cmasPORT_OF_DEPARTURE', 'ByName' , 'Ascending' , 'ByHierarchy' , '' );
+
+DIMENSIONSORTORDER ( 'cmasItinerary', 'ByName' , 'Ascending' , 'ByHierarchy' , '' );
+
+DIMENSIONSORTORDER ( 'cccdRev_Itinerary', 'ByName' , 'Ascending' , 'ByHierarchy' , '' );
+
+#endregion
+#region Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion

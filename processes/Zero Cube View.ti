@@ -1,0 +1,122 @@
+#region Prolog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+################ INITIALIZE GLOBALS #################
+
+vView = 'Zero ' | pCube;
+vSubset = 'Zero ' | pCube;
+
+############# LOOP THROUGH DIMENSIONS TO CREATE SUBSETS ############
+vPos = 1;
+bStopFlag = 0;
+while (bStopFlag = 0);
+
+   vDim = TabDim(pCube, vPos);
+   if (long(trim(vDim)) = 0);
+      bStopFlag = 1;
+   else;
+
+       if (SubsetExists(vDim, vSubset) = 1);
+           SubsetDestroy(vDim, vSubset);
+        endif;
+        SubsetCreate(vDim, vSubset);
+
+        if (vDim @= pFilterDim1);
+          SubsetElementInsert(vDim, vSubset, pFilterElement1, 1);
+       elseif (vDim @= pFilterDim2);
+          SubsetElementInsert(vDim, vSubset, pFilterElement2, 1);
+       elseif (vDim @= pFilterDim3);
+          SubsetElementInsert(vDim, vSubset, pFilterElement3, 1);
+        elseif (vDim @= pFilterDim4);
+          SubsetElementInsert(vDim, vSubset, pFilterElement4, 1);
+       elseif (vDim @= pRollupDim1);
+          vMDX = '{TM1FILTERBYLEVEL( {TM1DRILLDOWNMEMBER( {[' | pRollupDim1 | '].[' | pRollupElement1 | ']}, ALL, RECURSIVE )}, 0)}';
+          SubsetDestroy(vDim, vSubset);
+          SubsetCreateByMDX(vSubset, vMDX);
+       elseif (vDim @= pRollupDim2);
+          vMDX = '{TM1FILTERBYLEVEL( {TM1DRILLDOWNMEMBER( {[' | pRollupDim2 | '].['| pRollupElement2 | ']}, ALL, RECURSIVE )}, 0)}';
+          SubsetDestroy(vDim, vSubset);
+          SubsetCreateByMDX(vSubset, vMDX);
+       elseif (vDim @= pRollupDim3);
+          vMDX = '{TM1FILTERBYLEVEL( {TM1DRILLDOWNMEMBER( {[' | pRollupDim3 | '].['| pRollupElement3 | ']}, ALL, RECURSIVE )}, 0)}';
+          SubsetDestroy(vDim, vSubset);
+          SubsetCreateByMDX(vSubset, vMDX);
+       else;
+          SubsetIsAllSet(vDim, vSubset, 1);
+       endif;
+   endif;
+
+   vPos = vPos + 1;
+
+end;
+
+ViewCreate(pCube, vView);
+
+################# ASSIGN ROW POSITIONS TO SOURCE VIEW #################
+vPos = 1;
+bStopFlag = 0;
+while (bStopFlag = 0);
+   vDim = TabDim(pCube, vPos);
+   if (long(trim(vDim)) = 0);
+      bStopFlag = 1;
+   else;
+      ViewRowDimensionSet(pCube, vView, vDim, vPos);
+   endif;
+   vPos = vPos + 1;
+end;
+
+################# ASSIGN SOURCE SUBSETS TO VIEW #################
+vPos = 1;
+bStopFlag = 0;
+while (bStopFlag = 0);
+
+   vDim = TabDim(pCube, vPos);
+   if (long(trim(vDim)) = 0);
+      bStopFlag = 1;
+   else;
+      ViewSubsetAssign(pCube, vView, vDim, vSubset);
+   endif;
+   vPos = vPos + 1;
+end;
+
+################ SET VIEW PARAMETERS ###########################
+ViewExtractSkipRuleValuesSet(pCube, vView, 1);
+ViewExtractSkipZeroesSet (pCube, vView, 1);
+ViewExtractSkipCalcsSet (pCube, vView, 0);
+
+ViewZeroOut(pCube, vView);
+
+################ CLEAN UP VIEW AND SUBSET ######################
+ViewDestroy(pCube, vView);
+vPos = 1;
+bStopFlag = 0;
+while (bStopFlag = 0);
+
+   vDim = TabDim(pCube, vPos);
+   if (long(trim(vDim)) = 0);
+      bStopFlag = 1;
+   else;
+       if (SubsetExists(vDim, vSubset) = 1);
+           SubsetDestroy(vDim, vSubset);
+       endif;
+   endif;
+   vPos = vPos + 1;
+end;
+#endregion
+#region Metadata
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion
+#region Data
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion
+#region Epilog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion

@@ -1,0 +1,215 @@
+#region Prolog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+strFinCube = 'cccdFinance';
+cubControl = '}cccdControls';
+strScenario = 'Actuals';
+strBook = 'COS_AID_IBC_GL';
+#strBook = 'TEST2';
+strPeriod = CELLGETS (cubControl, 'Value', 'MonthEnd Actual Month');
+#strPeriod = 'May';
+strYear = CELLGETS (cubControl, 'Value', 'MonthEnd Actual Year');
+dimShip = 'cccdShip';
+dimAccount = 'cccdAccount';
+
+
+
+#====================================================
+#>>> TURN LOGGING OFF
+#====================================================
+
+#CUBESETLOGCHANGES  ( strFinCube , 0 ) ;
+
+#====================================================
+#>>> Zeroout Total Gross Revenues Accounts
+#====================================================
+
+EXECUTEPROCESS ('Zero Cube View', 'pCube', strFinCube, 
+				'pFilterDim1', 'cccdScenario', 'pFilterElement1', strScenario, 
+				'pFilterDim2', 'cccdBook', 'pFilterElement2', strBook,
+				'pFilterDim3', 'cccdYear', 'pFilterElement3', strYear,
+				'pFilterDim4', 'cccdPeriod', 'pFilterElement4', strPeriod);
+        
+
+#endregion
+#region Metadata
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+#========================
+#    Account 
+#========================
+
+dimRef = dimAccount;
+strParent = 'Orphan';
+strChild = vAccount;
+
+IF (strChild @<> '');
+   #>>> IF Element Does not exists, add it under the parent and log.
+   IF (DIMIX(dimRef, strChild) = 0);
+       DIMENSIONELEMENTINSERT(dimRef, '', strChild, 'N');
+        IF(DIMIX(dimRef, strParent) = 0);
+           DIMENSIONELEMENTINSERT(dimRef, '', strParent, 'C');
+       ENDIF;
+       DIMENSIONELEMENTCOMPONENTADD(dimRef, strParent, strChild, 1);
+   ENDIF;
+ENDIF;
+
+
+#========================
+#    Ship
+#========================
+
+## 003 was replaced by 005.  Removed the code on 2/14/23 because 003 does have bingo casino revenue
+IF (vShip @= '152' % vShip @= '351' % vShip @= '358' % vShip @= '361' % vShip @= '477' % vShip @= '401');
+  vShip = '368';
+ELSEIF (vShip @= '342');
+  vShip = 'X342';
+ELSEIF (vShip @= '343');
+  vShip = 'X343';
+ELSEIF (vShip @= '344');
+  vShip = 'X344';
+ELSEIF (vShip @= '355' % vShip @= '373');
+  vShip = 'X355';
+ELSEIF (vShip @= '372');
+  vShip = 'X353';
+ELSEIF (vShip @= '384');
+  vShip = '348';
+ELSEIF (vShip @= '025' % vShip @= '001' % vShip @= '002');
+  vShip = '005';
+ELSE;
+  vShip = vShip;
+ENDIF;
+
+
+
+dimRef = dimShip;
+strParent = 'Orphan';
+strChild = vShip;
+
+IF (strChild @<> '');
+   #>>> IF Element Does not exists, add it under the parent and log.
+   IF (DIMIX(dimRef, strChild) = 0);
+       DIMENSIONELEMENTINSERT(dimRef, '', strChild, 'N');
+       IF(DIMIX(dimRef, strParent) = 0);
+           DIMENSIONELEMENTINSERT(dimRef, '', strParent, 'C');
+       ENDIF;
+       DIMENSIONELEMENTCOMPONENTADD(dimRef, strParent, strChild, 1);
+   ENDIF;
+ENDIF;
+
+
+
+#endregion
+#region Data
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+IF (vYear@<>strYear);
+  ITEMSKIP;
+ENDIF;
+
+IF (ELISANC ('cccdAccount', 'Stats', vAccount) <> 0);
+  ITEMSKIP;
+ENDIF;
+
+## 003 was replaced by 005.  Removed the code on 2/14/23 because 003 does have bingo casino revenue
+
+IF (vShip @= '152' % vShip @= '351' % vShip @= '358' % vShip @= '361' % vShip @= '477' % vShip @= '401');
+  vShip = '368';
+ELSEIF (vShip @= '342');
+  vShip = 'X342';
+ELSEIF (vShip @= '343');
+  vShip = 'X343';
+ELSEIF (vShip @= '344');
+  vShip = 'X344';
+ELSEIF (vShip @= '355' % vShip @= '373');
+  vShip = 'X355';
+ELSEIF (vShip @= '372');
+  vShip = 'X353';
+ELSEIF (vShip @= '025' % vShip @= '001' % vShip @= '002');
+  vShip = '005';
+ELSE;
+  vShip = vShip;
+ENDIF;
+
+#=====================================================================================
+# Replace 581029 () with 581027 (Impairment - Ships (non-GAAP)
+# 7/14/22 Replace 511005 (gift shop under Orphan) with 576005 (complimentary general)
+#=====================================================================================
+
+IF (vAccount @= '581029');
+  vAccount = '581027';
+ELSEIF (vAccount @= '511005');
+  vAccount = '576005';
+ELSEIF (vAccount @= '421005');
+  vAccount = '421010';  
+  
+ENDIF;
+
+
+#=====================================================================================
+# Skip 512105 Taxes on Casino Revenues and 6xxxxx accounts except 647505
+#=====================================================================================
+
+#IF (vAccount @='412106' % vAccount @='640505' % vAccount @='652520' % vAccount @='627505');
+IF (vAccount @= '512105' % ( (numbr(vAccount ) >=600000 & numbr(vAccount) <=699999) & vAccount @<> '647505' & vAccount @<> '641550' ));
+  itemskip;
+ENDIF;
+
+
+IF (ELISANC ('cccdAccount', 'Revenue', vAccount) = 1 % ELISANC ('cccdAccount', 'Other Income (Expense)', vAccount) = 1);
+  numMultiplier=  -1;
+ELSE;
+  numMultiplier= 1;
+ENDIF;
+
+#=====================================================================================
+# >>>  LOAD DATA
+#=====================================================================================
+IF (vYear @= strYear & vMonth @= strPeriod);
+	CellIncrementN (vValue*numMultiplier, strFinCube, strBook, '5225', '0000', vShip, strScenario, vAccount, vYear, vMonth);
+ENDIF;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#endregion
+#region Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#CUBESETLOGCHANGES  ( strFinCube , 1 ) ;
+#endregion

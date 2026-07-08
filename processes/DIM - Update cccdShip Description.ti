@@ -1,0 +1,31 @@
+#region Prolog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#endregion
+#region Metadata
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+vDim = 'cccdShip';
+
+IF(DIMIX(vDim,vShip) <> 0 & ATTRS(vDim, vShip, 'Name')@='');
+	ATTRPUTS(vShip_Desc, vDim, vShip, 'Name');
+ELSE;
+
+	ITEMSKIP;
+    
+ENDIF;
+
+
+#endregion
+#region Data
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#endregion
+#region Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#endregion

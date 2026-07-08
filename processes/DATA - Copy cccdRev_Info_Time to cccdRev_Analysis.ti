@@ -1,0 +1,106 @@
+#region Prolog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+
+IF( pScenario @<> 'Budget' & pScenario @<> 'Forecast');
+    ProcessError();
+ENDIF;
+
+strSrcCube = 'cccdRev_Info_Time';
+strTgtCube = 'cccdRev_Analysis';
+
+strSrcView = 'zz' | GetProcessName();
+strSrcSub = strSrcView;
+
+numTemporary = 1;
+
+IF(VIEWEXISTS(strSrcCube, strSrcView) = 1);
+   VIEWDESTROY(strSrcCube, strSrcView);
+ENDIF;
+VIEWCREATE(strSrcCube, strSrcView, numTemporary);
+
+VIEWEXTRACTSKIPCALCSSET(strSrcCube, strSrcView, 1);
+VIEWEXTRACTSKIPRULEVALUESSET(strSrcCube, strSrcView, 0);
+VIEWEXTRACTSKIPZEROESSET(strSrcCube, strSrcView, 1);
+
+i = 1;
+WHILE(TABDIM(strSrcCube, i) @<> '');
+   strDim = TABDIM(strSrcCube, i);
+
+   IF(SUBSETEXISTS(strDim, strSrcSub) = 0);
+      SUBSETCREATE(strDim, strSrcSub, numTemporary);
+   ENDIF;
+   SUBSETDELETEALLELEMENTS(strDim, strSrcSub);
+
+   VIEWSUBSETASSIGN(strSrcCube, strSrcView, strDim, strSrcSub);
+
+   IF(strDim @= 'cccdScenario');
+       SUBSETELEMENTINSERT(strDim, strSrcSub, pScenario,1);
+   elseif(strDim @= 'cccdYear');
+       SUBSETELEMENTINSERT(strDim, strSrcSub, pYear,1);
+   elseif(strDim @= 'cccdRev_Info_FinPeriod_Msr');
+       SUBSETELEMENTINSERT(strDim, strSrcSub, 'PAX Count', 1);
+       SUBSETELEMENTINSERT(strDim, strSrcSub, 'Operating Days in Period', 1);
+       SUBSETELEMENTINSERT(strDim, strSrcSub, 'ALBD', 1);
+       SUBSETELEMENTINSERT(strDim, strSrcSub, 'PCD', 1);
+   ELSE;
+      p = 1;
+      WHILE(p <= DIMSIZ(strDim));
+         strEle = DIMNM(strDim, p);
+         IF(ELLEV(strDim, strEle) = 0);
+            SUBSETELEMENTINSERT(strDim, strSrcSub, strEle, SUBSETGETSIZE(strDim, strSrcSub) + 1);
+         ENDIF;
+         p = p + 1;
+      END;
+   ENDIF;
+   i = i + 1;
+END;
+
+DATASOURCECUBEVIEW = strSrcView;
+
+EXECUTEPROCESS ('Zero Cube View', 'pCube', strTgtCube, 
+				'pFilterDim1', 'cccdScenario', 'pFilterElement1', pScenario, 
+				'pFilterDim2', 'cccdYear', 'pFilterElement2', pYear);
+
+#CUBESETLOGCHANGES  ( strTgtCube , 0 ) ;
+
+#endregion
+#region Metadata
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion
+#region Data
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+strCurrency = CELLGETS('cccdRev_Info', pScenario, pYear, vShip, vRev_Index, 'Currency');
+strOperatingDays = CELLGETS('cccdRev_Info', pScenario, pYear, vShip, vRev_Index, 'Operating Days (Text)');
+strItinerary = CELLGETS('cccdRev_Info', pScenario, pYear, vShip, vRev_Index, 'Itinerary');
+strPortOfDep = CELLGETS('cccdRev_Info', pScenario, pYear, vShip, vRev_Index, 'PortOfDep');
+strCharter = CELLGETS('cccdRev_Info', pScenario, pYear, vShip, vRev_Index, 'Charter');
+
+IF (vMsr @= 'Operating Days in Period');
+    strMsr = 'Operating Days';
+ELSE;
+    strMsr = vMsr;
+ENDIF;
+
+IF ( CellIsUpdateable ( strTgtCube, vScenario, strCurrency, strOperatingDays, strItinerary, strPortOfDep, strCharter, vShip, 'No Rev_Game', vRev_Index, pYear, vPeriod, strMsr) <> 0 );
+
+	CELLPUTN (vValue, strTgtCube, vScenario, strCurrency, strOperatingDays, strItinerary, strPortOfDep, strCharter, vShip, 'No Rev_Game', vRev_Index, pYear, vPeriod, strMsr);
+
+ELSE;
+
+	ITEMSKIP;
+    
+ENDIF;
+#endregion
+#region Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#CUBESETLOGCHANGES  ( strTgtCube , 1 ) ;
+
+#endregion

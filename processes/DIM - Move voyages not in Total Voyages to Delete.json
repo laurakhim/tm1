@@ -1,0 +1,25 @@
+{
+	"@type":"Process",
+	"Name":"DIM - Move voyages not in Total Voyages to Delete",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"DIM - Move voyages not in Total Voyages to Delete.ti",
+	"DataSource":
+	{
+		"Type":"TM1DimensionSubset",
+		"dataSourceNameForServer":"cmasOperatingSegment",
+		"dataSourceNameForClient":"cmasOperatingSegment",
+		"subset":"All"
+	},
+	"Parameters":[],
+	"Variables":
+	[
+		{
+			"Name":"cmasOperatingSegment",
+			"Type":"String",
+			"Position":1,
+			"StartByte":0,
+			"EndByte":0
+		}
+	],
+	"UID": "176703196400025"
+}

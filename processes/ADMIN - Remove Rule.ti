@@ -1,0 +1,33 @@
+#region Prolog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+strCube = pCubeName;
+strRule = strCube | '.RUX';
+strBlankRule = 'BlankRule.txt';
+strTempRule = 'RULEHOLD' | '.txt';
+strCommandLine = 'xcopy /q /y ' | strRule | ' ' | strTempRule;
+#ExecuteCommand(strCommandLine, 1);
+RuleLoadFromFile(strCube, strBlankRule);
+
+
+
+
+#endregion
+#region Metadata
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion
+#region Data
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion
+#region Epilog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion

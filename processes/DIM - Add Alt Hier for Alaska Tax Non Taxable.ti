@@ -1,0 +1,43 @@
+#region Prolog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+EXECUTEPROCESS ( 'DIM - Remove Children Alaska Tax', 'pDimName', 'cmasRevenueType');
+
+
+#endregion
+#region Metadata
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+strDim = 'cmasRevenueType';
+
+strParent = PARENT;
+strElem = CHILD;
+
+# Insert Parent
+IF ( DIMIX ( strDim, strParent) =0);
+    DIMENSIONELEMENTINSERT ( strDim, ' ', strParent, 'C');
+ENDIF;
+
+# Insert Children
+IF ( DIMIX ( strDim, strElem) =0);
+	Processbreak;
+ELSE;
+	DimensionElementComponentAdd ( strDim, strParent , strElem , -1);
+ENDIF;
+
+
+#endregion
+#region Data
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#endregion
+#region Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#endregion

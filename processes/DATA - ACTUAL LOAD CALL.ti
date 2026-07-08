@@ -1,0 +1,48 @@
+#region Prolog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+###   Update year (zzActualYear) and period (zzActualMonth) subsets to current for orphan and deommessioned views
+EXECUTEPROCESS ( 'ADMIN - Update YearPeriod Subsets');
+
+###  CMAS - Monthly Adjustment has to run prior to CMAS - Other Revenue
+###  CMAS - Monthly Adjustment has to run after CMAS - Table Analysis because the 'Caribbean Stud Poker value Adjustment'
+###  used by Accounting team for adj is grouped under both Total Tables & Total Adjustments.  If CMAS Table Analysis runs after month adj TI, it will zero out the adj. 
+###  10/15/25  Added CMAS - Financial Entries not in Casino Systems to load Oracle entries that's not in CMAS like Everi Comissions 201-SSS-5225-426805-0000-000-999999 (Analysis code 0000 for Oracle, 7508 for CMAS) and Arcade Pre-Sales
+
+EXECUTEPROCESS ( 'DATA - Load Oracle Financial Actuals to Book Original');
+
+EXECUTEPROCESS ( 'DATA - Load Oracle Financial Actuals to Book COS_AID_IBC_GL');
+
+EXECUTEPROCESS ( 'CMAS - Arcade Analysis');
+
+EXECUTEPROCESS ( 'CMAS - Bingo Revenue');
+
+EXECUTEPROCESS ( 'CMAS - Slot Analysis');
+
+EXECUTEPROCESS ( 'CMAS - Table Analysis');
+
+EXECUTEPROCESS ( 'CMAS - Tournament Analysis');
+
+EXECUTEPROCESS ( 'CMAS - Monthly Adjustment');
+
+EXECUTEPROCESS ( 'CMAS - Other Revenue');
+
+EXECUTEPROCESS ( 'CMAS - Financial Entries not in Casino Systems' ) ;
+
+EXECUTEPROCESS ( 'CMAS - Voyage Stats');
+
+###   Export file to show new games that require mapping
+EXECUTEPROCESS ( 'CMAS - New Rev Type');
+
+EXECUTEPROCESS ( 'CMAS - Hierarchy Build Subset');
+
+###   Below code is to process feeder for Bingo to cccdFinance cube.  Sometimes it does not process after data change.
+# CubeProcessFeeders('cmasOperatingSegmentAnalysis');
+
+#endregion
+#region Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion

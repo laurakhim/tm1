@@ -1,0 +1,116 @@
+#region Prolog
+
+#EXECUTEPROCESS ( 'SURF - Operating Segments New');
+
+strCube = 'cmasOperatingSegmentAnalysis';
+strRevenueTypeParent = 'Total Tables SURF';
+strScen = 'Actual_Test';
+strSURFShips = 'Datasource from SURF';
+strControlCube = '}cccdControls';
+
+#strMonthEndYear = CELLGETS ( strControlCube, 'Value', 'MonthEnd Actual Year' );
+#strMonthEndMonth = CELLGETS ( strControlCube, 'Value', 'MonthEnd Actual Month' );
+strMonthEndYear = CELLGETS ( strControlCube, 'Value', 'SURF Load Year' );
+strMonthEndMonth = CELLGETS ( strControlCube, 'Value', 'SURF Load Month' );
+
+
+#====================================================
+#>>> Zeroout Total Tables SURF Revenue
+#====================================================
+EXECUTEPROCESS ( 'Zero Cube View', 'pCube', strCube, 
+				'pFilterDim1', 'cmasScenario', 'pFilterElement1', strScen, 
+				'pFilterDim2', 'cmasYear', 'pFilterElement2', strMonthEndYear,
+				'pFilterDim3', 'cmasMonth', 'pFilterElement3', strMonthEndMonth,
+                'pRollupDim1', 'cmasRevenueType','pRollupElement1', strRevenueTypeParent );
+#                'pRollupDim2', 'cccdShip','pRollupElement2', strSURFShips);
+
+
+#ProcessBreak;
+
+#endregion
+#region Metadata
+
+strYear = FYEAR;
+strMonth =  SUBST ( PERIODNAME , 1, 3 ) ;
+StartDate =  DAYNO( SUBST( ACTSTARTDATE, 1, 10 ) )  + 21916 ;
+GoLiveDate = CELLGETN ( 'cn_surf_dates' , GSTID , 'Serial Date' ) ;
+
+IF ( ( strYear @<> strMonthEndYear % strMonth @<> strMonthEndMonth ) % value = 0 );
+     ITEMSKIP;
+ENDIF;   
+
+IF(  StartDate < GoLiveDate  ) ;
+    ItemSkip;
+ENDIF;
+
+#=======================
+# Add base level types
+#=======================
+
+
+# Look for new Table Games, 
+strElem = GAME_TYPE | '_L0';
+strDim = 'cmasRevenueType';
+strParent = strRevenueTypeParent;
+
+IF ( DIMIX ( strDim, strElem) =0);
+    DIMENSIONELEMENTINSERT ( strDim, ' ', strElem, 'N');
+    DIMENSIONELEMENTCOMPONENTADD ( strDim, strParent, strElem, 1);
+ENDIF;
+
+
+strElem = MEASURE;
+strDim = 'cmasMeasure';
+
+IF ( DIMIX ( strDim, strElem) =0);
+    DIMENSIONELEMENTINSERT ( strDim, ' ', strElem, 'N');
+
+ENDIF;
+
+
+
+#endregion
+#region Data
+
+strYear = FYEAR;
+strMonth =  SUBST ( PERIODNAME , 1, 3 ) ;
+StartDate =  DAYNO( SUBST( ACTSTARTDATE, 1, 10 ) )  + 21916 ;
+GoLiveDate = CELLGETN ( 'cn_surf_dates' , GSTID , 'Serial Date' ) ;
+
+IF ( ( strYear @<> strMonthEndYear % strMonth @<> strMonthEndMonth ) % value = 0 );
+     ITEMSKIP;
+ENDIF;   
+
+IF(  StartDate < GoLiveDate  ) ;
+    ItemSkip;
+ENDIF;
+
+# ship 217 and 218 revenue goes to X217 and X218 in CMAS.  In TM1, the OpgSegInfo cube's data is in X217/X218 while the OpsSegAnalysis rev posts to 217/218.  In SURF, all are in 217 and 218.
+
+#IF ( SHIP_ID @= '217' % SHIP_ID @= '218'  );
+#   OS_ID = 'OS.X' | TRIM( SUBST ( FS_ID, 4, 100 ) );
+#ELSE;
+#    OS_ID = 'OS.' | TRIM( SUBST ( FS_ID, 4, 100 ) );
+#ENDIF;
+
+OS_ID = 'OS.' | TRIM( SUBST ( FS_ID, 4, 100 ) );
+strItinerary = CELLGETS ( 'cmasOperatingSegmentInfo', OS_ID, 'ITINERARY_ID');
+strPort = CELLGETS ( 'cmasOperatingSegmentInfo', OS_ID, 'PORT_OF_DEPARTURE');
+strCharter = CELLGETS ( 'cmasOperatingSegmentInfo', OS_ID, 'CHARTER_NAME');
+
+# 01/28/26 WG Use GSTID until Location_Code is field is fixed in SURF 
+strShip = IF(LONG(SHIP_ID)=2, '0' | GSTID, GSTID);
+#strShip = IF(LONG(SHIP_ID)=2, '0' | SHIP_ID, SHIP_ID);
+
+strCurrency = CELLGETS ( 'cmasOperatingSegmentInfo', OS_ID, 'CURRENCY_ID');
+strOpDays = NUMBERTOSTRING ( CELLGETN ( 'cmasOperatingSegmentInfo', OS_ID, 'OPERATING_DAYS') ) | '-Day';
+strRevType = GAME_TYPE | '_L0';
+
+IF(Measure @= 'win');
+  Measure = 'Win_Loss';
+ENDIF;
+
+CellIncrementN ( VALUE, strCube, strShip, OS_ID,  strPort, strCharter, strItinerary, strOpDays, strRevType, strCurrency, strScen, 'Original', strYear, strMonth, MEASURE);
+
+
+#endregion

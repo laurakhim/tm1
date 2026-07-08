@@ -1,6 +1,0 @@
-{
-	"@type":"Subset",
-	"Name":"N-level-Desc with Total",
-	"Alias":"CodeName",
-	"Expression":"{DISTINCT({[cccdShip].[cccdShip].[All Locs], DESCENDANTS([cccdShip].[cccdShip].[All Locs], 99 , LEAVES)})}"
-}

@@ -1,0 +1,34 @@
+{
+	"@type":"Process",
+	"Name":"DATA - Export - SURF - Update Agent PreLoadParam - II",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"DATA - Export - SURF - Update Agent PreLoadParam - II.ti",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":
+	[
+		{
+			"Name":"pYear",
+			"Prompt":"Year",
+			"Value":"",
+			"Type":"String"
+		},
+		{
+			"Name":"pBrand",
+			"Prompt":"Enter brand.   ( CCL HAL POA etc)",
+			"Value":"",
+			"Type":"String"
+		},
+		{
+			"Name":"pStartPeriod",
+			"Prompt":"StartPeriod",
+			"Value":0,
+			"Type":"Numeric"
+		}
+	],
+	"Variables":[],
+	"UID": "1776707810000",
+	"VariablesUIData": []
+}

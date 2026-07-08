@@ -1,0 +1,17 @@
+#region Prolog
+
+# Created 3/19/2026 by Lee Lazarow
+#
+# This process changes a trigger value in the cccdAgent cube to Y.  The trigger is defined by the parameter value.
+
+
+strCube = 'cccdAgent';
+strValue = 'Y';
+
+CELLPUTS ( strValue, strCube, pAgentID, pTriggerMsr );
+
+strUser = TM1User();
+CELLPUTS ( strUser, strCube, pAgentID, 'OneTimeEmailAddress' );
+
+
+#endregion

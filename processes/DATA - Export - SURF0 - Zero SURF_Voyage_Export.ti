@@ -1,0 +1,28 @@
+#region Prolog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#====================================================
+#>>> Zero Out attribute of }ElementAttributes_cccdShip cube
+#====================================================
+
+strCube = '}ElementAttributes_cccdShip' ;
+strMsr = 'SURF_Voyage_Export' ;
+
+
+IF ( pBrand @<>'' );
+    
+    EXECUTEPROCESS ('Zero Cube View', 'pCube', strCube, 
+                    'pRollupDim1', 'cccdShip' , 'pRollupElement1', pBrand,
+                    'pFilterDim1', '}ElementAttributes_cccdShip' , 'pFilterElement1', strMsr
+    );
+
+ENDIF;
+
+
+#endregion
+#region Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#endregion

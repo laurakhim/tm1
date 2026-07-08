@@ -1,0 +1,148 @@
+#region Prolog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+strRevAnalysisCube= 'cccdRev_Analysis';
+strRevInfoCube = 'cccdRev_Info';
+strFxRatesCube = '}cccdFxRates';
+strControlCube = '}cccdControls';
+strScenario= pScenario;
+strYear = pYear;
+numHeaderFlag = 0;
+ 
+#====================================================
+#>>> Logging Information
+#====================================================
+ 
+strLogPath = CELLGETS (strControlCube, 'Value', 'Log Path');
+strLog = strLogPath | 'DATA - Export - CMAS.log';
+ 
+strExportFile = strLogPath | 'TM1 export to CMAS.csv';
+
+#====================================================
+#>>> Source View
+#====================================================
+ 
+strCube = strRevAnalysisCube;
+strView = 'zzExportCMAS';
+strSub = strView;
+ 
+IF ( VIEWEXISTS ( strCube, strView) =1);
+     VIEWDESTROY ( strCube, strView);
+ENDIF;
+ 
+VIEWCREATE ( strCube, strView);
+ 
+###### Scenario Subset
+strDim = 'cccdScenario';
+ 
+IF ( SUBSETEXISTS ( strDim, strSub) = 1);
+     SUBSETDESTROY ( strDim, strSub);
+ENDIF;
+ 
+SUBSETCREATE ( strDim, strSub);
+SUBSETELEMENTINSERT ( strDim, strSub, strScenario, 1);
+ 
+VIEWSUBSETASSIGN ( strCube, strView, strDim, strSub);
+ 
+###### Year Subset
+strDim = 'cccdYear';
+ 
+IF ( SUBSETEXISTS ( strDim, strSub) = 1);
+     SUBSETDESTROY ( strDim, strSub);
+ENDIF;
+ 
+SUBSETCREATE ( strDim, strSub);
+SUBSETELEMENTINSERT ( strDim, strSub, strYear, 1);
+ 
+VIEWSUBSETASSIGN ( strCube, strView, strDim, strSub);
+
+###### Period Subset
+strDim = 'cccdPeriod';
+strSub = 'N-level';
+ 
+VIEWSUBSETASSIGN ( strCube, strView, strDim, strSub);
+ 
+ViewExtractSkipCalcsSet (strCube, strView, 1);
+ViewExtractSkipZeroesSet (strCube, strView, 1);
+ViewExtractSkipRuleValuesSet (strCube, strView, 0);
+
+
+DatasourceCubeview= strView;
+
+
+
+#endregion
+#region Metadata
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion
+#region Data
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+IF(numHeaderFlag = 0);
+        ASCIIOUTPUT(strExportFile, 'Scenario','Currency','Operating Days', 'Itinerary', 'Port of Departure', 'Voyage Type', 'Ship', 'Game', 'Rev Index
+', 'Year', 'Month', 
+                        'Measure', 'Value', 'Fiscal Segment ID', 'Budget Multiplier', 'CCCD Voyage ID', 'OPCO Voyage ID', 'Start Date', 'End Date');
+       numHeaderFlag = 1;
+ENDIF;
+
+IF(CELLGETN(strcube, strScenario, vCurrency, vRev_Operating_Days, vRev_Itinerary, vRev_PortofDep, vRev_Charter, vShip,  'No Rev_Game', vRev_Index, 
+                        vYear, vPeriod, 'Operating Days') = 0);
+
+     ITEMSKIP;
+
+ENDIF;
+
+strBudget = 'Budget';
+
+#Pull FX Rate
+ numFxRate = CELLGETN(strFxRatesCube,vScenario, vYear, vCurrency, 'Rate');
+
+strPeriodNum = '1';
+
+IF (ATTRS('cccdPeriod',vPeriod,'Monthval') @= 
+     ATTRS('cccdPeriod',CELLGETS(strRevInfoCube, vScenario, vYear, vShip, vRev_Index, 'Period 1'),'Monthval'));
+   strPeriodNum = '1';
+ELSEIF  (ATTRS('cccdPeriod',vPeriod,'Monthval') @= 
+     ATTRS('cccdPeriod',CELLGETS(strRevInfoCube, vScenario, vYear, vShip, vRev_Index, 'Period 2'),'Monthval'));
+   strPeriodNum = '2';
+ENDIF;
+
+#Pull data from info cube
+  numStartDate = CELLGETN(strRevInfoCube, vScenario, vYear, vShip, vRev_Index, 'Start Date - Period ' | strPeriodNum);
+  numEndDate = CELLGETN(strRevInfoCube, vScenario, vYear, vShip, vRev_Index, 'End Date - Period' | strPeriodNum);
+  strOPCOVoyageID = CELLGETS(strRevInfoCube, vScenario, vYear, vShip, vRev_Index, 'OPCO Voyage ID');
+  strCCCDVoyageID = CELLGETS(strRevInfoCube, vScenario, vYear, vShip, vRev_Index, 'CCCD Voyage ID');
+
+
+#Create Fin Segment field
+  strFiscalSegmentID = vShip | vYear | vPeriod | vRev_Index;
+
+#Modfiy Currency
+ IF(vCurrency @='Total USD');
+   IF(CELLGETS(strRevInfoCube, vScenario, vYear, vShip, vRev_Index, 'Currency')@='Total USD');
+      strCurrency = 'USD';
+   ELSE;
+      ITEMSKIP;
+   ENDIF;
+ ELSE;
+   strCurrency = vCurrency;
+ ENDIF;
+
+#Write a record to an ASCII file
+  ASCIIOUTPUT(strExportFile, strBudget, strCurrency, vRev_Operating_Days, vRev_Itinerary, vRev_PortOfDep, vRev_Charter, vShip, vRev_Game, vRev_Index, 
+vYear, vPeriod, vRev_Analysis_Msr, 
+                          STR(vValue, 20, 2), strFiscalSegmentID, STR(numFxRate,20,10), strCCCDVoyageID, strOPCOVoyageID, STR(numStartDate,10,0), STR(
+numEndDate,10,0));
+
+
+
+
+#endregion
+#region Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion

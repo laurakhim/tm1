@@ -1,0 +1,157 @@
+#region Prolog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+
+strCube = 'cmasOperatingSegmentAnalysis';
+
+strRevenueTypeParent = 'Total Slots';
+#strScen = 'Actual';
+strScen = 'Actual_Test' ;
+
+strControlCube = '}cccdControls';
+strMonthEndYear = CELLGETS ( strControlCube, 'Value', 'MonthEnd Actual Year' );
+strMonthEndMonth = CELLGETS ( strControlCube, 'Value', 'MonthEnd Actual Month' );
+
+#--------------------
+#TURN LOGGING OFF
+#--------------------
+
+#CUBESETLOGCHANGES  ( strCube , 0 ) ;
+
+#====================================================
+#>>> Zeroout Total SLOT Revenue
+#====================================================
+
+EXECUTEPROCESS ('Zero Cube View', 'pCube', strCube, 
+				'pFilterDim1', 'cmasScenario', 'pFilterElement1', strScen, 
+				'pFilterDim2', 'cmasYear', 'pFilterElement2', strMonthEndYear,
+				'pFilterDim3', 'cmasMonth', 'pFilterElement3', strMonthEndMonth,
+                'pRollupDim1', 'cmasRevenueType','pRollupElement1', strRevenueTypeParent);
+                
+strFinMonthInfoCube = '}cccdFinance_MonthInfo';
+strCCLCutYear = '2019';
+strCCLCutMonth = 'Mar';
+numSunriseCutOff = CELLGETN(strFinMonthInfoCube,strCCLCutYear,strCCLCutMonth,'Start-Of-Month');
+
+strFinMonthInfoCube = '}cccdFinance_MonthInfo';
+strCCLCutYear = '2020';
+strCCLCutMonth = 'Mar';
+numRadianceCutOff = CELLGETN(strFinMonthInfoCube,strCCLCutYear,strCCLCutMonth,'Start-Of-Month');
+
+#endregion
+#region Metadata
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+#strYear = SUBST ( CELLGETS ( 'cmasOperatingSegmentInfo', OS_ID, 'FY_ID'), 3, 4);
+
+strYear = SUBST ( FY, 3, 4 );
+strMonth = ATTRS ( 'cmasFiscalMonth', SUBST ( FM , 8, 2 ), 'Month');
+
+IF ( ( strYear @<> strMonthEndYear % strMonth @<> strMonthEndMonth ) % value = 0 );
+#IF ( strYear @<> strMonthEndYear % value = 0 );
+     ITEMSKIP;
+ENDIF; 
+
+#=======================
+# Add base level types
+#=======================
+
+strElem = SLOT_REVENUE_GRP_ID;
+strDim = 'cmasRevenueType';
+strParent = strRevenueTypeParent;
+
+IF ( DIMIX ( strDim, strElem) =0);
+    DIMENSIONELEMENTINSERT ( strDim, ' ', strElem, 'N');
+    DIMENSIONELEMENTCOMPONENTADD ( strDim, strParent, strElem, 1);
+ENDIF;
+
+
+#strElem = MEASURE;
+#strDim = 'cmasMeasure';
+
+# cmasSlotMeasure dim is not being used.  WG 03-15-23
+#strElem = MEASURE;
+#strDim = 'cmasSlotMeasure';
+#strParent = strRevenueTypeParent;
+
+#IF ( DIMIX ( strDim, strElem) =0);
+#    DIMENSIONELEMENTINSERT ( strDim, ' ', strElem, 'N');
+#ENDIF;
+
+# cmasSlotRevGroup dim is not being used.  WG 03-15-23
+#strElem = SLOT_REVENUE_GRP_ID;
+#strDim = 'cmasSlotRevGroup';
+#strParent = 'Total Revenue Group';
+
+#IF ( DIMIX ( strDim, strElem) =0);
+#    DIMENSIONELEMENTINSERT ( strDim, ' ', strElem, 'N');
+#    DIMENSIONELEMENTCOMPONENTADD ( strDim, strParent, strElem, 1);
+#ENDIF;
+
+#endregion
+#region Data
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+#strYear = SUBST ( CELLGETS ( 'cmasOperatingSegmentInfo', OS_ID, 'FY_ID'), 3, 4);
+#strMonth = ATTRS ( 'cmasFiscalMonth', SUBST ( CELLGETS ( 'cmasOperatingSegmentInfo', OS_ID, 'FM_ID'), 8, 2), 'Month');
+
+strYear = SUBST ( FY, 3, 4 );
+strMonth = ATTRS ( 'cmasFiscalMonth', SUBST ( FM , 8, 2 ), 'Month');
+
+IF ( ( strYear @<> strMonthEndYear % strMonth @<> strMonthEndMonth ) % value = 0 );
+#IF ( strYear @<> strMonthEndYear % value = 0 );
+     ITEMSKIP;
+ENDIF; 
+
+strItinerary = CELLGETS ( 'cmasOperatingSegmentInfo', OS_ID, 'ITINERARY_ID');
+strPort = CELLGETS ( 'cmasOperatingSegmentInfo', OS_ID, 'PORT_OF_DEPARTURE');
+strCharter = CELLGETS ( 'cmasOperatingSegmentInfo', OS_ID, 'CHARTER_NAME');
+strShip = CELLGETS ( 'cmasOperatingSegmentInfo', OS_ID, 'CASINO_CODE');
+strCurrency = CELLGETS ( 'cmasOperatingSegmentInfo', OS_ID, 'CURRENCY_ID');
+strOpDays = NUMBERTOSTRING ( CELLGETN ( 'cmasOperatingSegmentInfo', OS_ID, 'OPERATING_DAYS') ) | '-Day';
+
+#SLOTWIN_ACTUAL
+#COIN_IN
+#DROP
+
+# for voyages on Sunrise after 4/1/19, put into 217)
+IF (strShip @= 'X217');
+   numDateStamp = CELLGETN(strFinMonthInfoCube,strYear,strMonth,'Start-Of-Month');
+   IF ((numDateStamp > numSunriseCutOff));
+       strShip = '217';
+   ENDIF;
+ENDIF;
+
+# for voyages on Radiance after 3/2/20, put into 218)
+IF (strShip @= 'X218');
+   numDateStamp = CELLGETN(strFinMonthInfoCube,strYear,strMonth,'Start-Of-Month');
+   IF ((numDateStamp > numRadianceCutOff));
+       strShip = '218';
+   ENDIF;
+ENDIF;
+
+IF ( MEASURE @='SLOTWIN_ACTUAL' % MEASURE @='COIN_IN' % MEASURE @='DROP' % MEASURE @='COUNT_DISCREPANCY');
+
+CellIncrementN ( VALUE, strCube, strShip, OS_ID,  strPort, strCharter, strItinerary, strOpDays, SLOT_REVENUE_GRP_ID, strCurrency, strScen, 
+'Original', strYear, strMonth, MEASURE);
+
+ENDIF;
+
+
+#endregion
+#region Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#--------------------
+#SET LOGGING BACK TO ORIINGAL LOGGING PARAMETER
+#--------------------
+#CUBESETLOGCHANGES  ( strCube , 1 ) ;
+
+#endregion

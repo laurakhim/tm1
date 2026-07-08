@@ -1,0 +1,72 @@
+#region Prolog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+strDim = 'cccdAccount';
+
+DimensionSortOrder( 'cccdAccount', 'ByInput' , '' , 'ByHierarchy' , '' );
+
+IF( DIMIX ( strDim, 'Alt Hierarchy' ) = 0 );
+#IF( DIMIX ( strDim, 'Net Income Alt Hier' ) = 0 );
+  DimensionElementInsert ( strDim, '' ,  'Alt Hierarchy'  , 'C' );
+  DimensionElementInsert ( strDim, '' ,  'Net Income Alt Hier'  , 'C' );
+  DimensionElementInsert ( strDim, '' ,  'Net Income Global Submission'  , 'C' );
+  DimensionElementComponentAdd ( strDim,  'Alt Hierarchy' , 'Net Income Alt Hier' , 0 );
+  DimensionElementComponentAdd ( strDim,  'Alt Hierarchy' , 'Net Income Global Submission' , 0 );
+ENDIF;
+
+IF( DIMIX ( strDim, 'Net Income Alt Hier' ) <> 0 );
+  DimensionElementComponentAdd ( strDim,  'Net Income Alt Hier' , 'Total Profit' , 1 );
+  DimensionElementComponentAdd ( strDim,  'Net Income Alt Hier' , 'Total Distributed Net Profit to OpCos' , 1 );
+ENDIF;
+
+IF( DIMIX ( strDim, 'Total Profit' ) <> 0 );
+
+  DimensionElementComponentAdd ( strDim,  'Total Profit' , 'Total Gross Revenues' , 1 );
+  DimensionElementComponentAdd ( strDim,  'Total Profit' , 'Operating Expenses' , -1 );
+  DimensionElementComponentAdd ( strDim,  'Total Profit' , 'Other (Income) Expense' , -1 );
+  DimensionElementComponentAdd ( strDim,  'Total Profit' , 'Orphan' , 1 );
+
+
+ENDIF;
+
+#processbreak;
+#endregion
+#region Metadata
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+IF ( DIMIX ( strDim, Parent ) = 0 );
+
+ DimensionElementInsert ( strDim, '' , Parent, 'C' );
+
+ENDIF;
+
+IF ( ChildType @= 'C');
+
+ DimensionElementInsert ( strDim, '' , Child, 'C' );
+ DimensionElementComponentAdd( strDim, Parent , Child , weight );
+
+ENDIF;
+
+IF ( ChildType @= 'N' );
+
+ DimensionElementInsert ( strDim, '' , Child, 'N' );
+ DimensionElementComponentAdd( strDim, Parent , Child , weight );
+
+ENDIF;
+
+#endregion
+#region Data
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion
+#region Epilog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion

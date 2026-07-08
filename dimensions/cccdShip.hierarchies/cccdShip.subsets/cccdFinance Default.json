@@ -1,6 +1,0 @@
-{
-	"@type":"Subset",
-	"Name":"cccdFinance Default",
-	"Alias":"CodeName",
-	"Expression":"{ EXCEPT( { EXCEPT( {TM1FILTERBYLEVEL( {TM1SUBSETALL( [cccdShip] )}, 1,2,3,4)}, { [cccdShip].[AIDA Asia], [cccdShip].[AIDA Europe], [cccdShip].[Costa Crociere],  [cccdShip].[Ocean Village] }) }, { [cccdShip].[Iberocruceros], [cccdShip].[Orphan] }) }"
-}

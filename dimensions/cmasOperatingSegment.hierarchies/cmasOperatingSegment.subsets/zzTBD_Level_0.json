@@ -1,6 +1,0 @@
-{
-	"@type":"Subset",
-	"Name":"zzTBD_Level_0",
-	"Alias":"Description",
-	"Expression":"{{TM1FILTERBYLEVEL(TM1SUBSETALL([cmasOperatingSegment].[cmasOperatingSegment]) , 0)}}"
-}

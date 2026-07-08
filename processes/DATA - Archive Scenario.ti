@@ -1,0 +1,110 @@
+#region Prolog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+
+cube1='}cccdFxRates';
+cube2='}cccdRev_Game_Info';
+cube3='}cccdRev_GameType_Info';
+cube4='cccdRev_Analysis';
+cube5='cccdRev_Info';
+cube6='cccdFinance';
+cube7='cmasOperatingSegmentAnalysis';
+
+    ###   Export RevAnalysis
+#diabled temp to test 012226
+#    EXECUTEPROCESS ( 'DATA - Export - cccdRev_Analysis to cmasOperatingSegmentAnalysis - Part I', 'pYear', pYear, 'pScenario', pScenario);
+
+    ###   Load RevAnalysis to Operating Segmenet Analysis cube.  No need.  The first TI's epilog runs this TI.
+#    EXECUTEPROCESS ( 'DATA - Export - cccdRev_Analysis to cmasOperatingSegmentAnalysis - Part II', 'pYear', pYear, 'pScen', pScenario);
+
+
+	ExecuteProcess( '}bedrock.cube.data.copy', 'pLogOutput', 0,
+    	'pStrictErrorHandling', 0,
+    	'pCube', cube1, 'pSrcView', '', 'pTgtView', '', 'pFilter', pFilter,
+    	'pFilterParallel', '', 'pParallelThreads', 0,
+    	'pEleMapping', pEleMapping, 'pMappingDelim', '->',
+    	'pDimDelim', '&', 'pEleStartDelim', '�', 'pEleDelim', '+',
+    	'pFactor', 1, 'pSuppressConsol', 1, 'pSuppressConsolStrings', 0, 'pSuppressRules', 1, 'pSuppressZero', 1, 'pCumulate', 0,
+    	'pZeroTarget', 1, 'pZeroSource', 0,
+    	'pTemp', 1, 'pCubeLogging', 2, 'pSandbox', '', 'pFile', 0, 'pSubN', 0
+	);
+    
+
+
+
+	ExecuteProcess( '}bedrock.cube.data.copy', 'pLogOutput', 0,
+    	'pStrictErrorHandling', 0,
+    	'pCube', cube2, 'pSrcView', '', 'pTgtView', '', 'pFilter', pFilter,
+    	'pFilterParallel', '', 'pParallelThreads', 0,
+    	'pEleMapping', pEleMapping, 'pMappingDelim', '->',
+    	'pDimDelim', '&', 'pEleStartDelim', '�', 'pEleDelim', '+',
+    	'pFactor', 1, 'pSuppressConsol', 1, 'pSuppressConsolStrings', 0, 'pSuppressRules', 1, 'pSuppressZero', 1, 'pCumulate', 0,
+    	'pZeroTarget', 1, 'pZeroSource', 0,
+    	'pTemp', 1, 'pCubeLogging', 2, 'pSandbox', '', 'pFile', 0, 'pSubN', 0
+	);
+    
+    	ExecuteProcess( '}bedrock.cube.data.copy', 'pLogOutput', 0,
+    	'pStrictErrorHandling', 0,
+    	'pCube', cube3, 'pSrcView', '', 'pTgtView', '', 'pFilter', pFilter,
+    	'pFilterParallel', '', 'pParallelThreads', 0,
+    	'pEleMapping', pEleMapping, 'pMappingDelim', '->',
+    	'pDimDelim', '&', 'pEleStartDelim', '�', 'pEleDelim', '+',
+    	'pFactor', 1, 'pSuppressConsol', 1, 'pSuppressConsolStrings', 0, 'pSuppressRules', 1, 'pSuppressZero', 1, 'pCumulate', 0,
+    	'pZeroTarget', 1, 'pZeroSource', 0,
+    	'pTemp', 1, 'pCubeLogging', 2, 'pSandbox', '', 'pFile', 0, 'pSubN', 0
+	);
+
+    
+    	ExecuteProcess( '}bedrock.cube.data.copy', 'pLogOutput', 0,
+    	'pStrictErrorHandling', 0,
+    	'pCube', cube4, 'pSrcView', '', 'pTgtView', '', 'pFilter', pFilter,
+    	'pFilterParallel', '', 'pParallelThreads', 0,
+    	'pEleMapping', pEleMapping, 'pMappingDelim', '->',
+    	'pDimDelim', '&', 'pEleStartDelim', '�', 'pEleDelim', '+',
+    	'pFactor', 1, 'pSuppressConsol', 1, 'pSuppressConsolStrings', 0, 'pSuppressRules', 0, 'pSuppressZero', 1, 'pCumulate', 0,
+    	'pZeroTarget', 1, 'pZeroSource', 0,
+    	'pTemp', 1, 'pCubeLogging', 2, 'pSandbox', '', 'pFile', 0, 'pSubN', 0
+	);
+    
+    	ExecuteProcess( '}bedrock.cube.data.copy', 'pLogOutput', 0,
+    	'pStrictErrorHandling', 0,
+    	'pCube', cube5, 'pSrcView', '', 'pTgtView', '', 'pFilter', pFilter,
+    	'pFilterParallel', '', 'pParallelThreads', 0,
+    	'pEleMapping', pEleMapping, 'pMappingDelim', '->',
+    	'pDimDelim', '&', 'pEleStartDelim', '�', 'pEleDelim', '+',
+    	'pFactor', 1, 'pSuppressConsol', 1, 'pSuppressConsolStrings', 0, 'pSuppressRules', 1, 'pSuppressZero', 1, 'pCumulate', 0,
+    	'pZeroTarget', 1, 'pZeroSource', 0,
+    	'pTemp', 1, 'pCubeLogging', 2, 'pSandbox', '', 'pFile', 0, 'pSubN', 0
+	);
+    
+    	ExecuteProcess( '}bedrock.cube.data.copy', 'pLogOutput', 0,
+    	'pStrictErrorHandling', 0,
+    	'pCube', cube6, 'pSrcView', '', 'pTgtView', '', 'pFilter', pFilter,
+    	'pFilterParallel', '', 'pParallelThreads', 0,
+    	'pEleMapping', pEleMapping, 'pMappingDelim', '->',
+    	'pDimDelim', '&', 'pEleStartDelim', '�', 'pEleDelim', '+',
+    	'pFactor', 1, 'pSuppressConsol', 1, 'pSuppressConsolStrings', 0, 'pSuppressRules', 0, 'pSuppressZero', 1, 'pCumulate', 0,
+    	'pZeroTarget', 1, 'pZeroSource', 0,
+    	'pTemp', 1, 'pCubeLogging', 2, 'pSandbox', '', 'pFile', 0, 'pSubN', 0
+	);
+    
+
+        ExecuteProcess( '}bedrock.cube.data.copy', 'pLogOutput', 0,
+    	'pStrictErrorHandling', 0,
+    	'pCube', cube7, 'pSrcView', '', 'pTgtView', '', 'pFilter', pFilterCMAS,
+    	'pFilterParallel', '', 'pParallelThreads', 0,
+    	'pEleMapping', pEleMappingCMAS, 'pMappingDelim', '->',
+    	'pDimDelim', '&', 'pEleStartDelim', '�', 'pEleDelim', '+',
+    	'pFactor', 1, 'pSuppressConsol', 1, 'pSuppressConsolStrings', 0, 'pSuppressRules', 0, 'pSuppressZero', 1, 'pCumulate', 0,
+    	'pZeroTarget', 1, 'pZeroSource', 0,
+    	'pTemp', 1, 'pCubeLogging', 2, 'pSandbox', '', 'pFile', 0, 'pSubN', 0
+	);
+    
+#endregion
+#region Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#endregion

@@ -1,0 +1,21 @@
+{
+	"@type":"Process",
+	"Name":"ADMIN - Remove Rule",
+	"HasSecurityAccess":true,
+	"Code@Code.link":"ADMIN - Remove Rule.ti",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":
+	[
+		{
+			"Name":"pCubeName",
+			"Prompt":"",
+			"Value":"bpmFinance_Comp_Emp_Info",
+			"Type":"String"
+		}
+	],
+	"Variables":[],
+	"UID": "17670319630004"
+}

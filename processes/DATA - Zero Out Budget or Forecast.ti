@@ -1,0 +1,92 @@
+#region Prolog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#====================================================
+#>>> Zeroout Budget or Forecast by year by brand/all brands
+#====================================================
+
+
+strScenario = pScenario;
+strYear = pYear;
+strShip = pBrand;
+
+IF( pScenario @= 'Budget' % pScenario @= 'Forecast');
+
+            IF( pBrand @<> '');
+            # DELLETE BY BRAND
+
+                  strCube= 'cccdRev_Info';
+                  ExecuteProcess ('Zero Cube VIEW', 'pCube', strCube, 
+                                  'pFilterDim1', 'cccdScenario','pFilterElement1', strScenario, 
+                                  'pFilterDim2', 'cccdYear','pFilterElement2', strYear,
+                                  'pRollupDim1', 'cccdShip','pRollupElement1', strShip
+                                                 );
+
+                  strCube= '}cccdRev_GameType_Info';
+                  ExecuteProcess ('Zero Cube VIEW', 'pCube', strCube, 
+                                  'pFilterDim1', 'cccdScenario','pFilterElement1', strScenario, 
+                                  'pFilterDim2', 'cccdYear','pFilterElement2', strYear,
+                                  'pRollupDim1', 'cccdShip','pRollupElement1', strShip                
+                                                 );
+
+                  strCube= 'cccdFinance';
+                  strBook= 'Original';
+                  ExecuteProcess ('Zero Cube VIEW', 'pCube', strCube, 
+                                  'pFilterDim1', 'cccdScenario','pFilterElement1', strScenario, 
+                                  'pFilterDim2', 'cccdYear','pFilterElement2', strYear,
+                                  'pFilterDim3', 'cccdBook','pFilterElement3', strBook,
+                                  'pRollupDim1', 'cccdShip','pRollupElement1', strShip                
+                                                 );
+
+                  strCube= 'cmasOperatingSegmentAnalysis';
+                  strBook= 'Original';
+                  ExecuteProcess ('Zero Cube VIEW', 'pCube', strCube, 
+                                  'pFilterDim1', 'cmasScenario','pFilterElement1', strScenario, 
+                                  'pFilterDim2', 'cmasYear','pFilterElement2', strYear,
+                                  'pFilterDim3', 'cmasBook','pFilterElement3', strBook,
+                                  'pRollupDim1', 'cccdShip','pRollupElement1', strShip                
+                                                 );
+
+            ELSE;
+            # DELETE ALL BRANDS
+
+                  strCube= 'cccdRev_Info';
+                  ExecuteProcess ('Zero Cube VIEW', 'pCube', strCube, 
+                                  'pFilterDim1', 'cccdScenario','pFilterElement1', strScenario, 
+                                  'pFilterDim2', 'cccdYear','pFilterElement2', strYear
+                                                 );
+
+                  strCube= '}cccdRev_GameType_Info';
+                  ExecuteProcess ('Zero Cube VIEW', 'pCube', strCube, 
+                                  'pFilterDim1', 'cccdScenario','pFilterElement1', strScenario, 
+                                  'pFilterDim2', 'cccdYear','pFilterElement2', strYear          
+                                                 );
+
+                  strCube= 'cccdFinance';
+                  strBook= 'Original';
+                  ExecuteProcess ('Zero Cube VIEW', 'pCube', strCube, 
+                                  'pFilterDim1', 'cccdScenario','pFilterElement1', strScenario, 
+                                  'pFilterDim2', 'cccdYear','pFilterElement2', strYear,
+                                  'pFilterDim3', 'cccdBook','pFilterElement3', strBook           
+                                                 );
+
+                  strCube= 'cmasOperatingSegmentAnalysis';
+                  strBook= 'Original';
+                  ExecuteProcess ('Zero Cube VIEW', 'pCube', strCube, 
+                                  'pFilterDim1', 'cmasScenario','pFilterElement1', strScenario, 
+                                  'pFilterDim2', 'cmasYear','pFilterElement2', strYear,
+                                  'pFilterDim3', 'cmasBook','pFilterElement3', strBook             
+                                                 );
+
+            ENDIF;
+
+ELSE;
+			PROCESSERROR;
+ENDIF;
+
+#endregion
+#region Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion

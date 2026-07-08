@@ -1,0 +1,65 @@
+{
+	"@type":"Process",
+	"Name":"DIM - Update cccdAnalysis Description",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"DIM - Update cccdAnalysis Description.ti",
+	"DataSource":
+	{
+		"Type":"ASCII",
+		"dataSourceNameForServer":"model_upload/CGFS - Analysis.txt",
+		"dataSourceNameForClient":"../Contents('Files')/Contents('model_upload')/Contents('CGFS - Analysis.txt')",
+		"asciiHeaderRecords":8,
+		"asciiQuoteCharacter":"\"",
+		"asciiDecimalSeparator":".",
+		"asciiThousandSeparator":",",
+		"asciiDelimiterType":"Character",
+		"asciiDelimiterChar":"\t"
+	},
+	"Parameters":[],
+	"Variables":
+	[
+		{
+			"Name":"vAnalysis",
+			"Type":"String",
+			"Position":1,
+			"StartByte":0,
+			"EndByte":0
+		},
+		{
+			"Name":"vAnalysis_Desc",
+			"Type":"String",
+			"Position":2,
+			"StartByte":0,
+			"EndByte":0
+		},
+		{
+			"Name":"V11",
+			"Type":"String",
+			"Position":11,
+			"StartByte":0,
+			"EndByte":0
+		},
+		{
+			"Name":"V12",
+			"Type":"String",
+			"Position":12,
+			"StartByte":0,
+			"EndByte":0
+		},
+		{
+			"Name":"V13",
+			"Type":"String",
+			"Position":13,
+			"StartByte":0,
+			"EndByte":0
+		},
+		{
+			"Name":"V14",
+			"Type":"String",
+			"Position":14,
+			"StartByte":0,
+			"EndByte":0
+		}
+	],
+	"UID": "176703196400031"
+}

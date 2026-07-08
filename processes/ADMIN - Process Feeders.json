@@ -1,0 +1,13 @@
+{
+	"@type":"Process",
+	"Name":"ADMIN - Process Feeders",
+	"HasSecurityAccess":true,
+	"Code@Code.link":"ADMIN - Process Feeders.ti",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":[],
+	"Variables":[],
+	"UID": "17670319630002"
+}

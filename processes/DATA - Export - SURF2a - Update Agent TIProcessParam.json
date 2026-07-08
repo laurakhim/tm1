@@ -1,0 +1,22 @@
+{
+	"@type":"Process",
+	"Name":"DATA - Export - SURF2a - Update Agent TIProcessParam",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"DATA - Export - SURF2a - Update Agent TIProcessParam.ti",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":
+	[
+		{
+			"Name":"pYear",
+			"Prompt":"Year",
+			"Value":"",
+			"Type":"String"
+		}
+	],
+	"Variables":[],
+	"UID": "1776709107000",
+	"VariablesUIData": []
+}

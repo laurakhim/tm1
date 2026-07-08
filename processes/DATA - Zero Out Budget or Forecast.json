@@ -1,0 +1,33 @@
+{
+	"@type":"Process",
+	"Name":"DATA - Zero Out Budget or Forecast",
+	"HasSecurityAccess":true,
+	"Code@Code.link":"DATA - Zero Out Budget or Forecast.ti",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":
+	[
+		{
+			"Name":"pScenario",
+			"Prompt":"Enter Budget or Forecast",
+			"Value":"",
+			"Type":"String"
+		},
+		{
+			"Name":"pYear",
+			"Prompt":"Enter Year:  format YYYY",
+			"Value":"",
+			"Type":"String"
+		},
+		{
+			"Name":"pBrand",
+			"Prompt":"Enter Brand:  CCL, CUN, PCL, ETC.  For all brands:  Leave blank",
+			"Value":"",
+			"Type":"String"
+		}
+	],
+	"Variables":[],
+	"UID": "176703196400021"
+}

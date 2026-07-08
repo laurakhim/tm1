@@ -1,5 +1,0 @@
-{
-	"@type":"Subset",
-	"Name":"N-Level",
-	"Expression":"{ORDER(TM1FILTERBYLEVEL(TM1SUBSETALL([cmasITINERARY].[cmasITINERARY]) , 0) , [cmasITINERARY].[cmasITINERARY].CURRENTMEMBER.PROPERTIES(\"MEMBER_CAPTION\") , BASC)}"
-}

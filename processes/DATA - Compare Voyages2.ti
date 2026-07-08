@@ -1,0 +1,18 @@
+#region Prolog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+strDim1 = 'cccdVoyage1';
+strDim2 = 'cccdVoyage2';
+
+DIMENSIONSORTORDER ( strDim1, '' , '' , 'ByName' , 'Ascending ' );
+DIMENSIONSORTORDER ( strDim2, '' , '' , 'ByName' , 'Ascending ' );
+
+
+
+#endregion
+#region Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#endregion

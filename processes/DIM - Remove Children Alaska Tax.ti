@@ -1,0 +1,50 @@
+#region Prolog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+strDim = pDimName;
+DATASOURCENAMEFORSERVER = pDimName;
+
+
+
+#endregion
+#region Metadata
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+
+#IF ( CUBEEXISTS ('}ElementAttributes_' | pDimName) = 1);
+#     strKeep = ATTRS ( strDim, vElem, 'Keep Elements');
+#ELSE;
+#     strKeep = 'N';
+#ENDIF;
+
+IF ( vElem @='Alaska_Tax_Non-Taxable' & ELCOMPN ( strDim, vElem) >=1);
+
+      intLoop = 1;
+      intCtr = 1;
+
+
+      WHILE ( intCtr = intLoop );
+
+                 strChild  = ELCOMP ( strDim, vElem, intCtr);
+                  DIMENSIONELEMENTCOMPONENTDELETE ( strDim, vElem, strChild);
+
+              IF ( ELCOMPN ( strDim, vElem) = 0);
+                     intCtr = intCtr + 1;
+              ENDIF;
+
+      intCtr = intCtr;
+     END;
+
+ENDIF;
+#endregion
+#region Data
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion
+#region Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion

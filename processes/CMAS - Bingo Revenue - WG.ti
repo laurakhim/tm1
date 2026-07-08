@@ -1,0 +1,125 @@
+#region Prolog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#EXECUTEPROCESS ( 'CMAS - Operating Segments');
+
+#strCube = 'cmasOperatingSegmentAnalysis';
+#strRevenueTypeParent = 'Total Bingo';
+#strScen = 'Actual';
+
+#strControlCube = '}cccdControls';
+#strMonthEndYear = CELLGETS ( strControlCube, 'Value', 'MonthEnd Actual Year' );
+#strMonthEndMonth = CELLGETS ( strControlCube, 'Value', 'MonthEnd Actual Month' );
+
+#--------------------
+#TURN LOGGING OFF
+#--------------------
+
+#CUBESETLOGCHANGES  ( strCube , 0 ) ;
+
+#====================================================
+#>>> Zeroout Total BINGO Revenue
+#====================================================
+
+#EXECUTEPROCESS ('Zero Cube View', 'pCube', strCube, 
+#				'pFilterDim1', 'cmasScenario', 'pFilterElement1', strScen, 
+#				'pFilterDim2', 'cmasYear', 'pFilterElement2', strMonthEndYear,
+#				'pFilterDim3', 'cmasMonth', 'pFilterElement3', strMonthEndMonth,
+#                'pRollupDim1', 'cmasRevenueType','pRollupElement1', strRevenueTypeParent);
+                
+
+#strFinMonthInfoCube = '}cccdFinance_MonthInfo';
+#strCCLCutYear = '2019';
+#strCCLCutMonth = 'Mar';
+#numSunriseCutOff = CELLGETN(strFinMonthInfoCube,strCCLCutYear,strCCLCutMonth,'Start-Of-Month');
+
+#strFinMonthInfoCube = '}cccdFinance_MonthInfo';
+#strCCLCutYear = '2020';
+#strCCLCutMonth = 'Mar';
+#numRadianceCutOff = CELLGETN(strFinMonthInfoCube,strCCLCutYear,strCCLCutMonth,'Start-Of-Month');
+
+
+#endregion
+#region Metadata
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#========================
+# Add base level types
+#=======================
+
+#strYear = SUBST ( CELLGETS ( 'cmasOperatingSegmentInfo', OS_ID, 'FY_ID'), 3, 4);
+
+#strYear = SUBST ( FY, 3, 4 );
+#strMonth = ATTRS ( 'cmasFiscalMonth', SUBST ( FM , 8, 2 ), 'Month');
+
+#IF ( ( strYear @<> strMonthEndYear % strMonth @<> strMonthEndMonth ) % value = 0 );
+#IF ( strYear @<> strMonthEndYear % value = 0 );
+#     ITEMSKIP;
+#ENDIF;   
+
+
+#strElem = MEASURE;
+#strDim = 'cmasMeasure';
+
+#IF ( DIMIX ( strDim, strElem) =0);
+#    DIMENSIONELEMENTINSERT ( strDim, ' ', strElem, 'N');
+#ENDIF;
+
+
+#endregion
+#region Data
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+#strYear = SUBST ( FY, 3, 4 );
+#strMonth = ATTRS ( 'cmasFiscalMonth', SUBST ( FM , 8, 2 ), 'Month');
+
+#IF ( ( strYear @<> strMonthEndYear % strMonth @<> strMonthEndMonth ) % value = 0 );
+#IF ( strYear @<> strMonthEndYear % value = 0 );
+#     ITEMSKIP;
+#ENDIF;   
+
+#strItinerary = CELLGETS ( 'cmasOperatingSegmentInfo', OS_ID, 'ITINERARY_ID');
+#strPort = CELLGETS ( 'cmasOperatingSegmentInfo', OS_ID, 'PORT_OF_DEPARTURE');
+#strCharter = CELLGETS ( 'cmasOperatingSegmentInfo', OS_ID, 'CHARTER_NAME');
+#strShip = CELLGETS ( 'cmasOperatingSegmentInfo', OS_ID, 'CASINO_CODE');
+#strCurrency = CELLGETS ( 'cmasOperatingSegmentInfo', OS_ID, 'CURRENCY_ID');
+#strOpDays = NUMBERTOSTRING ( CELLGETN ( 'cmasOperatingSegmentInfo', OS_ID, 'OPERATING_DAYS') ) | '-Day';
+
+# for voyages on Sunrise after 4/1/19, put into 217)
+#IF (strShip @= 'X217');
+#   numDateStamp = CELLGETN(strFinMonthInfoCube,strYear,strMonth,'Start-Of-Month');
+#   IF ((numDateStamp > numSunriseCutOff));
+#       strShip = '217';
+#   ENDIF;
+#ENDIF;
+
+# for voyages on Radiance after 3/2/20, put into 218)
+#IF (strShip @= 'X218');
+#   numDateStamp = CELLGETN(strFinMonthInfoCube,strYear,strMonth,'Start-Of-Month');
+#   IF ((numDateStamp > numRadianceCutOff));
+#       strShip = '218';
+#   ENDIF;
+#ENDIF;
+
+
+#CellIncrementN ( VALUE,  strCube, strShip, OS_ID,  strPort, strCharter, strItinerary, strOpDays, 'Bingo Revenue', strCurrency, strScen, 'Original', 
+#strYear, strMonth, MEASURE);
+
+ASCIIOutput('cmas_bingo_testout.csv', OS_ID, GMDAY_ID,  SESSION_ID , MEASURE , NumberToString (VALUE), FY, FM );
+
+#endregion
+#region Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#--------------------
+#SET LOGGING BACK TO ORIINGAL LOGGING PARAMETER
+#--------------------
+#CUBESETLOGCHANGES  ( strCube , 1 ) ;
+
+
+#endregion

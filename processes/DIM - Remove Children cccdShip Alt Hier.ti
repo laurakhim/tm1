@@ -1,0 +1,51 @@
+#region Prolog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+strDim = pDimName;
+DATASOURCENAMEFORSERVER = pDimName;
+
+
+
+#endregion
+#region Metadata
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+
+# --- Parameters / variables ---
+
+strParent = 'Alt Hier cccdShip';
+
+# --- Validate parent exists ---
+IF ( DimensionElementExists( strDim, strParent ) = 0 );
+  ItemReject( 'Parent does not exist in dimension: ' | strParent );
+  ProcessQuit;
+ENDIF;
+
+# --- Get component count using ELCOMPN ---
+nComp = ELCOMPN( strDim, strParent );
+
+# --- Delete children from last to first (avoid index shift) ---
+i = nComp;
+WHILE ( i >= 1 );
+  sChild = ELCOMP( strDim, strParent, i );
+  DimensionElementComponentDelete( strDim, strParent, sChild );
+  i = i - 1;
+END;
+
+
+#endregion
+#region Data
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion
+#region Epilog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion

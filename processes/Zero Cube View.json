@@ -1,0 +1,105 @@
+{
+	"@type":"Process",
+	"Name":"Zero Cube View",
+	"HasSecurityAccess":true,
+	"Code@Code.link":"Zero Cube View.ti",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":
+	[
+		{
+			"Name":"pCube",
+			"Prompt":"Cube Name?",
+			"Value":"",
+			"Type":"String"
+		},
+		{
+			"Name":"pFilterDim1",
+			"Prompt":"Filter Dim1",
+			"Value":"",
+			"Type":"String"
+		},
+		{
+			"Name":"pFilterElement1",
+			"Prompt":"Filter Element 1",
+			"Value":"",
+			"Type":"String"
+		},
+		{
+			"Name":"pFilterDim2",
+			"Prompt":"Filter Dim 2",
+			"Value":"",
+			"Type":"String"
+		},
+		{
+			"Name":"pFilterElement2",
+			"Prompt":"Filter Element 2",
+			"Value":"",
+			"Type":"String"
+		},
+		{
+			"Name":"pFilterDim3",
+			"Prompt":"Filter Dim 3",
+			"Value":"",
+			"Type":"String"
+		},
+		{
+			"Name":"pFilterElement3",
+			"Prompt":"Filter Element 3",
+			"Value":"",
+			"Type":"String"
+		},
+		{
+			"Name":"pRollupDim1",
+			"Prompt":"Rollup Dim 1",
+			"Value":"",
+			"Type":"String"
+		},
+		{
+			"Name":"pRollupElement1",
+			"Prompt":"Rollup Element 1",
+			"Value":"",
+			"Type":"String"
+		},
+		{
+			"Name":"pRollupDim2",
+			"Prompt":"Rollup Dim 2",
+			"Value":"",
+			"Type":"String"
+		},
+		{
+			"Name":"pRollupElement2",
+			"Prompt":"Rollup Element 2",
+			"Value":"",
+			"Type":"String"
+		},
+		{
+			"Name":"pRollupDim3",
+			"Prompt":"Rollup Dim 3",
+			"Value":"",
+			"Type":"String"
+		},
+		{
+			"Name":"pRollupElement3",
+			"Prompt":"Rollup Element 3",
+			"Value":"",
+			"Type":"String"
+		},
+		{
+			"Name":"pFilterDim4",
+			"Prompt":"Filter Dim 4",
+			"Value":"",
+			"Type":"String"
+		},
+		{
+			"Name":"pFilterElement4",
+			"Prompt":"Filter Element 4",
+			"Value":"",
+			"Type":"String"
+		}
+	],
+	"Variables":[],
+	"UID": "176703196400045"
+}

@@ -1,0 +1,70 @@
+#region Prolog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+strControlCube = '}cccdControls';
+ 
+#====================================================
+#>>> Export Path Information
+#====================================================
+
+#strLogPath = CELLGETS (strControlCube, 'Value', 'Log Path');
+#strDataPath = CELLGETS (strControlCube, 'Value', 'Server Data Directory');
+#strFileName = 'SURF_Exp_To_TM1_FS.csv' ;
+#strSourcePath = strLogPath | strfileName;
+#strLog = strLogPath | 'DATA_Load_SURF_Exp_To_TM1_FS.log';
+#strCleanup = CELLGETS (strControlCube, 'Value', 'CleanUp Path');
+
+#strSourcePath = 'D:\tm1\tm1app\logs\SURF_Exp_To_TM1_FS.csv';
+#DatasourceNameForServer = strSourcePath; 
+#DatasourceType = 'CHARACTERDELIMITED'; 
+# Example: tab delimiter
+#DatasourceASCIIDelimiter = ','; 
+
+# Define the paths 
+
+#DestinationPath = strDataPath | 'model_upload\' | strFileName ; 
+# Build the copy command 
+#Command = strCleanup | 'mycopy.bat "' | strSourcePath | '" "' | DestinationPath | '"'; 
+# Execute the command 
+#ExecuteCommand(Command, 1);
+
+#endregion
+#region Metadata
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+   	# Convert FS ID FS.X2172025FEB7 from CMAS to FS.2172025FEB7 remove X
+    IF(  SCAN ( 'X' , FS_ID ) = 4 ) ;
+        
+        fs_id_x = SCAN('X', fs_id);
+        fs_id = SUBST(fs_id, 1, fs_id_x - 1) | SUBST(fs_id, fs_id_x + 1, LONG(fs_id) - fs_id_x);
+
+    ELSE;
+
+        FS_ID = FS_ID ;
+
+    ENDIF;
+
+IF( subst ( pYear , 3, 2) @= subst( Calendar_Period , 7, 2 ) & DimensionElementExists('cmasOperatingSegment', FS_ID) <> 0 );
+
+	AttrPutS ( Fiscal_Segment_Unique_ID, 'cmasOperatingSegment' , FS_ID , 'SURF_FS_ID') ;
+
+ENDIF;
+
+#endregion
+#region Data
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+
+
+#endregion
+#region Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#EXECUTEPROCESS ( 'DATA - Export - SURF3 - Voyage_Seg' , 'pYear' , pYear , 'pBrand' , pBrand , 'pStartPeriod' , pStartPeriod );
+#EXECUTEPROCESS ( 'DATA - Export - SURF4 - FiscalSegCustom' , 'pYear' , pYear , 'pBrand' , pBrand , 'pStartPeriod' , pStartPeriod);
+#endregion

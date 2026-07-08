@@ -1,0 +1,14 @@
+{
+	"@type":"Process",
+	"Name":"DATA - ACTUAL LOAD CALL ALBD PCD",
+	"HasSecurityAccess":true,
+	"Code@Code.link":"DATA - ACTUAL LOAD CALL ALBD PCD.ti",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":[],
+	"Variables":[],
+	"UID": "1775774183000",
+	"VariablesUIData": []
+}

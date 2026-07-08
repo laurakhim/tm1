@@ -1,6 +1,0 @@
-{
-	"@type":"Subset",
-	"Name":"SURF VOYAGE EXPORT - CCL",
-	"Alias":"CodeName",
-	"Expression":"{{TM1FILTERBYPATTERN(FILTER(TM1SubsetToSet([cccdShip].[cccdShip], \"Default\", \"public\"), (INSTR(1, [cccdShip].[cccdShip].CURRENTMEMBER.PROPERTIES(\"SURF_Voyage_Export\"), \"Y\", 1) >= 1)),\"2*\",\"CodeName\")}}"
-}

@@ -1,6 +1,0 @@
-{
-	"@type":"Subset",
-	"Name":"Brand and Ships-level",
-	"Alias":"CodeName",
-	"Expression":"{TM1FILTERBYLEVEL( {TM1SUBSETALL( [cccdShip] )}, 0,1)}"
-}

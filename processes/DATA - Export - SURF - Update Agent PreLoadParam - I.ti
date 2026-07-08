@@ -1,0 +1,29 @@
+#region Prolog
+
+#step 1:  User input brand/year/period in SURF Voygae Template file
+#step 2:  User execute this process to update the PreLoad paramters in Agent cube
+#step 3:  The epilog updates the manual trigger to Y to execute the mult-query job 35.  Job 35 will trigger TI 'DATA - Export - SURF - Update Agent PreLoadParam - II' to update the subjobs' parameters
+
+cubAgent = 'cccdAgent' ;
+cubControl= '}cccdControls' ;
+
+### Update the PreLoadParameter from SURF Voyage Template file (user input)
+strJob1 = 'Job 35' ;
+strMsr1 = 'PreLoadTIProcessParamValue1' ;
+strMsr2 = 'PreLoadTIProcessParamValue2' ;
+strMsr3 = 'PreLoadTIProcessParamValue3' ;
+
+CellPutS( pYear, cubAgent, strJob1, strMsr1);
+CellPutS( pBrand, cubAgent, strJob1, strMsr2);
+CellPutS( STR( pStartPeriod ,2, 0), cubAgent, strJob1, strMsr3);
+
+#endregion
+#region Epilog
+
+#Update Agent cube to trigger the MultiQuery Job
+ExecuteProcess(  'CCCD - Triggers' , 'pAgentID', 'Job 35-Multi Query_Export SURF Voyage Files' , 'pTriggerMsr' , 'ManualTrigger');
+
+#Execute 2nd prload process to update the parameters for the subjobs
+#ExecuteProcess(  'DATA - Export - SURF - Update Agent PreLoadParam - II' , 'pYear', pYear , 'pBrand' , pBrand , 'pStartPeriod' , STR( pStartPeriod ,2, 0) );
+
+#endregion

@@ -1,0 +1,44 @@
+#region Prolog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+DatasourceASCIIDelimiter=Char(9);
+DatasourceASCIIQuoteCharacter='';
+strControlCube = '}cccdControls';
+numHeaderFlag = 0;
+#====================================================
+#>>> Logging Information
+#====================================================
+ 
+ 
+strPath = CELLGETS (strControlCube, 'Value', 'Export_Import Path');
+strExportFile = strPath | 'cmasopeartingseg_archived_versions.txt';
+
+
+#endregion
+#region Metadata
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#endregion
+#region Data
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+IF(numHeaderFlag = 0);
+        ASCIIOUTPUT(strExportFile, 'cccdShip', 'cmasOperatingSegment', 'cmasPORT_OF_DEPARTURE', 'cmasCHARTER_NAME', 'cmasITINERARY', 'cmasRev_Operating_Days', 'cmasRevenueType', 'cmasCurrency', 
+        'cmasScenario', 'cmasBook', 'cmasYear', 'cmasMonth', 'cmasMeasure','value');
+       numHeaderFlag = 1;
+ENDIF;
+
+#Write a record to an ASCII file
+  ASCIIOUTPUT(strExportFile, cccdShip, cmasOperatingSegment, cmasPORT_OF_DEPARTURE, cmasCHARTER_NAME, cmasITINERARY, cmasRev_Operating_Days, cmasRevenueType, cmasCurrency, cmasScenario, cmasBook, cmasYear, 
+  cmasMonth, cmasMeasure, numbertostring(value));
+
+
+#endregion
+#region Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#endregion

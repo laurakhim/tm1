@@ -1,0 +1,250 @@
+#region Prolog
+# | character as delimiter 
+#datasourceASCIIDelimiter = ( '|' ); 
+# No quote character
+DataSourceASCIIQuoteCharacter = '';
+
+strControlCube = '}cccdControls';
+numHeaderFlag = 0;
+#vIndex = 1;
+
+#====================================================
+#>>> Export Path Information
+#====================================================
+ 
+#strLogPath = CELLGETS (strControlCube, 'Value', 'Log Path');
+#strFileName =  'surf voyages.csv';
+#strExportFile = strLogPath | strFileName;
+strExportFile = 'surf voyages.csv';
+
+strRevenueTypeParent = 'Total Tables SURF';
+#strSURFShips = 'Datasource from SURF';
+
+
+#strMonthEndYear = CELLGETS ( strControlCube, 'Value', 'MonthEnd Actual Year' );
+#strMonthEndMonth = CELLGETS ( strControlCube, 'Value', 'MonthEnd Actual Month' );
+strMonthEndYear = CELLGETS ( strControlCube, 'Value', 'SURF Load Year' );
+strMonthEndMonth = CELLGETS ( strControlCube, 'Value', 'SURF Load Month' );
+
+#==========================
+# Build Op Segment Dim
+#==========================
+
+strTopParent = 'Total Voyages';
+strCube = 'cmasOperatingSegmentInfo';
+
+#=========================
+# Build other dimensions based on source data
+#=========================
+
+strDim1 = 'cmasITINERARY';
+strDim2 = 'cmasPORT_OF_DEPARTURE';
+strDim3 = 'cmasCHARTER_NAME';
+strDim4 = 'cmasCurrency';
+strDim5 = 'cmasRev_Operating_Days';
+
+EXECUTEPROCESS ( 'CMAS - Remove Childern' ,'pDimName', 'cmasOperatingSegment');
+#endregion
+#region Metadata
+strYear = FYEAR;
+strMonth =  SUBST ( PERIODNAME , 1, 3 ) ;
+StartDate =  DAYNO( SUBST( ACTSTARTDATE_S, 1, 10 ) )  + 21916 ;
+GoLiveDate = CELLGETN ( 'cn_surf_dates' , GSTID , 'Serial Date' ) ;
+
+IF ( strYear @<> strMonthEndYear % strMonth @<> strMonthEndMonth ) ;
+     ITEMSKIP;
+ENDIF;   
+
+# check for GoLiveDate in SURF
+IF(  StartDate < GoLiveDate  ) ;
+    ItemSkip;
+ENDIF;
+
+strTopParent = 'Total Voyages';
+strDim = 'cmasOperatingSegment';
+
+strMainParent = VOYAGE_ID;
+strParent = FS_ID;
+strChild = 'OS.' | TRIM ( SUBST ( FS_ID , 4, 100) );
+
+IF ( DIMIX ( strDim, strChild) =0);
+    DIMENSIONELEMENTINSERT ( strDim, ' ', strChild, 'N');
+ENDIF;
+
+IF ( DIMIX ( strDim, strParent) =0);
+    DIMENSIONELEMENTINSERT ( strDim, ' ', strParent, 'C');
+ENDIF;
+
+IF ( DIMIX ( strDim, strMainParent) =0);
+    DIMENSIONELEMENTINSERT ( strDim, ' ', strMainParent, 'C');
+ENDIF;
+
+DIMENSIONELEMENTCOMPONENTADD( strDim, 'Total Voyages', 'OS ADJ', 1);
+DIMENSIONELEMENTCOMPONENTADD( strDim, 'Total Voyages', 'No Rev Index', 1);
+
+#================================
+# Create Time Rollups
+#================================
+
+strYear = 'FY' | FYEAR;
+
+IF ( DIMIX ( strDim, strYear) =0);
+    DIMENSIONELEMENTINSERT ( strDim, ' ', strYear, 'C');
+ENDIF;
+
+#===================================
+# Build Structures
+#===================================
+
+
+DIMENSIONELEMENTCOMPONENTADD ( strDim, strTopParent, strYear, 1);
+     DIMENSIONELEMENTCOMPONENTADD ( strDim, strYear, strMainParent, 1);
+     DIMENSIONELEMENTCOMPONENTADD ( strDim, strMainParent, strParent, 1);
+     DIMENSIONELEMENTCOMPONENTADD ( strDim, strParent, strChild, 1);
+
+
+
+#================================
+# Build additional dimensions
+#================================
+
+strDim =  'cmasITINERARY';
+strElem = ITINERARY_ID;
+strParent = 'Total ITINERARY';
+
+IF ( DIMIX ( strDim, strElem) =0);
+    DIMENSIONELEMENTINSERT ( strDim, ' ', strElem, 'N');
+    DIMENSIONELEMENTCOMPONENTADD ( strDim, strParent, strElem, 1);
+ENDIF;
+
+
+strDim = 'cmasPORT_OF_DEPARTURE';
+strElem = PORT_OF_DEPARTURE;
+strParent = 'Total PORT_OF_DEPARTURE';
+
+IF ( DIMIX ( strDim, strElem) =0);
+    DIMENSIONELEMENTINSERT ( strDim, ' ', strElem, 'N');
+    DIMENSIONELEMENTCOMPONENTADD ( strDim, strParent, strElem, 1);
+ENDIF;
+
+strDim = 'cmasCurrency';
+strElem = CURRENCY_ID;
+strParent = 'Total Currency';
+
+IF ( DIMIX ( strDim, strElem) =0);
+    DIMENSIONELEMENTINSERT ( strDim, ' ', strElem, 'N');
+    DIMENSIONELEMENTCOMPONENTADD ( strDim, strParent, strElem, 1);
+ENDIF;
+
+
+strDim ='cmasRev_Operating_Days';
+strElem = NUMBERTOSTRING (OPERATING_DAYS) | '-Day';
+strParent = 'All Operating Days';
+
+IF ( DIMIX ( strDim, strElem) =0);
+    DIMENSIONELEMENTINSERT ( strDim, ' ', strElem, 'N');
+    DIMENSIONELEMENTCOMPONENTADD ( strDim, strParent, strElem, 1);
+ENDIF;
+
+
+#==Add new years as needed
+
+
+strDim = 'cmasYear';
+strElem = FYEAR;
+strParent = 'Total Year';
+
+IF ( DIMIX ( strDim, strElem) =0);
+    DIMENSIONELEMENTINSERT ( strDim, ' ', strElem, 'N');
+    DIMENSIONELEMENTCOMPONENTADD ( strDim, strParent, strElem, 1);
+ENDIF;
+
+#endregion
+#region Data
+strCube = 'cmasOperatingSegmentInfo';
+
+strYear = FYEAR;
+strMonth =  SUBST ( PERIODNAME , 1, 3 ) ;
+StartDate =  DAYNO( SUBST( ACTSTARTDATE_S, 1, 10 ) )  + 21916 ;
+GoLiveDate = CELLGETN ( 'cn_surf_dates' , GSTID , 'Serial Date' ) ;
+
+IF ( strYear @<> strMonthEndYear % strMonth @<> strMonthEndMonth ) ;
+     ITEMSKIP;
+ENDIF;   
+
+# check for GoLiveDate in SURF
+IF(   StartDate < GoLiveDate  ) ;
+    ItemSkip;
+ENDIF;
+
+#================================
+# Format various IDs and populate cmasOpeartingSegmentInfo cube and attributes of the voyage/OS/FS
+#================================
+
+
+OS_ID = 'OS.' | TRIM ( SUBST ( FS_ID , 4, 100) );
+OS_DESC = FS_DESC | '_OS001';
+VOYAGE_DESC = SUBST( FS_DESC, 1, SCAN ( '_FS', FS_DESC ) - 1 );
+
+If(LONG(FPERIOD) = 1);
+  # Add the 0 prefix
+  FM = '0' | FPERIOD;
+ELSE;
+  FM = FPERIOD;
+ENDIF;
+
+FM_ID = 'FM' | FYEAR | '.' | FM; 
+FQ_ID = 'FQ' | FYEAR | '.0' | FQUARTER; 
+FY_ID = 'FY' | FYEAR;
+
+# 01/28/26 WG Use GSTID until Location_Code is field is fixed in SURF 
+CELLPUTS ( GSTID, strCube, OS_ID, 'CASINO_CODE');
+#CELLPUTS ( SHIP_ID, strCube, OS_ID, 'CASINO_CODE');
+CELLPUTS ( OC_ID, strCube, OS_ID, 'OC_ID');
+CELLPUTS ( FS_ID, strCube, OS_ID, 'FS_ID');
+CELLPUTS ( VOYAGE_ID, strCube, OS_ID, 'VOYAGE_ID');
+CELLPUTS ( FM_ID, strCube, OS_ID, 'FM_ID');
+CELLPUTS ( FQ_ID, strCube, OS_ID, 'FQ_ID');
+CELLPUTS ( FY_ID, strCube, OS_ID, 'FY_ID');
+CELLPUTN ( OPERATING_DAYS, strCube, OS_ID, 'OPERATING_DAYS');
+CELLPUTS ( ITINERARY_ID, strCube, OS_ID, 'ITINERARY_ID');
+CELLPUTS ( CURRENCY_ID, strCube, OS_ID, 'CURRENCY_ID');
+
+#Need to update once Andrew provides revenue type 6/16/25
+CELLPUTS ( 'NO CHARTER', strCube, OS_ID, 'CHARTER_NAME');
+CELLPUTS ( PORT_OF_DEPARTURE, strCube, OS_ID, 'PORT_OF_DEPARTURE');
+CELLPUTS ( ACTSTARTDATE_S, strCube, OS_ID, 'DT_START');
+CELLPUTS ( ACTENDDATE_S, strCube, OS_ID, 'DT_END');
+CELLPUTS ( OS_DESC, strCube, OS_ID, 'OS_DESC');
+CELLPUTS ( FS_DESC, strCube, OS_ID, 'FS_DESC');
+CELLPUTS ( VOYAGE_DESC, strCube, OS_ID, 'VOYAGE_DESC');
+CELLPUTN ( ACTEXCHANGERATE, strCube, OS_ID, 'FS_RATE');
+CELLPUTS ( OPCO_VOYAGE_ID, strCube, OS_ID, 'OPCO_VOYAGE_ID');
+CELLPUTS ( REVENUE_GENERATING, strCube, OS_ID, 'REVENUE_GENERATING');
+
+#Voyage type id field is not being used in the model.
+CELLPUTS ( VOYAGE_TYPE, strCube, OS_ID, 'VOYAGE_TYPE_ID');
+
+ATTRPUTS ( OS_DESC | ' - ' | OS_ID , 'cmasOperatingSegment', OS_ID, 'Description');
+ATTRPUTS ( FS_DESC | ' - ' | FS_ID, 'cmasOperatingSegment', FS_ID, 'Description');
+ATTRPUTS ( VOYAGE_DESC | ' - ' | VOYAGE_ID , 'cmasOperatingSegment', VOYAGE_ID, 'Description');
+ATTRPUTS ( OPCO_VOYAGE_ID, 'cmasOperatingSegment', OS_ID, 'OPCO_Voyage_Id');
+
+
+ATTRPUTS ( subst(OS_DESC, 8, long(OS_DESC)-7) | ' - ' | OS_ID, 'cmasOperatingSegment', OS_ID, 'Alaska_Tax');
+ATTRPUTS ( subst(FS_DESC, 8, long(FS_DESC)-7) | ' - ' | FS_ID, 'cmasOperatingSegment', FS_ID, 'Alaska_Tax');
+ATTRPUTS ( subst(VOYAGE_DESC, 8, long(VOYAGE_DESC)-7) | ' - ' | VOYAGE_ID, 'cmasOperatingSegment', VOYAGE_ID, 'Alaska_Tax');
+
+# add fs month id
+
+CELLPUTS ( FM_ID, strCube, FS_ID, 'FM_ID');
+CELLPUTS ( FM_ID, strCube, VOYAGE_ID, 'FM_ID');
+
+#ASCIIOUTPUT ( strExportFile , FS_ID ,  ACTSTARTDATE_S  ,  ACTENDDATE_S  ,  NumberToString ( StartDate ) , NumberToString( GoLiveDate ) );
+                  
+#endregion
+#region Epilog
+
+EXECUTEPROCESS ( 'DIM - Rebuild cmasOperating Segments');
+
+#endregion

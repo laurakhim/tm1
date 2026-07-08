@@ -1,0 +1,44 @@
+#region Prolog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+###   Update year (zzActualYear) and period (zzActualMonth) subsets to current for orphan and deommessioned views
+EXECUTEPROCESS ( 'ADMIN - Update YearPeriod Subsets');
+
+###  CMAS - Monthly Adjustment has to run prior to CMAS - Other Revenue
+EXECUTEPROCESS ( 'DATA - Load Oracle Financial Actuals to Book Original');
+
+EXECUTEPROCESS ( 'DATA - Load Oracle Financial Actuals to Book COS_AID_IBC_GL');
+
+EXECUTEPROCESS ( 'CMAS - Arcade Analysis');
+
+#EXECUTEPROCESS ( 'CMAS - Bingo Revenue');
+EXECUTEPROCESS ( 'CMAS - Bingo Revenue New');
+
+EXECUTEPROCESS ( 'CMAS - Slot Analysis');
+
+EXECUTEPROCESS ( 'CMAS - Table Analysis');
+
+#EXECUTEPROCESS ( 'CMAS - Tournament Analysis');
+EXECUTEPROCESS ( 'CMAS - Tournament Analysis New');
+
+EXECUTEPROCESS ( 'CMAS - Monthly Adjustment');
+
+EXECUTEPROCESS ( 'CMAS - Other Revenue');
+
+EXECUTEPROCESS ( 'CMAS - Voyage Stats');
+
+###   Export file to show new games that require mapping
+EXECUTEPROCESS ( 'CMAS - New Rev Type');
+
+EXECUTEPROCESS ( 'CMAS - Hierarchy Build Subset');
+
+###   Below code is to process feeder for Bingo to cccdFinance cube.  Sometimes it does not process after data change.
+# CubeProcessFeeders('cmasOperatingSegmentAnalysis');
+
+#endregion
+#region Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion

@@ -1,0 +1,51 @@
+#region Prolog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+### Create subset for actual current month and year  for cubes views in Finance cube ###
+
+strControlCube = '}cccdControls';
+strCurrentActualYear = CELLGETS ( strControlCube, 'Value', 'MonthEnd Actual Year' );
+strCurrentActualMonth = CELLGETS ( strControlCube, 'Value', 'MonthEnd Actual Month' );
+
+### Create subset for cccdPeriod Dim ###
+
+strDim ='cccdPeriod';
+strElem = strCurrentActualMonth;
+strSub = 'zzActualMonth';
+
+IF ( SUBSETEXISTS ( strDim, strSub) =0);
+     SUBSETCREATE ( strDim, strSub);
+ENDIF;
+
+SUBSETDELETEALLELEMENTS ( strDim, strSub);
+SUBSETELEMENTINSERT ( strDim, strSub, strElem, 1);
+
+
+###  Create subset for cccdYear & cmasYear Dims ###
+
+strDim ='cccdYear';
+strElem = strCurrentActualYear;
+strSub = 'zzActualYear';
+
+IF ( SUBSETEXISTS ( strDim, strSub) =0);
+     SUBSETCREATE ( strDim, strSub);
+ENDIF;
+
+SUBSETDELETEALLELEMENTS ( strDim, strSub);
+SUBSETELEMENTINSERT ( strDim, strSub, strElem, 1);
+
+strDim ='cmasYear';
+
+IF ( SUBSETEXISTS ( strDim, strSub) =0);
+     SUBSETCREATE ( strDim, strSub);
+ENDIF;
+
+SUBSETDELETEALLELEMENTS ( strDim, strSub);
+SUBSETELEMENTINSERT ( strDim, strSub, strElem, 1);
+#endregion
+#region Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion

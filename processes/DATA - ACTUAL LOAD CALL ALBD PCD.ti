@@ -1,0 +1,13 @@
+#region Prolog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+EXECUTEPROCESS ( 'CMAS - Operating Segments');
+
+EXECUTEPROCESS ( 'CMAS - Voyage Stats');
+
+#endregion
+#region Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion

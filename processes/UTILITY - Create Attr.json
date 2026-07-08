@@ -1,0 +1,33 @@
+{
+	"@type":"Process",
+	"Name":"UTILITY - Create Attr",
+	"HasSecurityAccess":true,
+	"Code@Code.link":"UTILITY - Create Attr.ti",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":
+	[
+		{
+			"Name":"pDim",
+			"Prompt":"",
+			"Value":"",
+			"Type":"String"
+		},
+		{
+			"Name":"pAttr",
+			"Prompt":"",
+			"Value":"",
+			"Type":"String"
+		},
+		{
+			"Name":"pType",
+			"Prompt":"",
+			"Value":"",
+			"Type":"String"
+		}
+	],
+	"Variables":[],
+	"UID": "176703196400044"
+}

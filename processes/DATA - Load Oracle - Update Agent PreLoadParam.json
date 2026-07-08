@@ -1,0 +1,14 @@
+{
+	"@type":"Process",
+	"Name":"DATA - Load Oracle - Update Agent PreLoadParam",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"DATA - Load Oracle - Update Agent PreLoadParam.ti",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":[],
+	"Variables":[],
+	"UID": "1774889570000",
+	"VariablesUIData": []
+}

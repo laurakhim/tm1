@@ -1,0 +1,103 @@
+#region Prolog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+# Tab character as delimiter 
+#datasourceASCIIDelimiter = CHAR ( 9 ); 
+# | character as delimiter 
+#datasourceASCIIDelimiter = ( '|' ); 
+# No quote character
+DataSourceASCIIQuoteCharacter = '';
+
+
+strControlCube = '}cccdControls';
+strYear = pYear;
+numHeaderFlag = 0;
+ 
+#====================================================
+#>>> Export Path Information
+#====================================================
+ 
+#strLogPath = CELLGETS (strControlCube, 'Value', 'Log Path');
+strExportFile= pBrand | '_TM1_Exp_To_SURF3_VoyageSeg.csv';
+#strExportFile = strLogPath | strFileName;
+#strExportFile = 'TM1_Exp_To_SURF3_VoyageSeg.csv';
+#strLog = strLogPath | 'TM1_Exp_To_SURF3_VoyageSeg.log';
+#Processbreak;
+
+#endregion
+#region Metadata
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion
+#region Data
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+IF(numHeaderFlag = 0);
+        ASCIIOUTPUT ( strExportFile,  'Voyage' , 'FS ID' , 'Game Site ID' );
+       numHeaderFlag = 1;
+ENDIF;
+
+# ACT_FM_Id format FM2025.06
+yyyy = SUBST ( ACT_FM_ID, 3 , 4 ) ;
+
+IF ( Casino_Code @= 'x217' );
+	casino_Code = '217' ;
+ELSEIF ( Casino_Code @= 'x218' );
+	casino_code = '218' ;
+ELSE;
+	casino_code  = casino_code;
+ENDIF;
+
+ShipToExp = ATTRS ( 'cccdShip' , Casino_Code , 'SURF_Voyage_Export' ) ;
+
+IF( ELISANC ( 'cccdShip' , pBrand , Casino_Code ) <> 0 & ShipToExp @= 'Y' & strYear @= yyyy & pStartPeriod <= numbr( SUBST ( ACT_FM_ID , 8 , 2 ) )  ) ;
+	# Convert Voyage ID 4752025FEB07 from CMAS to 4752025FEB7, remove the 0
+	VoyageID_Month = numberToString ( numbr ( SUBST ( Voyage_ID, LONG ( Voyage_ID ) -2 +1, 2) ) ) ;
+    Voyage_ID = DELET ( Voyage_ID, LONG ( Voyage_ID ) -2 +1 , 2 ) | VoyageID_Month;
+
+
+   	# Convert Voyage ID X2172025FEB7 from CMAS to 2172025FEB7
+    IF(  SCAN ( 'X' , VOYAGE_ID ) = 1 ) ;
+        
+        voyage_ID_x = SCAN( 'X', VOYAGE_ID );
+        voyage_ID = SUBST ( Voyage_ID, 2, LONG ( VOYAGE_ID ));
+
+    ELSE;
+
+       VOYAGE_ID = VOYAGE_ID ;
+
+    ENDIF;
+    
+   	# Convert FS ID FS.X2172025FEB7 from CMAS to FS.2172025FEB7 remove X
+    IF(  SCAN ( 'X' , FS_ID ) = 4 ) ;
+        
+        fs_id_x = SCAN('X', fs_id);
+        fs_id = SUBST(fs_id, 1, fs_id_x - 1) | SUBST(fs_id, fs_id_x + 1, LONG(fs_id) - fs_id_x);
+
+    ELSE;
+
+        FS_ID = FS_ID ;
+
+    ENDIF;
+    
+	surf_FSID = ATTRS ( 'cmasOperatingSegment' ,FS_ID , 'SURF_FS_ID' ) ;
+	
+    CELLPUTS ( surf_FSID , 'st_surf_voyage_load', casino_code , FS_ID , 'FS ID' );
+
+    #Write a record to an ASCII file
+
+   ASCIIOUTPUT ( strExportFile , Voyage_ID , surf_FSID , Casino_Code  );
+   
+ENDIF;
+
+
+#endregion
+#region Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+#endregion

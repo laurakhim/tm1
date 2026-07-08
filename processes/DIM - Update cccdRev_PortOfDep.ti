@@ -1,0 +1,49 @@
+#region Prolog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+###  Source from dimension cmasPOrt_OF_DEPARTURE (cmasOptSegAnalysis cube), add to dimension cccdRev_PortOfDep (Rev_Analysis cube) 
+###  Created by WG 9/18/24
+
+
+strDim= pDimNameFrom;
+DATASOURCENAMEFORSERVER = pDimNameFrom;
+strDim2= pDimNameTO;
+
+
+#endregion
+#region Metadata
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+      intCtr = 1;
+
+
+      WHILE ( intCtr <= DIMSIZ ( strDim ) );
+
+		strElem = vElem;
+		strParent2 = 'All Ports';
+
+		IF ( DTYPE ( strDim, strElem ) @= 'N' & DIMIX ( strDim2, strElem ) =0 & vElem @<> 'NO NO REV_PORTOFDEP');
+  		  DIMENSIONELEMENTINSERT ( strDim2, ' ', strElem, 'N' );
+  		  DIMENSIONELEMENTCOMPONENTADD ( strDim2, strParent2, strElem, 1 );
+		ENDIF;
+
+		intCtr = intCtr + 1;
+
+     END;
+
+#endregion
+#region Data
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#endregion
+#region Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#DIMENSIONSORTORDER ( 'cccdRev_PortOfDep', 'ByName' , 'Ascending' , 'ByHierarchy' , '' );
+#endregion

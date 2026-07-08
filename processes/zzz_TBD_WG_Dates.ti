@@ -1,0 +1,120 @@
+#region Prolog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+DatasourceASCIIDelimiter=Char(9);
+DatasourceASCIIQuoteCharacter='';
+
+#Serial Number for 11/24/2013
+numCostaNeoRivieraCutOff = 41602;
+
+#Serial Number for 3/20/2019
+numSunriseCutOff = 43544;
+
+#Serial Number for 3/02/2020
+numRadianceCutOff = 43892;
+
+strFinMonthInfoCube = '}cccdFinance_MonthInfo';
+strCostaCutYear = '2013';
+strCostaCutMonth = 'Apr';
+numCostaAtlanticaStartCutOff = CELLGETN(strFinMonthInfoCube,strCostaCutYear,strCostaCutMonth,'Start-Of-Month');
+
+strFinMonthInfoCube = '}cccdFinance_MonthInfo';
+strCostaCutYear = '2009';
+strCostaCutMonth = 'May';
+numCostaClassicaStartCutOff = CELLGETN(strFinMonthInfoCube,strCostaCutYear,strCostaCutMonth,'Start-Of-Month');
+
+strFinMonthInfoCube = '}cccdFinance_MonthInfo';
+strCostaCutYear = '2012';
+strCostaCutMonth = 'Apr';
+numCostaClassicaEndCutOff = CELLGETN(strFinMonthInfoCube,strCostaCutYear,strCostaCutMonth,'Start-Of-Month');
+
+strFinMonthInfoCube = '}cccdFinance_MonthInfo';
+strCostaCutYear = '2010';
+strCostaCutMonth = 'May';
+numCostaAllegraCutOff = CELLGETN(strFinMonthInfoCube,strCostaCutYear,strCostaCutMonth,'Start-Of-Month');
+
+strFinMonthInfoCube = '}cccdFinance_MonthInfo';
+strCostaCutYear = '2010';
+strCostaCutMonth = 'Apr';
+numCostaRomanticaStartCutOff = CELLGETN(strFinMonthInfoCube,strCostaCutYear,strCostaCutMonth,'Start-Of-Month');
+
+strFinMonthInfoCube = '}cccdFinance_MonthInfo';
+strCostaCutYear = '2011';
+strCostaCutMonth = 'Apr';
+numCostaRomanticaEndCutOff = CELLGETN(strFinMonthInfoCube,strCostaCutYear,strCostaCutMonth,'Start-Of-Month');
+
+strFinMonthInfoCube = '}cccdFinance_MonthInfo';
+strCostaCutYear = '2011';
+strCostaCutMonth = 'Dec';
+numGrandVoyagerCutOff = CELLGETN(strFinMonthInfoCube,strCostaCutYear,strCostaCutMonth,'Start-Of-Month');
+
+strFinMonthInfoCube = '}cccdFinance_MonthInfo';
+strCostaCutYear = '2012';
+strCostaCutMonth = 'Apr';
+numCostaVictoriaStartCutOff = CELLGETN(strFinMonthInfoCube,strCostaCutYear,strCostaCutMonth,'Start-Of-Month');
+
+strFinMonthInfoCube = '}cccdFinance_MonthInfo';
+strCostaCutYear = '2018';
+strCostaCutMonth = 'Mar';
+numCostaVictoriaEndCutOff = CELLGETN(strFinMonthInfoCube,strCostaCutYear,strCostaCutMonth,'Start-Of-Month');
+
+#Serial Number for 11/14/2014
+numGrandCelebrationCutOff = 41956;
+
+#Serial Number for 11/14/2014
+numCostaCelebrationCutOff = 41955;
+
+strFinMonthInfoCube = '}cccdFinance_MonthInfo';
+strCostaCutYear = '2015';
+strCostaCutMonth = 'Apr';
+numCostaSerenaCutOff = CELLGETN(strFinMonthInfoCube,strCostaCutYear,strCostaCutMonth,'Start-Of-Month');
+
+strFinMonthInfoCube = '}cccdFinance_MonthInfo';
+strCostaCutYear = '2016';
+strCostaCutMonth = 'Apr';
+numCostaFortunaCutOff = CELLGETN(strFinMonthInfoCube,strCostaCutYear,strCostaCutMonth,'Start-Of-Month');
+
+strFinMonthInfoCube = '}cccdFinance_MonthInfo';
+strCostaCutYear = '2017';
+strCostaCutMonth = 'Mar';
+numCostaNeoRomanticaCutOff = CELLGETN(strFinMonthInfoCube,strCostaCutYear,strCostaCutMonth,'Start-Of-Month');
+
+strFinMonthInfoCube = '}cccdFinance_MonthInfo';
+strCCLCutYear = '2019';
+strCCLCutMonth = 'Mar';
+numSunriseCutOff = CELLGETN(strFinMonthInfoCube,strCCLCutYear,strCCLCutMonth,'Start-Of-Month');
+
+strFinMonthInfoCube = '}cccdFinance_MonthInfo';
+strCCLCutYear = '2020';
+strCCLCutMonth = 'Mar';
+numRadianceCutOff = CELLGETN(strFinMonthInfoCube,strCCLCutYear,strCCLCutMonth,'Start-Of-Month');
+
+strFinMonthInfoCube = '}cccdFinance_MonthInfo';
+strCCLCutYear = '2021';
+strCCLCutMonth = 'Dec';
+numCostaVeneziaCutOff = CELLGETN(strFinMonthInfoCube,strCCLCutYear,strCCLCutMonth,'Start-Of-Month');
+
+#strPath = '\\cclprdtm1pa\tm1\tm1server\export\';
+#strFile =  strPath | 'dates.txt';
+
+#ASCIIOUTPUT(strfile, NumberToString ( numCostaAtlanticaStartCutOff ), NumberToString( numSunriseCutOff ) , NumberToString( numRadianceCutOff ));
+
+
+#endregion
+#region Metadata
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion
+#region Data
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion
+#region Epilog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion

@@ -1,5 +1,0 @@
-{
-	"@type":"Subset",
-	"Name":"OpSeg-2-Level",
-	"Expression":"{TM1SORT( {TM1FILTERBYLEVEL( {TM1SUBSETALL( [cmasOperatingSegment] )}, 2)}, ASC)}"
-}

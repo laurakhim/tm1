@@ -1,0 +1,110 @@
+#region Prolog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+#=====================================================================================
+# Put 517004 in same locations 512130 in Net Income hierarchies
+#=====================================================================================
+#Taxes on Casino Revenue
+#Revenue Share Costs
+#Net Casino Revenue
+
+pDim ='cccdAccount';
+pEle ='517004';
+pMode='Add';
+
+pTgtConsol='Taxes on Casino Revenue';
+    ExecuteProcess( '}bedrock.hier.element.move', 'pLogOutput', 0,
+      'pStrictErrorHandling', 1,
+    	'pDim', pDim, 'pHier', '', 'pEle', pEle,
+    	'pTgtConsol', pTgtConsol, 'pMode', pMode, 'pWeight', 1
+	);
+
+pTgtConsol='Revenue Share Costs';
+    ExecuteProcess( '}bedrock.hier.element.move', 'pLogOutput', 0,
+      'pStrictErrorHandling', 1,
+    	'pDim', pDim, 'pHier', '', 'pEle', pEle,
+    	'pTgtConsol', pTgtConsol, 'pMode', pMode, 'pWeight', 1
+	);
+
+pTgtConsol='Net Casino Revenue';
+    ExecuteProcess( '}bedrock.hier.element.move', 'pLogOutput', 0,
+      'pStrictErrorHandling', 1,
+    	'pDim', pDim, 'pHier', '', 'pEle', pEle,
+    	'pTgtConsol', pTgtConsol, 'pMode', pMode, 'pWeight', 1
+	);
+
+#=====================================================================================
+# Put 534005 in same locations 534010 in Net Income hierarchies
+#=====================================================================================
+#Crew Manning Fees
+#Crew Uniforms, Training, Manning & Other
+#Crew Travel & Other
+
+pDim ='cccdAccount';
+pEle ='534005';
+pMode='Add';
+
+pTgtConsol='Crew Manning Fees';
+    ExecuteProcess( '}bedrock.hier.element.move', 'pLogOutput', 0,
+      'pStrictErrorHandling', 1,
+    	'pDim', pDim, 'pHier', '', 'pEle', pEle,
+    	'pTgtConsol', pTgtConsol, 'pMode', pMode, 'pWeight', 1
+	);
+
+pTgtConsol='Crew Uniforms, Training, Manning & Other';
+    ExecuteProcess( '}bedrock.hier.element.move', 'pLogOutput', 0,
+      'pStrictErrorHandling', 1,
+    	'pDim', pDim, 'pHier', '', 'pEle', pEle,
+    	'pTgtConsol', pTgtConsol, 'pMode', pMode, 'pWeight', 1
+	);
+
+pTgtConsol='Crew Travel & Other';
+    ExecuteProcess( '}bedrock.hier.element.move', 'pLogOutput', 0,
+      'pStrictErrorHandling', 1,
+    	'pDim', pDim, 'pHier', '', 'pEle', pEle,
+    	'pTgtConsol', pTgtConsol, 'pMode', pMode, 'pWeight', 1
+	);
+
+
+
+#=====================================================================================
+# Remove 534005 and 517004 from Orphan
+#=====================================================================================
+
+pDim ='cccdAccount';
+pEle ='534005';
+pTgtConsol='Orphan';
+pMode='Remove';
+
+    ExecuteProcess( '}bedrock.hier.element.move', 'pLogOutput', 0,
+      'pStrictErrorHandling', 1,
+    	'pDim', pDim, 'pHier', '', 'pEle', pEle,
+    	'pTgtConsol', pTgtConsol, 'pMode', pMode
+	);
+
+
+pEle ='517004';
+    ExecuteProcess( '}bedrock.hier.element.move', 'pLogOutput', 0,
+      'pStrictErrorHandling', 1,
+    	'pDim', pDim, 'pHier', '', 'pEle', pEle,
+    	'pTgtConsol', pTgtConsol, 'pMode', pMode
+	);
+#endregion
+#region Metadata
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion
+#region Data
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion
+#region Epilog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion

@@ -1,6 +1,0 @@
-{
-	"@type":"Subset",
-	"Name":"Account-N-Level-Desc",
-	"Alias":"CodeName",
-	"Expression":"{ EXCEPT( {TM1SORT( {TM1FILTERBYLEVEL( {TM1SUBSETALL( [cccdAccount] )}, 0)}, ASC)}, { [cccdAccount].[903001], [cccdAccount].[903002], [cccdAccount].[GRR Per ALBD], [cccdAccount].[GRR Per PCD], [cccdAccount].[Profit Per ALBD], [cccdAccount].[Profit Per PCD] }) }"
-}

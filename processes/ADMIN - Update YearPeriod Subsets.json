@@ -1,0 +1,13 @@
+{
+	"@type":"Process",
+	"Name":"ADMIN - Update YearPeriod Subsets",
+	"HasSecurityAccess":true,
+	"Code@Code.link":"ADMIN - Update YearPeriod Subsets.ti",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":[],
+	"Variables":[],
+	"UID": "17670319630007"
+}

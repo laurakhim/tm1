@@ -1,5 +1,0 @@
-{
-	"@type":"Subset",
-	"Name":"N-level",
-	"Expression":"{TM1FILTERBYLEVEL( {TM1SUBSETALL( [cccdRev_PortOfDep] )}, 0)}"
-}

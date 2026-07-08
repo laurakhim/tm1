@@ -1,6 +1,0 @@
-{
-	"@type":"Subset",
-	"Name":"Decommissioned ships",
-	"Alias":"CodeName",
-	"Expression":"{{TM1FILTERBYPATTERN(TM1SubsetAll([cccdShip].[cccdShip]),\"*decom*\",\"CodeName\")}}"
-}

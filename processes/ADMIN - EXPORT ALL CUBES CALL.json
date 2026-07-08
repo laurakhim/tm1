@@ -1,0 +1,14 @@
+{
+	"@type":"Process",
+	"Name":"ADMIN - EXPORT ALL CUBES CALL",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"ADMIN - EXPORT ALL CUBES CALL.ti",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":[],
+	"Variables":[],
+	"UID": "1779917724000",
+	"VariablesUIData": []
+}

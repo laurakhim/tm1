@@ -1,0 +1,39 @@
+{
+	"@type":"Process",
+	"Name":"DIM - Update cccdRev_PortOfDep",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"DIM - Update cccdRev_PortOfDep.ti",
+	"DataSource":
+	{
+		"Type":"TM1DimensionSubset",
+		"dataSourceNameForServer":"cmasPORT_OF_DEPARTURE",
+		"dataSourceNameForClient":"cmasPORT_OF_DEPARTURE",
+		"subset":"All"
+	},
+	"Parameters":
+	[
+		{
+			"Name":"pDimNameFrom",
+			"Prompt":"",
+			"Value":"cmasPort_OF_DEPARTURE",
+			"Type":"String"
+		},
+		{
+			"Name":"pDimNameTo",
+			"Prompt":"",
+			"Value":"cccdRev_PortOfDep",
+			"Type":"String"
+		}
+	],
+	"Variables":
+	[
+		{
+			"Name":"vElem",
+			"Type":"String",
+			"Position":1,
+			"StartByte":0,
+			"EndByte":0
+		}
+	],
+	"UID": "176703196400032"
+}

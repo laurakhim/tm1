@@ -1,5 +1,0 @@
-{
-	"@type":"Subset",
-	"Name":"Recent 5 Years",
-	"Expression":"{TM1FILTERBYPATTERN( {TM1SUBSETALL( [cmasYear] )}, \"2025\") + TM1FILTERBYPATTERN( {TM1SUBSETALL( [cmasYear] )}, \"2024\") + TM1FILTERBYPATTERN( {TM1SUBSETALL( [cmasYear] )}, \"2023\") + TM1FILTERBYPATTERN( {TM1SUBSETALL( [cmasYear] )}, \"2022\")  + TM1FILTERBYPATTERN( {TM1SUBSETALL( [cmasYear] )}, \"2021\")}"
-}

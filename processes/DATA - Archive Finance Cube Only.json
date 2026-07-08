@@ -1,0 +1,28 @@
+{
+	"@type":"Process",
+	"Name":"DATA - Archive Finance Cube Only",
+	"HasSecurityAccess":true,
+	"Code@Code.link":"DATA - Archive Finance Cube Only.ti",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":
+	[
+		{
+			"Name":"pFilter",
+			"Prompt":"Enter Dimensions to filter.  Format: cccdYear�2022&cccdScenario�Forecast",
+			"Value":"cccdYear�2026&cccdScenario�Budget",
+			"Type":"String"
+		},
+		{
+			"Name":"pEleMapping",
+			"Prompt":"Enter Dimension and version from and to.  Format:  cccdScenario�Forecast->Forecast 4",
+			"Value":"cccdScenario�Forecast->Test",
+			"Type":"String"
+		}
+	],
+	"Variables":[],
+	"UID": "176703196300029",
+	"VariablesUIData": []
+}

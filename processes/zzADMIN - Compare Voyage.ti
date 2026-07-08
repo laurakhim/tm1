@@ -1,0 +1,66 @@
+#region Prolog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+
+SourceDim = 'cccdVoyage1';
+TargetDim = 'cccdVoyage2';
+ResultDim = 'cccdVoyage1vs2';
+
+DimensionDeleteAllElements( ResultDim );
+
+
+
+
+#endregion
+#region Metadata
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+i = 1; 
+
+	vSourceSize = DIMSIZ ( SourceDim ); 
+
+ 	WHILE (i <= vSourceSize); 
+    
+      sSourceElement = DIMNM ( SourceDim , i); 
+      
+      #j = 1; 
+      
+      #vTargetSize = DIMSIZ ( TargetDim ); 
+
+      	#WHILE ( j <= vTargetSize); 
+
+        #sTargetElement = DIMNM ( TargetDim , j); 
+
+          IF( DIMIX ( TargetDim , sSourceElement ) <> 0); 
+
+              ITEMSKIP;
+
+          ELSE;
+
+
+              DIMENSIONELEMENTINSERT ( ResultDim , '', sSourceElement , 'N');
+          ENDIF; 
+
+ 		#j = j + 1; 
+
+  		#END; 
+        
+        i = i + 1; 
+
+	END;
+
+
+#endregion
+#region Data
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#endregion
+#region Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#endregion

@@ -1,0 +1,925 @@
+#region Prolog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#--------------------------------------------------------------------------------------------------------
+#Variables
+#--------------------------------------------------------------------------------------------------------
+strCube = 'cmasOperatingSegmentAnalysis';
+strScen = pScen;
+strYear = pYear;
+
+#commented out to test 0122/26
+#EXECUTEPROCESS ( 'CMAS - Operating Segments');
+
+
+#====================================================
+#>>> TURN LOGGING OFF
+#====================================================
+
+#--------------------------------------------------------------------------------------------------------
+#Create View
+#--------------------------------------------------------------------------------------------------------
+strView = 'zzClearCCCDBudget';
+strSub = strView;
+
+IF ( VIEWEXISTS ( strCube, strView) <> 0);
+     VIEWDESTROY(strCube, strView);
+ENDIF;
+     VIEWCREATE ( strCube, strView);
+
+#--------------------------------------------------------------------------------------------------------
+#Ship
+#--------------------------------------------------------------------------------------------------------
+strDim ='cccdShip';
+strParent = 'All Locs';
+strElem = strParent;
+
+IF ( SUBSETEXISTS ( strDim, strSub) =0);
+     SUBSETCREATE ( strDim, strSub);
+ENDIF;
+
+SUBSETDELETEALLELEMENTS ( strDim, strSub);
+
+intLOOP = DIMSIZ ( strDim);
+intCtr = 1;
+
+WHILE ( intCtr <= intLoop);
+      strChild = DIMNM ( strDim, intCtr);
+
+      IF ( ELISANC ( strDim, strElem, strChild) =1);
+              SUBSETELEMENTINSERT ( strDim, strSub, strChild, 1);
+      ENDIF;
+
+intCtr = intCtr +1;
+END;
+
+VIEWSUBSETASSIGN ( strCube, strView, strDim, strSub);
+
+#--------------------------------------------------------------------------------------------------------
+#Operating Segment
+#--------------------------------------------------------------------------------------------------------
+strDim ='cmasOperatingSegment';
+strParent = 'Total Voyages';
+strElem = strParent;
+
+IF ( SUBSETEXISTS ( strDim, strSub) =0);
+     SUBSETCREATE ( strDim, strSub);
+ENDIF;
+
+SUBSETDELETEALLELEMENTS ( strDim, strSub);
+
+intLOOP = DIMSIZ ( strDim);
+intCtr = 1;
+
+WHILE ( intCtr <= intLoop);
+      strChild = DIMNM ( strDim, intCtr);
+
+      IF ( ELISANC ( strDim, strElem, strChild) =1);
+              SUBSETELEMENTINSERT ( strDim, strSub, strChild, 1);
+      ENDIF;
+
+intCtr = intCtr +1;
+END;
+
+VIEWSUBSETASSIGN ( strCube, strView, strDim, strSub);
+
+#--------------------------------------------------------------------------------------------------------
+#Port of Departure
+#--------------------------------------------------------------------------------------------------------
+strDim ='cmasPort_Of_Departure';
+strParent = 'Total Port_Of_Departure';
+strElem = strParent;
+
+IF ( SUBSETEXISTS ( strDim, strSub) =0);
+     SUBSETCREATE ( strDim, strSub);
+ENDIF;
+
+SUBSETDELETEALLELEMENTS ( strDim, strSub);
+
+intLOOP = DIMSIZ ( strDim);
+intCtr = 1;
+
+WHILE ( intCtr <= intLoop);
+      strChild = DIMNM ( strDim, intCtr);
+
+      IF ( ELISANC ( strDim, strElem, strChild) =1);
+              SUBSETELEMENTINSERT ( strDim, strSub, strChild, 1);
+      ENDIF;
+
+intCtr = intCtr +1;
+END;
+
+VIEWSUBSETASSIGN ( strCube, strView, strDim, strSub);
+
+#--------------------------------------------------------------------------------------------------------
+#Charter Name
+#--------------------------------------------------------------------------------------------------------
+strDim ='cmasCharter_Name';
+strParent = 'Total Charter_Name';
+strElem = strParent;
+
+IF ( SUBSETEXISTS ( strDim, strSub) =0);
+     SUBSETCREATE ( strDim, strSub);
+ENDIF;
+
+SUBSETDELETEALLELEMENTS ( strDim, strSub);
+
+intLOOP = DIMSIZ ( strDim);
+intCtr = 1;
+
+WHILE ( intCtr <= intLoop);
+      strChild = DIMNM ( strDim, intCtr);
+
+      IF ( ELISANC ( strDim, strElem, strChild) =1);
+              SUBSETELEMENTINSERT ( strDim, strSub, strChild, 1);
+      ENDIF;
+
+intCtr = intCtr +1;
+END;
+
+VIEWSUBSETASSIGN ( strCube, strView, strDim, strSub);
+
+#--------------------------------------------------------------------------------------------------------
+#Itinerary
+#--------------------------------------------------------------------------------------------------------
+strDim ='cmasItinerary';
+strParent = 'Total Itinerary';
+strElem = strParent;
+
+IF ( SUBSETEXISTS ( strDim, strSub) =0);
+     SUBSETCREATE ( strDim, strSub);
+ENDIF;
+
+SUBSETDELETEALLELEMENTS ( strDim, strSub);
+
+intLOOP = DIMSIZ ( strDim);
+intCtr = 1;
+
+WHILE ( intCtr <= intLoop);
+      strChild = DIMNM ( strDim, intCtr);
+
+      IF ( ELISANC ( strDim, strElem, strChild) =1);
+              SUBSETELEMENTINSERT ( strDim, strSub, strChild, 1);
+      ENDIF;
+
+intCtr = intCtr +1;
+END;
+
+VIEWSUBSETASSIGN ( strCube, strView, strDim, strSub);
+
+
+#--------------------------------------------------------------------------------------------------------
+#Operating Days
+#--------------------------------------------------------------------------------------------------------
+strDim ='cmasRev_Operating_Days';
+strParent = 'All Operating Days';
+strElem = strParent;
+
+IF ( SUBSETEXISTS ( strDim, strSub) =0);
+     SUBSETCREATE ( strDim, strSub);
+ENDIF;
+
+SUBSETDELETEALLELEMENTS ( strDim, strSub);
+
+intLOOP = DIMSIZ ( strDim);
+intCtr = 1;
+
+WHILE ( intCtr <= intLoop);
+      strChild = DIMNM ( strDim, intCtr);
+
+      IF ( ELISANC ( strDim, strElem, strChild) =1);
+              SUBSETELEMENTINSERT ( strDim, strSub, strChild, 1);
+      ENDIF;
+
+intCtr = intCtr +1;
+END;
+
+VIEWSUBSETASSIGN ( strCube, strView, strDim, strSub);
+
+
+#--------------------------------------------------------------------------------------------------------
+#Revenue Type
+#--------------------------------------------------------------------------------------------------------
+strDim ='cmasRevenueType';
+strRevenueTypeParent = 'CMAS Reporting';
+strElem = strRevenueTypeParent;
+
+IF ( SUBSETEXISTS ( strDim, strSub) =0);
+     SUBSETCREATE ( strDim, strSub);
+ENDIF;
+
+SUBSETDELETEALLELEMENTS ( strDim, strSub);
+
+intLOOP = DIMSIZ ( strDim);
+intCtr = 1;
+
+WHILE ( intCtr <= intLoop);
+      strChild = DIMNM ( strDim, intCtr);
+
+      IF ( ELISANC ( strDim, strElem, strChild) =1);
+              SUBSETELEMENTINSERT ( strDim, strSub, strChild, 1);
+      ENDIF;
+
+intCtr = intCtr +1;
+END;
+
+VIEWSUBSETASSIGN ( strCube, strView, strDim, strSub);
+
+strChild = 'Voyage Stats';
+SUBSETELEMENTINSERT ( strDim, strSub, strChild, 1);
+
+#--------------------------------------------------------------------------------------------------------
+#Currency
+#--------------------------------------------------------------------------------------------------------
+strDim ='cmasCurrency';
+strParent = 'Total Currency';
+strElem = strParent;
+
+IF ( SUBSETEXISTS ( strDim, strSub) =0);
+     SUBSETCREATE ( strDim, strSub);
+ENDIF;
+
+SUBSETDELETEALLELEMENTS ( strDim, strSub);
+
+intLOOP = DIMSIZ ( strDim);
+intCtr = 1;
+
+WHILE ( intCtr <= intLoop);
+      strChild = DIMNM ( strDim, intCtr);
+
+      IF ( ELISANC ( strDim, strElem, strChild) =1);
+              SUBSETELEMENTINSERT ( strDim, strSub, strChild, 1);
+      ENDIF;
+
+intCtr = intCtr +1;
+END;
+
+VIEWSUBSETASSIGN ( strCube, strView, strDim, strSub);
+
+#--------------------------------------------------------------------------------------------------------
+#Scenario
+#--------------------------------------------------------------------------------------------------------
+strDim ='cmasScenario';
+strElem = strScen;
+
+IF ( SUBSETEXISTS ( strDim, strSub) =0);
+     SUBSETCREATE ( strDim, strSub);
+ENDIF;
+
+SUBSETDELETEALLELEMENTS ( strDim, strSub);
+SUBSETELEMENTINSERT ( strDim, strSub, strElem, 1);
+VIEWSUBSETASSIGN ( strCube, strView, strDim, strSub);
+
+#--------------------------------------------------------------------------------------------------------
+#Book
+#--------------------------------------------------------------------------------------------------------
+strDim ='cmasBook';
+strElem = 'Original';
+
+IF ( SUBSETEXISTS ( strDim, strSub) =0);
+     SUBSETCREATE ( strDim, strSub);
+ENDIF;
+
+SUBSETDELETEALLELEMENTS ( strDim, strSub);
+SUBSETELEMENTINSERT ( strDim, strSub, strElem, 1);
+VIEWSUBSETASSIGN ( strCube, strView, strDim, strSub);
+
+
+#--------------------------------------------------------------------------------------------------------
+#Year
+#--------------------------------------------------------------------------------------------------------
+strDim ='cmasYear';
+strElem = strYear;
+
+IF ( SUBSETEXISTS ( strDim, strSub) =0);
+     SUBSETCREATE ( strDim, strSub);
+ENDIF;
+
+SUBSETDELETEALLELEMENTS ( strDim, strSub);
+SUBSETELEMENTINSERT ( strDim, strSub, strElem, 1);
+VIEWSUBSETASSIGN ( strCube, strView, strDim, strSub);
+
+#--------------------------------------------------------------------------------------------------------
+#Month
+#--------------------------------------------------------------------------------------------------------
+strDim ='cmasMonth';
+strParent = 'Year';
+strElem = strParent;
+
+IF ( SUBSETEXISTS ( strDim, strSub) =0);
+     SUBSETCREATE ( strDim, strSub);
+ENDIF;
+
+SUBSETDELETEALLELEMENTS ( strDim, strSub);
+
+intLOOP = DIMSIZ ( strDim);
+intCtr = 1;
+
+WHILE ( intCtr <= intLoop);
+      strChild = DIMNM ( strDim, intCtr);
+
+      IF ( ELISANC ( strDim, strElem, strChild) =1);
+              SUBSETELEMENTINSERT ( strDim, strSub, strChild, 1);
+      ENDIF;
+
+intCtr = intCtr +1;
+END;
+
+VIEWSUBSETASSIGN ( strCube, strView, strDim, strSub);
+
+
+#--------------------------------------------------------------------------------------------------------
+#Book
+#--------------------------------------------------------------------------------------------------------
+strDim ='cmasMeasure';
+strElem1 = 'Revenue';
+strElem2 = 'Win_Loss';
+strElem3 = 'SLOTWIN_ACTUAL';
+strElem4 = 'Arcade_Revenue';
+strElem5 = 'FM_Adjustment';
+strElem6 = 'Count_Discrepancy';
+strElem7 = 'Operating_Days';
+strElem8 = 'PCD';
+strElem9 = 'ALBD';
+strElem10 = 'PAX_COUNT';
+#strElem11 = 'SEA_DAYS';
+#strElem12 = 'PORT_DAYS';
+strElem13 = 'COIN_IN';
+strElem14 = 'DROP';
+strElem15 = 'TIPS';
+
+IF ( SUBSETEXISTS ( strDim, strSub) =0);
+     SUBSETCREATE ( strDim, strSub);
+ENDIF;
+
+SUBSETDELETEALLELEMENTS ( strDim, strSub);
+SUBSETELEMENTINSERT ( strDim, strSub, strElem1, 1);
+SUBSETELEMENTINSERT ( strDim, strSub, strElem2, 1);
+SUBSETELEMENTINSERT ( strDim, strSub, strElem3, 1);
+SUBSETELEMENTINSERT ( strDim, strSub, strElem4, 1);
+SUBSETELEMENTINSERT ( strDim, strSub, strElem5, 1);
+SUBSETELEMENTINSERT ( strDim, strSub, strElem6, 1);
+SUBSETELEMENTINSERT ( strDim, strSub, strElem7, 1);
+SUBSETELEMENTINSERT ( strDim, strSub, strElem8, 1);
+SUBSETELEMENTINSERT ( strDim, strSub, strElem9, 1);
+SUBSETELEMENTINSERT ( strDim, strSub, strElem10, 1);
+#SUBSETELEMENTINSERT ( strDim, strSub, strElem11, 1);
+#SUBSETELEMENTINSERT ( strDim, strSub, strElem12, 1);
+SUBSETELEMENTINSERT ( strDim, strSub, strElem13, 1);
+SUBSETELEMENTINSERT ( strDim, strSub, strElem14, 1);
+SUBSETELEMENTINSERT ( strDim, strSub, strElem15, 1);
+
+
+VIEWSUBSETASSIGN ( strCube, strView, strDim, strSub);
+
+#--------------------------------------------------------------------------------------------------------
+#Zero Out View
+#--------------------------------------------------------------------------------------------------------
+VIEWZEROOUT ( strCube, strView);
+
+#endregion
+#region Metadata
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#Add FY Year element if it does not exist
+strFyYear = 'FY' | vYear;
+strElem = strFyYear;
+strDim = 'cmasOperatingSegment';
+strParent = 'Total Voyages';
+
+IF ( DIMIX ( strDim, strElem) =0);
+    DIMENSIONELEMENTINSERT ( strDim, ' ', strElem, 'N');
+    DIMENSIONELEMENTCOMPONENTADD ( strDim, strParent, strElem, 1);
+ENDIF;
+
+
+##Add Voyage ID if it does not exist
+strVoyageID = vShip | vYear | UPPER(vMonth) | vIndex;
+strElem = strVoyageID;
+strDim = 'cmasOperatingSegment';
+strParent = 'FY' | vYear;
+
+IF ( DIMIX ( strDim, strElem) =0);
+    DIMENSIONELEMENTINSERT ( strDim, ' ', strElem, 'N');
+    DIMENSIONELEMENTCOMPONENTADD ( strDim, strParent, strElem, 1);
+ENDIF;
+
+
+##Add FSID if it does not exist
+strFSID = 'FS.' | vShip | vYear | UPPER(vMonth) | vIndex;
+strElem = strFSID;
+strDim = 'cmasOperatingSegment';
+strParent = vShip | vYear | UPPER(vMonth) | vIndex;
+
+IF ( DIMIX ( strDim, strElem) =0);
+    DIMENSIONELEMENTINSERT ( strDim, ' ', strElem, 'N');
+    DIMENSIONELEMENTCOMPONENTADD ( strDim, strParent, strElem, 1);
+ENDIF;
+
+
+##Add OS ID if it does not exist
+strOSID = 'OS.' | vShip | vYear | UPPER(vMonth) | vIndex;
+strElem = strOSID;
+strDim = 'cmasOperatingSegment';
+strParent = 'FS.' | vShip | vYear | UPPER(vMonth) | vIndex;
+
+IF ( DIMIX ( strDim, strElem) =0);
+    DIMENSIONELEMENTINSERT ( strDim, ' ', strElem, 'N');
+    DIMENSIONELEMENTCOMPONENTADD ( strDim, strParent, strElem, 1);
+ENDIF;
+
+#Add operating days if it does not exist
+strElem = vOpDays;
+strDim = 'cmasRev_Operating_Days';
+strParent = 'All Operating Days';
+
+IF ( DIMIX ( strDim, strElem) =0);
+    DIMENSIONELEMENTINSERT ( strDim, ' ', strElem, 'N');
+    DIMENSIONELEMENTCOMPONENTADD ( strDim, strParent, strElem, 1);
+ENDIF;
+
+
+#Add itinerary  if it does not exist
+strElem = vItinerary;
+strDim = 'cmasItinerary';
+strParent = 'Total Itinerary';
+
+IF ( DIMIX ( strDim, strElem) =0);
+    DIMENSIONELEMENTINSERT ( strDim, ' ', strElem, 'N');
+    DIMENSIONELEMENTCOMPONENTADD ( strDim, strParent, strElem, 1);
+ENDIF;
+
+
+#Add port if it does not exist
+strElem = vPort;
+strDim = 'cmasPort_of_Departure';
+strParent = 'Total Port_of_Departure';
+
+IF ( DIMIX ( strDim, strElem) =0);
+    DIMENSIONELEMENTINSERT ( strDim, ' ', strElem, 'N');
+    DIMENSIONELEMENTCOMPONENTADD ( strDim, strParent, strElem, 1);
+ENDIF;
+
+
+#Add charter if it does not exist
+strElem = vVoyageType;
+strDim = 'cmasCharter_Name';
+strParent = 'Total Charter_Name';
+
+IF ( DIMIX ( strDim, strElem) =0);
+    DIMENSIONELEMENTINSERT ( strDim, ' ', strElem, 'N');
+    DIMENSIONELEMENTCOMPONENTADD ( strDim, strParent, strElem, 1);
+ENDIF;
+
+
+#Add ship if it does not exist
+strElem = vShip;
+strDim = 'cccdShip';
+strParent = 'Orphan';
+
+IF ( DIMIX ( strDim, strElem) =0);
+    DIMENSIONELEMENTINSERT ( strDim, ' ', strElem, 'N');
+    DIMENSIONELEMENTCOMPONENTADD ( strDim, strParent, strElem, 1);
+ENDIF;
+
+
+#Add game if it does not exist
+strGame = 'CCCD - ' | vGame;
+strDim = 'cmasRevenueType';
+strParent = 'CCCD - Orphans';
+
+#--------------------------------------------------------------------------------------------------------------------------
+# Convert cccd Slot elements to cmas slot elements
+#--------------------------------------------------------------------------------------------------------------------------
+
+#USD
+IF ( strGame @= 'CCCD - Pennies');
+     strGame = 'USD_001';
+ENDIF;
+
+IF ( strGame @= 'CCCD - Two Cents');
+     strGame = 'USD_002';
+ENDIF;
+
+IF ( strGame @= 'CCCD - Nickels');
+     strGame = 'USD_005';
+ENDIF;
+
+IF ( strGame @= 'CCCD - Ten Cents');
+     strGame = 'USD_010';
+ENDIF;
+
+IF ( strGame @= 'CCCD - Quarters');
+     strGame = 'USD_025';
+ENDIF;
+
+IF ( strGame @= 'CCCD - 50 Cents');
+     strGame = 'USD_050';
+ENDIF;
+
+IF ( strGame @= 'CCCD - $1 Token');
+     strGame = 'USD_100';
+ENDIF;
+
+IF ( strGame @= 'CCCD - $5 Token');
+     strGame = 'USD_500';
+ENDIF;
+
+IF ( strGame @= 'CCCD - $25 Token');
+     strGame = 'USD_2500';
+ENDIF;
+
+#EUR
+IF ( strGame @= 'CCCD - 1 EUR Cent');
+     strGame = 'EUR_001';
+ENDIF;
+
+IF ( strGame @= 'CCCD - 2 EUR Cents');
+     strGame = 'EUR_002';
+ENDIF;
+
+IF ( strGame @= 'CCCD - 5 EUR Cents');
+     strGame = 'EUR_005';
+ENDIF;
+
+IF ( strGame @= 'CCCD - 10 EUR Cents');
+     strGame = 'EUR_010';
+ENDIF;
+
+IF ( strGame @= 'CCCD - 20 EUR Cents');
+     strGame = 'EUR_020';
+ENDIF;
+
+IF ( strGame @= 'CCCD - 25 EUR Cents');
+     strGame = 'EUR_025';
+ENDIF;
+
+IF ( strGame @= 'CCCD - 50 EUR Cents');
+     strGame = 'EUR_050';
+ENDIF;
+
+IF ( strGame @= 'CCCD - 1 EUR');
+     strGame = 'EUR_100';
+ENDIF;
+
+IF ( strGame @= 'CCCD - 5 EUR');
+     strGame = 'EUR_500';
+ENDIF;
+
+#GBP
+IF ( strGame @= 'CCCD - 1 Pence');
+     strGame = 'GBP_001';
+ENDIF;
+
+IF ( strGame @= 'CCCD - 5 Pence');
+     strGame = 'GBP_005';
+ENDIF;
+
+IF ( strGame @= 'CCCD - 10 Pence');
+     strGame = 'GBP_010';
+ENDIF;
+
+IF ( strGame @= 'CCCD - 20 Pence');
+     strGame = 'GBP_020';
+ENDIF;
+
+IF ( strGame @= 'CCCD - 25 Pence');
+     strGame = 'GBP_025';
+ENDIF;
+
+IF ( strGame @= 'CCCD - 50 Pence');
+     strGame = 'GBP_050';
+ENDIF;
+
+IF ( strGame @= 'CCCD - 1 Pound Coin');
+     strGame = 'GBP_100';
+ENDIF;
+
+#AUD
+IF ( strGame @= 'CCCD - AU $0.01');
+     strGame = 'AUD_001';
+ENDIF;
+
+IF ( strGame @= 'CCCD - AU $0.02');
+     strGame = 'AUD_002';
+ENDIF;
+
+IF ( strGame @= 'CCCD - AU $0.05');
+     strGame = 'AUD_005';
+ENDIF;
+
+IF ( strGame @= 'CCCD - AU $0.10');
+     strGame = 'AUD_010';
+ENDIF;
+
+IF ( strGame @= 'CCCD - AU $0.10');
+     strGame = 'AUD_010';
+ENDIF;
+
+IF ( strGame @= 'CCCD - AU $0.20');
+     strGame = 'AUD_020';
+ENDIF;
+
+IF ( strGame @= 'CCCD - 1 AUD Token');
+     strGame = 'AUD_100';
+ENDIF;
+
+IF ( DIMIX ( strDim, strGame) =0);
+    DIMENSIONELEMENTINSERT ( strDim, ' ', strGame, 'N');
+    DIMENSIONELEMENTCOMPONENTADD ( strDim, strParent, strGame, 1);
+ENDIF;
+
+
+
+
+#endregion
+#region Data
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+#--------------------------------------------------------------------------------------------------------------------------
+#Variables
+#--------------------------------------------------------------------------------------------------------------------------
+strBook = 'Original';
+strOSID = 'OS.' | vShip | vYear | UPPER(vMonth) | vIndex;
+strMeasure = vMeasure;
+strGame = 'CCCD - ' | vGame;
+strCurrency = vCurrency;
+
+
+#--------------------------------------------------------------------------------------------------------------------------
+#If FSID does not exist then OSID = 'No Rev Index'
+#--------------------------------------------------------------------------------------------------------------------------
+strFSID = 'FS.' | vShip | vYear | UPPER(vMonth) | vIndex;
+strElem = strFSID;
+strDim = 'cmasOperatingSegment';
+
+IF ( DIMIX ( strDim, strElem) =0);
+     strOSID = 'No Rev Index';
+ENDIF;
+
+
+#--------------------------------------------------------------------------------------------------------------------------
+# Convert cccd Slot elements to cmas slot elements
+#--------------------------------------------------------------------------------------------------------------------------
+
+#USD
+IF ( strGame @= 'CCCD - Pennies');
+     strGame = 'USD_001';
+ENDIF;
+
+IF ( strGame @= 'CCCD - Two Cents');
+     strGame = 'USD_002';
+ENDIF;
+
+IF ( strGame @= 'CCCD - Nickels');
+     strGame = 'USD_005';
+ENDIF;
+
+IF ( strGame @= 'CCCD - Ten Cents');
+     strGame = 'USD_010';
+ENDIF;
+
+IF ( strGame @= 'CCCD - Quarters');
+     strGame = 'USD_025';
+ENDIF;
+
+IF ( strGame @= 'CCCD - 50 Cents');
+     strGame = 'USD_050';
+ENDIF;
+
+IF ( strGame @= 'CCCD - $1 Token');
+     strGame = 'USD_100';
+ENDIF;
+
+IF ( strGame @= 'CCCD - $5 Token');
+     strGame = 'USD_500';
+ENDIF;
+
+IF ( strGame @= 'CCCD - $25 Token');
+     strGame = 'USD_2500';
+ENDIF;
+
+#EUR
+IF ( strGame @= 'CCCD - 1 EUR Cent');
+     strGame = 'EUR_001';
+ENDIF;
+
+IF ( strGame @= 'CCCD - 2 EUR Cents');
+     strGame = 'EUR_002';
+ENDIF;
+
+IF ( strGame @= 'CCCD - 5 EUR Cents');
+     strGame = 'EUR_005';
+ENDIF;
+
+IF ( strGame @= 'CCCD - 10 EUR Cents');
+     strGame = 'EUR_010';
+ENDIF;
+
+IF ( strGame @= 'CCCD - 20 EUR Cents');
+     strGame = 'EUR_020';
+ENDIF;
+
+IF ( strGame @= 'CCCD - 25 EUR Cents');
+     strGame = 'EUR_025';
+ENDIF;
+
+IF ( strGame @= 'CCCD - 50 EUR Cents');
+     strGame = 'EUR_050';
+ENDIF;
+
+IF ( strGame @= 'CCCD - 1 EUR');
+     strGame = 'EUR_100';
+ENDIF;
+
+IF ( strGame @= 'CCCD - 5 EUR');
+     strGame = 'EUR_500';
+ENDIF;
+
+#GBP
+IF ( strGame @= 'CCCD - 1 Pence');
+     strGame = 'GBP_001';
+ENDIF;
+
+IF ( strGame @= 'CCCD - 5 Pence');
+     strGame = 'GBP_005';
+ENDIF;
+
+IF ( strGame @= 'CCCD - 10 Pence');
+     strGame = 'GBP_010';
+ENDIF;
+
+IF ( strGame @= 'CCCD - 20 Pence');
+     strGame = 'GBP_020';
+ENDIF;
+
+IF ( strGame @= 'CCCD - 25 Pence');
+     strGame = 'GBP_025';
+ENDIF;
+
+IF ( strGame @= 'CCCD - 50 Pence');
+     strGame = 'GBP_050';
+ENDIF;
+
+IF ( strGame @= 'CCCD - 1 Pound Coin');
+     strGame = 'GBP_100';
+ENDIF;
+
+#AUD
+IF ( strGame @= 'CCCD - AU $0.01');
+     strGame = 'AUD_001';
+ENDIF;
+
+IF ( strGame @= 'CCCD - AU $0.02');
+     strGame = 'AUD_002';
+ENDIF;
+
+IF ( strGame @= 'CCCD - AU $0.05');
+     strGame = 'AUD_005';
+ENDIF;
+
+IF ( strGame @= 'CCCD - AU $0.10');
+     strGame = 'AUD_010';
+ENDIF;
+
+IF ( strGame @= 'CCCD - AU $0.10');
+     strGame = 'AUD_010';
+ENDIF;
+
+IF ( strGame @= 'CCCD - AU $0.20');
+     strGame = 'AUD_020';
+ENDIF;
+
+IF ( strGame @= 'CCCD - 1 AUD Token');
+     strGame = 'AUD_100';
+ENDIF;
+
+#--------------------------------------------------------------------------------------------------------------------------
+# Game = 'Voyage Stats' and Currency = 'Stat' 
+# if measure is PCD, ALBD (PAX Count & Operating Days handled below)
+#--------------------------------------------------------------------------------------------------------------------------
+IF ( vMeasure @= 'PCD' % vMeasure @= 'ALBD' );
+     strGame = 'Voyage Stats';
+ENDIF;
+
+#--------------------------------------------------------------------------------------------------------------------------
+#Passenger count formatting
+#--------------------------------------------------------------------------------------------------------------------------
+IF ( vMeasure @= 'Pax Count');
+     strMeasure = 'Pax_Count';
+     strGame = 'Voyage Stats';
+ENDIF;
+
+
+#--------------------------------------------------------------------------------------------------------------------------
+#Operating Days formatting
+#--------------------------------------------------------------------------------------------------------------------------
+IF ( vMeasure @= 'Operating Days');
+     strMeasure = 'Operating_Days';
+     strGame = 'Voyage Stats';
+ENDIF;
+
+
+#--------------------------------------------------------------------------------------------------------------------------
+#Coin In formatting
+#--------------------------------------------------------------------------------------------------------------------------
+#IF ( vMeasure @= 'Coin In');
+#     strMeasure = 'Coin_In';
+#ENDIF;
+
+
+#--------------------------------------------------------------------------------------------------------------------------
+#Tournaments = Revenue
+#--------------------------------------------------------------------------------------------------------------------------
+IF ( vMeasure @= 'Win' & ELISANC('cmasRevenueType', 'CMAS Reporting Total Tournaments', strGame) = 1);
+     strMeasure = 'Revenue';
+ENDIF;
+
+
+#--------------------------------------------------------------------------------------------------------------------------
+#Arcade = Arcade_Revenue
+#--------------------------------------------------------------------------------------------------------------------------
+IF ( vMeasure @= 'Win' & ELISANC('cmasRevenueType', 'CMAS Reporting Total Arcade', strGame) = 1);
+     strMeasure = 'Arcade_Revenue';
+ENDIF;
+
+
+#--------------------------------------------------------------------------------------------------------------------------
+#Bingo = Revenue
+#--------------------------------------------------------------------------------------------------------------------------
+IF ( vMeasure @= 'Win' & ELISANC('cmasRevenueType', 'CMAS Reporting Total Bingo', strGame) = 1);
+     strMeasure = 'Revenue';
+ENDIF;
+
+
+#--------------------------------------------------------------------------------------------------------------------------
+#Other = Revenue1
+#--------------------------------------------------------------------------------------------------------------------------
+IF ( vMeasure @= 'Win' & ELISANC('cmasRevenueType', 'CMAS Reporting Total Other', strGame) = 1);
+     strMeasure = 'Revenue';
+ENDIF;
+
+
+#--------------------------------------------------------------------------------------------------------------------------
+#Slots = Slotwin_Actual
+#--------------------------------------------------------------------------------------------------------------------------
+IF ( vMeasure @= 'Win' & ELISANC('cmasRevenueType', 'AUD', strGame) = 1 );
+     strMeasure = 'Slotwin_Actual';
+ENDIF;
+
+IF ( vMeasure @= 'Win' & ELISANC('cmasRevenueType', 'EUR', strGame) = 1 );
+     strMeasure = 'Slotwin_Actual';
+ENDIF;
+
+IF ( vMeasure @= 'Win' & ELISANC('cmasRevenueType', 'GBP', strGame) = 1 );
+     strMeasure = 'Slotwin_Actual';
+ENDIF;
+
+IF ( vMeasure @= 'Win' & ELISANC('cmasRevenueType', 'USD', strGame) = 1 );
+     strMeasure = 'Slotwin_Actual';
+ENDIF;
+
+IF ( vMeasure @= 'Win' & ELISANC('cmasRevenueType', 'CMAS Reporting Total Slots', strGame) = 1 );
+     strMeasure = 'Slotwin_Actual';
+ENDIF;
+
+
+#--------------------------------------------------------------------------------------------------------------------------
+#Tables = Win_Loss
+#--------------------------------------------------------------------------------------------------------------------------
+IF ( vMeasure @= 'Win' & ELISANC('cmasRevenueType', 'CMAS Reporting Total Tables', strGame) = 1);
+     strMeasure = 'Win_Loss';
+ENDIF;
+
+#--------------------------------------------------------------------------------------------------------------------------
+#Texas Holdem Poker = Win_Loss
+#--------------------------------------------------------------------------------------------------------------------------
+IF ( vMeasure @= 'Win' & SUBST (strGame, 1, 17 ) @= 'CCCD - Texas Hold' );
+     strMeasure = 'Win_Loss';
+ENDIF;
+
+
+#--------------------------------------------------------------------------------------------------------------------------
+#Poker Pro = Revenue or Win_Loss??
+#--------------------------------------------------------------------------------------------------------------------------
+IF ( vMeasure @= 'Win' & strGame @= 'CCCD - PokerPro' );
+     strMeasure = 'Revenue';
+ENDIF;
+
+CellIncrementN( vValue, strCube, vShip, strOSID,  vPort, vVoyageType, vItinerary, vOpDays, strGame, strCurrency, pScen, strBook, pYear, 
+vMonth, strMeasure);
+
+
+#endregion
+#region Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#Cleanup View
+VIEWDESTROY(strCube, strView);
+
+#endregion

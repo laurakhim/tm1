@@ -1,0 +1,158 @@
+#region Prolog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+IF(pYear @='' % pBrand @='');
+ ProcessError;
+ENDIF;
+
+
+# | character as delimiter 
+#datasourceASCIIDelimiter = ( '|' ); 
+# No quote character
+DataSourceASCIIQuoteCharacter = '';
+
+strControlCube = '}cccdControls';
+strYear = pYear;
+numHeaderFlag = 0;
+#vIndex = 1;
+
+#====================================================
+#>>> Export Path Information
+#====================================================
+ 
+#strLogPath = CELLGETS (strControlCube, 'Value', 'Log Path');
+strExportFile  = pBrand | '_TM1_Exp_To_SURF1_FiscalSeg.csv';
+#strExportFile = strLogPath | strFileName;
+
+#strExportFile  = pBrand | '_TM1_Exp_To_SURF1_FiscalSeg.csv';
+#strExportFile  =  'TM1_Exp_To_SURF1_FiscalSeg.csv';
+
+#strLog = strLogPath | 'DATA_Export_SURF1_FiscalSeg.log';
+
+#====================================================
+#>>> Zero Out st_surf_Voyage_Load cube
+#====================================================
+strCube = 'st_surf_Voyage_Load' ;
+
+EXECUTEPROCESS ('Zero Cube View', 'pCube', strCube, 
+                'pRollupDim1', 'cccdShip','pRollupElement1', pBrand);
+
+#Processbreak;
+
+#endregion
+#region Metadata
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion
+#region Data
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+IF(numHeaderFlag = 0);
+        ASCIIOUTPUT ( strExportFile, 'FS ID' , 'GAME SITE ID' , 'FS NAME' , 'FISCAL CALENDAR PERIOD ID' , 'ACTUAL START DATE' , 'ACTUAL END DATE' , 'ACTUAL EXCHANGE RATE' ,
+                        'ACTUAL ALBD' , 'ACTUAL PCD' , 'CURRENCY ID' , 'PLANNED START DATE' , 'PLANNED END DATE' , 'PLANNED EXCHANGE RATE' , 'PLANNED ALBD' , 'PLANNED PCD' , 'CREATED DATE' , 'CREATED BY' );
+       numHeaderFlag = 1;
+ENDIF;
+
+# ACT_FM_Id format FM2025.06
+mmm = UPPER ( DimensionElementPrincipalName ( 'cmasMonth' , SUBST ( ACT_FM_ID , 8 , 2 ) ) );
+yy = SUBST ( ACT_FM_ID , 5 , 2) ;
+yyyy = SUBST ( ACT_FM_ID, 3 , 4 ) ;
+
+##  CMAS is X217, while it's converted to 217 in TM1.  Need to update both FS_ID and Casino Code
+
+IF ( Casino_Code @= 'X217' );
+	casino_Code = '217' ;
+ELSEIF ( Casino_Code @= 'X218' );
+	casino_code = '218' ;
+ELSE;
+	casino_code  = casino_code;
+ENDIF;
+
+ShipToExp = ATTRS ( 'cccdShip' , Casino_Code , 'SURF_Voyage_Export' ) ;
+
+# cmas should have less than 7K records in the operating model for any given year
+
+
+#IF( ELISANC ( 'cccdShip' , pBrand , Casino_Code ) <> 0 & ShipToExp @= 'Y' & strYear @= yyyy & pStartPeriod >= numbr( SUBST ( ACT_FM_ID , 8 , 2 ) ) );
+IF( ELISANC ( 'cccdShip' , pBrand , Casino_Code ) <> 0 & ShipToExp @= 'Y' & strYear @= yyyy & pStartPeriod <= numbr( SUBST ( ACT_FM_ID , 8 , 2 ) ) );
+	### not needed for surf LOAD
+    Cal_Period = mmm | ' FY' | yy ;
+
+    # Convert period to Period_ID in SURF using cube rf_sur_fCalendar
+    FS_Cal_Per_ID = CELLGETS ( 'rf_surf_Calendar' , yyyy , mmm , 'Calendar_ID' ) ;
+    
+    # Convert string to number, then number to string to remove leading 0
+    StartDate_d = NumberToString ( numbr ( SUBST ( ACT_DT_START , 9 , 2 ) ) ) ;
+    # convert 2024-12-01 14:00:00 to 1-DEC-2024 12:01:00
+    StartDate_mmm =  UPPER ( DimensionElementPrincipalName ( 'cccdPeriod' , SUBST ( ACT_DT_START , 6 , 2 ) ) );
+    StartDate_yyyy = SUBST ( ACT_DT_START , 1 , 4 ) ;
+    StartDate_time =  ' 12:01:00';
+
+    EndDate_d = NumberToString ( numbr ( SUBST ( ACT_DT_END , 9 , 2 ) ) ) ;
+    EndDate_mmm = UPPER ( DimensionElementPrincipalName (  'cccdPeriod' , SUBST ( ACT_DT_END , 6 , 2 ) ) ) ;
+    EndDate_yyyy = SUBST ( ACT_DT_END , 1 , 4 ) ;
+    EndDate_time = ' 12:00:59' ;
+
+    Start_Date = StartDate_d | '-' | StartDate_mmm | '-' | StartDate_yyyy | StartDate_time ;
+    End_Date = EndDate_d | '-' | EndDate_mmm | '-' | EndDate_yyyy | EndDate_time ;
+
+    Currency = ATTRS ( 'cmasCurrency', Currency_ID , 'Surf_Currency' ) ;
+	ALBD = NumberToString ( ROUND ( BUD_ALBD ) ) ;
+	PCD = NumberToString ( ROUND ( BUD_PCD ) ) ;
+
+    #load to staging cube
+    
+    strCube = 'st_surf_voyage_load' ;
+
+    # Convert FS ID FS.X2172025FEB7 from CMAS to FS.2172025FEB7 remove X
+    IF(  SCAN ( 'X' , FS_ID ) = 4 ) ;
+        
+        fs_id_x = SCAN('X', fs_id);
+        fs_id = SUBST(fs_id, 1, fs_id_x - 1) | SUBST(fs_id, fs_id_x + 1, LONG(fs_id) - fs_id_x);
+
+    ELSE;
+
+        FS_ID = FS_ID ;
+
+    ENDIF;
+
+    IF( CURRENCY_ID @= 'USD' ) ;
+        BUD_TOUSD_RATE = 1;
+    ELSE;
+        BUD_TOUSD_RATE = BUD_TOUSD_RATE;
+    ENDIF;
+    
+    CELLPUTS ( Casino_Code , strCube, casino_code , FS_ID , 'Game Site ID' );
+    CELLPUTS ( DESCRIPTION , strCube, casino_code , FS_ID , 'FS Name' );
+    CELLPUTS ( FS_Cal_Per_ID , strCube, casino_code , FS_ID , 'Fiscal Calendar Period ID' );
+    CELLPUTS ( Cal_Period , strCube, casino_code , FS_ID , 'Calendar Period' );    
+    CELLPUTS ( Start_Date , strCube, casino_code , FS_ID , 'Actual Start Date' );
+    CELLPUTS ( End_Date , strCube, casino_code , FS_ID , 'Actual End Date' );
+    CELLPUTS ( NumberToString  ( BUD_TOUSD_RATE ) , strCube, casino_code , FS_ID , 'Actual Exchange Rate' );
+    CELLPUTS ( ALBD , strCube, casino_code , FS_ID , 'Actual ALBD' );
+    CELLPUTS ( PCD , strCube, casino_code , FS_ID , 'Actual PCD' );    
+    CELLPUTS ( CURRENCY , strCube, casino_code , FS_ID , 'Currency ID' );
+    CELLPUTS ( Currency_ID , strCube, casino_code , FS_ID , 'Currency' );
+    
+    #Write a record to an ASCII file
+
+    ASCIIOUTPUT ( strExportFile , FS_ID , Casino_Code , DESCRIPTION , FS_Cal_Per_ID , Start_Date , End_Date , NumberToString ( BUD_TOUSD_RATE ),
+                  ALBD, PCD , CURRENCY , Start_Date , End_Date ,  NumberToString ( BUD_TOUSD_RATE ) , ALBD , PCD , '' ,  '' );
+    
+ENDIF;
+
+
+
+
+#endregion
+#region Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#EXECUTEPROCESS ( 'DATA - Export - SURF2 - VoyageDef' , 'pYear' , pYear , 'pBrand' , pBrand , 'pStartPeriod' , pStartPeriod );
+#EXECUTEPROCESS ( 'DATA - Export - SURF3 - Voyage_Seg' , 'pYear' , pYear , 'pBrand' , pBrand , 'pStartPeriod' , pStartPeriod );
+#EXECUTEPROCESS ( 'DATA - Export - SURF4 - FiscalSegCustom' , 'pYear' , pYear , 'pBrand' , pBrand , 'pStartPeriod' , pStartPeriod);
+#endregion

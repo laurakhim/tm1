@@ -1,0 +1,38 @@
+#region Prolog
+pLogoutput = 0;
+pStrictErrorHandling = 1;
+pSubN = 0;
+
+pCube = 'cmasOperatingSegmentAnalysis';
+strControlCube = '}cccdControls';
+
+
+##  1:  run DATA - Export - cmasOperatingSegmentAnalysis.pro on prod
+##  2:  copy file cmasOpeSegAnalysis_export.csv from prod's upload folder to dev's upload folder
+##  3:  update the year below, then run the process to load data
+
+
+#pFilter = 'cmasYear¦ 2025 & cmasScenario¦ Actual';
+pFilePath = CELLGETS (strControlCube, 'Value', 'Export_Import Path');
+pFileName = 'cmasOpeSegAnalysis_export.csv';
+
+EXECUTEPROCESS ('Zero Cube View', 'pCube', pCube, 
+				'pFilterDim1', 'cmasScenario', 'pFilterElement1', 'Actual', 
+				'pFilterDim2', 'cmasYear', 'pFilterElement2', '2024');
+#				'pFilterDim3', 'cmasMonth', 'pFilterElement3', 'Aug');
+#                'pRollupDim1', 'cmasRevenueType','pRollupElement1', strRevenueTypeParent);
+
+
+    ExecuteProcess( '}bedrock.cube.data.import', 'pLogOutput', pLogOutput,
+      'pStrictErrorHandling', pStrictErrorHandling,
+    	'pCube', pCube, 'pSrcDir', pFilePath, 'pSrcFile', pFileName,
+    	'pDim', '', 'pSrcEle', '', 'pTgtEle', '',
+    	'pTitleRows', 1, 'pDelim', ',', 'pQuote', '"',
+    	'pCumulate', 0, 'pCubeLogging', 0, 'pSandbox', '' , 'pZeroFilter', 0, 
+    	'pMappingToNewDims','', 'pDimDelim', '&', 'pEleStartDelim', '¦', 'pEleDelim', '+'
+    );
+
+
+
+
+#endregion

@@ -1,0 +1,14 @@
+{
+	"@type":"Process",
+	"Name":"DATA - ACTUAL LOAD CALL from CMAS",
+	"HasSecurityAccess":true,
+	"Code@Code.link":"DATA - ACTUAL LOAD CALL from CMAS.ti",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":[],
+	"Variables":[],
+	"UID": "1774387641000",
+	"VariablesUIData": []
+}

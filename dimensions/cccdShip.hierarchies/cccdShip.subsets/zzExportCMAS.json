@@ -1,5 +1,0 @@
-{
-	"@type":"Subset",
-	"Name":"zzExportCMAS",
-	"Expression":"ORDER(TM1FILTERBYLEVEL(TM1SUBSETALL([cccdShip].[cccdShip]) , 0) , [cccdShip].[cccdShip].CURRENTMEMBER.Name , BASC)"
-}

@@ -1,0 +1,23 @@
+#region Prolog
+
+#step 1:  User input brand/year/period in SURF Voygae Template file
+#step 2:  User execute this process to update the TIProcessParam in Agent cube
+#step 3:  The epilog updates the manual trigger to Y to execute the mult-query job 40 to upload the FS ID by file
+
+cubAgent = 'cccdAgent' ;
+cubControl= '}cccdControls' ;
+
+### Update the TIProcessParam from SURF Voyage Template file (user input)
+strJob1 = 'Job 40' ;
+strMsr1 = 'TIProcessParamValue1' ;
+
+CellPutS( pYear, cubAgent, strJob1, strMsr1);
+
+
+#endregion
+#region Epilog
+
+#Update Agent cube to trigger job 40
+ExecuteProcess(  'CCCD - Triggers' , 'pAgentID', 'Job 40-DATA - Export - SURF2a - Load_SURF_FSID' , 'pTriggerMsr' , 'ManualTrigger');
+
+#endregion

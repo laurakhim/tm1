@@ -1,0 +1,34 @@
+{
+	"@type":"Process",
+	"Name":"DATA - EXPORT - SURF VOYAGES CALL",
+	"HasSecurityAccess":true,
+	"Code@Code.link":"DATA - EXPORT - SURF VOYAGES CALL.ti",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":
+	[
+		{
+			"Name":"pYear",
+			"Prompt":"",
+			"Value":"",
+			"Type":"String"
+		},
+		{
+			"Name":"pBrand",
+			"Prompt":"",
+			"Value":"",
+			"Type":"String"
+		},
+		{
+			"Name":"pStartPeriod",
+			"Prompt":"",
+			"Value":0,
+			"Type":"Numeric"
+		}
+	],
+	"Variables":[],
+	"UID": "1775076423000",
+	"VariablesUIData": []
+}

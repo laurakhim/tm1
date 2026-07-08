@@ -1,0 +1,102 @@
+#region Prolog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+# Tab character as delimiter 
+#datasourceASCIIDelimiter = CHAR ( 9 ); 
+# | character as delimiter 
+#datasourceASCIIDelimiter = ( '|' ); 
+# No quote character
+DataSourceASCIIQuoteCharacter = '';
+
+
+strControlCube = '}cccdControls';
+strYear = pYear;
+numHeaderFlag = 0;
+ 
+#====================================================
+#>>> Export Path Information
+#====================================================
+ 
+#strLogPath = CELLGETS (strControlCube, 'Value', 'Log Path');
+strExportFile = pBrand | '_TM1_Exp_To_SURF4_Fiscal_Segment_Custom_Field.csv';
+#strExportFile = strLogPath | strFileName;
+#strExportFile = 'TM1_Exp_To_SURF4_Fiscal_Segment_Custom_Field.csv';
+#strLog = strLogPath | 'TM1_Exp_To_SURF4_Fiscal_Segment_Custom_Field.log';
+
+#Processbreak;
+
+#endregion
+#region Metadata
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion
+#region Data
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+IF(numHeaderFlag = 0);
+        ASCIIOUTPUT ( strExportFile, 'FS ID' , 'Game Site ID' , 'Custom Field ID' , 'Value' );
+       numHeaderFlag = 1;
+ENDIF;
+
+# ACT_FM_Id format FM2025.06
+yyyy = SUBST ( ACT_FM_ID, 3 , 4 ) ;
+
+IF ( Casino_Code @= 'x217' );
+	casino_Code = '217' ;
+ELSEIF ( Casino_Code @= 'x218' );
+	casino_code = '218' ;
+ELSE;
+	casino_code  = casino_code;
+ENDIF;
+
+ShipToExp = ATTRS ( 'cccdShip' , Casino_Code , 'SURF_Voyage_Export' ) ;
+
+IF( ELISANC ( 'cccdShip' , pBrand , Casino_Code ) <> 0 & ShipToExp @= 'Y' & strYear @= yyyy & pStartPeriod <= numbr( SUBST ( ACT_FM_ID , 8 , 2 ) )  ) ;
+
+    # Convert FS ID FS.X2172025FEB7 from CMAS to FS.2172025FEB7 remove X
+    IF(  SCAN ( 'X' , FS_ID ) = 4 ) ;
+        
+        fs_id_x = SCAN('X', fs_id);
+        fs_id = SUBST(fs_id, 1, fs_id_x - 1) | SUBST(fs_id, fs_id_x + 1, LONG(fs_id) - fs_id_x);
+
+    ELSE;
+
+        FS_ID = FS_ID ;
+
+    ENDIF;
+    
+	surf_FSID = ATTRS ( 'cmasOperatingSegment' , FS_ID , 'SURF_FS_ID' ) ;
+
+    #Convert OPCO Voyage ID from brands to ship id + operating days + mm + dd + yy for CCL
+    IF ( ELISANC ( 'cccdShip' , 'CCL' , Casino_Code ) <> 0  ) ;
+
+        id = SubSt( OPCO_VOYAGE_ID , 1, 2); 
+        sOpDays = SubSt( VOYAGE_DESC , 5, 2);
+        mmdd = SubSt( VOYAGE_DESC , 8, 4);       
+        yy = SubSt( VOYAGE_DESC , 14, 2);
+        
+        OPCO_VOYAGE_ID = id | sOpDays | mmdd | yy ;
+
+     ENDIF;
+    
+    #load to staging cube
+    strCube = 'st_surf_voyage_load' ;
+    
+    CELLPUTS ( surf_FSID , strCube, casino_code , FS_ID , 'FS ID' ) ;
+    CELLPUTS ( OPCO_VOYAGE_ID , strCube, casino_code , FS_ID , 'OPCO VOYAGE ID' ) ;	
+    CELLPUTS ( '5' , strCube, casino_code , FS_ID , 'Custom Field ID' ) ;	
+    
+    #Write a record to an ASCII file
+
+    ASCIIOUTPUT ( strExportFile , surf_FSID , Casino_Code , '5' , OPCO_VOYAGE_ID );
+   
+ENDIF;
+
+
+#endregion
+#region Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion

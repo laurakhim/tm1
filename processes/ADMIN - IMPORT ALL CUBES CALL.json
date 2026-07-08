@@ -1,0 +1,14 @@
+{
+	"@type":"Process",
+	"Name":"ADMIN - IMPORT ALL CUBES CALL",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"ADMIN - IMPORT ALL CUBES CALL.ti",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":[],
+	"Variables":[],
+	"UID": "1779917753000",
+	"VariablesUIData": []
+}

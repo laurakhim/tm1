@@ -1,0 +1,28 @@
+{
+	"@type":"Process",
+	"Name":"CCCD - Triggers",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"CCCD - Triggers.ti",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":
+	[
+		{
+			"Name":"pTriggerMsr",
+			"Prompt":"Trigger Name",
+			"Value":"",
+			"Type":"String"
+		},
+		{
+			"Name":"pAgentID",
+			"Prompt":"AgentID",
+			"Value":"",
+			"Type":"String"
+		}
+	],
+	"Variables":[],
+	"UID": "1773954372000",
+	"VariablesUIData": []
+}

@@ -1,0 +1,282 @@
+#region Prolog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+
+#==========================
+# Build Op Segment Dim
+#==========================
+
+strTopParent = 'Total Voyages';
+strCube = 'cmasOperatingSegmentInfo';
+
+#=========================
+# Build other dimensions based on source data
+#=========================
+
+strDim1 = 'cmasITINERARY';
+strDim2 = 'cmasPORT_OF_DEPARTURE';
+strDim3 = 'cmasCHARTER_NAME';
+strDim4 = 'cmasCurrency';
+strDim5 = 'cmasRev_Operating_Days';
+
+
+EXECUTEPROCESS ( 'CMAS - Remove Childern' ,'pDimName', 'cmasOperatingSegment');
+
+#endregion
+#region Metadata
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#========================================
+# CODE TO SKIP BAD DATA LINES
+#========================================
+
+IF ( FS_ID @= VOYAGE_ID);
+     ITEMSKIP;
+ENDIF;
+
+
+IF ( OS_ID @= VOYAGE_ID);
+     ITEMSKIP;
+ENDIF;
+
+
+IF ( OS_ID @= FS_ID);
+     ITEMSKIP;
+ENDIF;
+
+
+#========================================
+
+
+strDim = 'cmasOperatingSegment';
+
+strMainParent = VOYAGE_ID;
+strParent = FS_ID;
+strChild = OS_ID;
+
+
+IF ( DIMIX ( strDim, strChild) =0);
+    DIMENSIONELEMENTINSERT ( strDim, ' ', strChild, 'N');
+ENDIF;
+
+IF ( DIMIX ( strDim, strParent) =0);
+    DIMENSIONELEMENTINSERT ( strDim, ' ', strParent, 'C');
+ENDIF;
+
+IF ( DIMIX ( strDim, strMainParent) =0);
+    DIMENSIONELEMENTINSERT ( strDim, ' ', strMainParent, 'C');
+ENDIF;
+
+DIMENSIONELEMENTCOMPONENTADD( strDim, 'Total Voyages', 'OS ADJ', 1);
+DIMENSIONELEMENTCOMPONENTADD( strDim, 'Total Voyages', 'No Rev Index', 1);
+
+#================================
+# Create Time Rollups
+#================================
+
+strYear = FY_ID;
+strQTR = FQ_ID;
+strMonth = FM_ID;
+
+
+IF ( DIMIX ( strDim, strYear) =0);
+    DIMENSIONELEMENTINSERT ( strDim, ' ', strYear, 'C');
+ENDIF;
+
+#IF ( DIMIX ( strDim, strQTR) =0);
+#    DIMENSIONELEMENTINSERT ( strDim, ' ', strQTR, 'C');
+#ENDIF;
+
+
+#IF ( DIMIX ( strDim, strMonth) =0);
+#    DIMENSIONELEMENTINSERT ( strDim, ' ', strMonth, 'C');
+#ENDIF;
+
+#===================================
+# Build Structures
+#===================================
+
+#=================Check FS Month First
+strFSMonth = FM_ID;
+
+
+DIMENSIONELEMENTCOMPONENTADD ( strDim, strTopParent, strYear, 1);
+#DIMENSIONELEMENTCOMPONENTADD ( strDim, strYear, strQTR, 1);
+#DIMENSIONELEMENTCOMPONENTADD ( strDim, strQTR, strMonth, 1);
+     DIMENSIONELEMENTCOMPONENTADD ( strDim, strYear, strMainParent, 1);
+     DIMENSIONELEMENTCOMPONENTADD ( strDim, strMainParent, strParent, 1);
+     DIMENSIONELEMENTCOMPONENTADD ( strDim, strParent, strChild, 1);
+
+
+
+#================================
+# Build additional dimensions
+#================================
+
+strDim = strDim1;
+strElem = ITINERARY_ID;
+strParent = 'Total ITINERARY';
+
+IF ( DIMIX ( strDim, strElem) =0);
+    DIMENSIONELEMENTINSERT ( strDim, ' ', strElem, 'N');
+    DIMENSIONELEMENTCOMPONENTADD ( strDim, strParent, strElem, 1);
+ENDIF;
+
+
+strDim = strDim2;
+strElem = PORT_OF_DEPARTURE;
+strParent = 'Total PORT_OF_DEPARTURE';
+
+IF ( DIMIX ( strDim, strElem) =0);
+    DIMENSIONELEMENTINSERT ( strDim, ' ', strElem, 'N');
+    DIMENSIONELEMENTCOMPONENTADD ( strDim, strParent, strElem, 1);
+ENDIF;
+
+
+strDim = strDim3;
+strElem = CHARTER_NAME;
+strParent = 'Total CHARTER_NAME';
+
+IF ( DIMIX ( strDim, strElem) =0);
+    DIMENSIONELEMENTINSERT ( strDim, ' ', strElem, 'N');
+    DIMENSIONELEMENTCOMPONENTADD ( strDim, strParent, strElem, 1);
+ENDIF;
+
+
+strDim = strDim4;
+strElem = CURRENCY_ID;
+strParent = 'Total Currency';
+
+IF ( DIMIX ( strDim, strElem) =0);
+    DIMENSIONELEMENTINSERT ( strDim, ' ', strElem, 'N');
+    DIMENSIONELEMENTCOMPONENTADD ( strDim, strParent, strElem, 1);
+ENDIF;
+
+
+strDim = strDim5;
+strElem = NUMBERTOSTRING (OPERATING_DAYS) | '-Day';
+strParent = 'All Operating Days';
+
+IF ( DIMIX ( strDim, strElem) =0);
+    DIMENSIONELEMENTINSERT ( strDim, ' ', strElem, 'N');
+    DIMENSIONELEMENTCOMPONENTADD ( strDim, strParent, strElem, 1);
+ENDIF;
+
+
+#==Add new years as needed
+
+
+strDim = 'cmasYear';
+strElem = SUBST ( FY_ID, 3, 4);
+strParent = 'Total Year';
+
+IF ( DIMIX ( strDim, strElem) =0);
+    DIMENSIONELEMENTINSERT ( strDim, ' ', strElem, 'N');
+    DIMENSIONELEMENTCOMPONENTADD ( strDim, strParent, strElem, 1);
+ENDIF;
+
+
+#endregion
+#region Data
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+#========================================
+# CODE TO SKIP BAD DATA LINES
+#========================================
+
+IF ( FS_ID @= VOYAGE_ID);
+     ITEMSKIP;
+ENDIF;
+
+
+IF ( OS_ID @= VOYAGE_ID);
+     ITEMSKIP;
+ENDIF;
+
+
+IF ( OS_ID @= FS_ID);
+     ITEMSKIP;
+ENDIF;
+
+
+#========================================
+
+
+#============================
+# Add Lookup Values
+# Changed CHarter_Name to 'No Charter' since this field is not utilzied anymore ~ WG 11-30-2022
+# FP&A is using Charter Name to track 'full casino charter' ~ WG 05-07-2025
+#============================
+
+CELLPUTS ( CASINO_CODE, strCube, OS_ID, 'CASINO_CODE');
+CELLPUTS ( OC_ID, strCube, OS_ID, 'OC_ID');
+CELLPUTS ( FS_ID, strCube, OS_ID, 'FS_ID');
+CELLPUTS ( VOYAGE_ID, strCube, OS_ID, 'VOYAGE_ID');
+CELLPUTS ( FM_ID, strCube, OS_ID, 'FM_ID');
+CELLPUTS ( FQ_ID, strCube, OS_ID, 'FQ_ID');
+CELLPUTS ( FY_ID, strCube, OS_ID, 'FY_ID');
+CELLPUTN ( OPERATING_DAYS, strCube, OS_ID, 'OPERATING_DAYS');
+CELLPUTN ( PCD, strCube, OS_ID, 'PCD');
+CELLPUTN ( ALBD, strCube, OS_ID, 'ALBD');
+#CELLPUTN ( PAX_COUNT, strCube, OS_ID, 'PAX_COUNT');
+#CELLPUTN ( SEA_DAYS, strCube, OS_ID, 'SEA_DAYS');
+#CELLPUTN ( PORT_DAYS, strCube, OS_ID, 'PORT_DAYS');
+
+CELLPUTS ( ITINERARY_ID, strCube, OS_ID, 'ITINERARY_ID');
+CELLPUTS ( VOYAGE_TYPE_ID, strCube, OS_ID, 'VOYAGE_TYPE_ID');
+CELLPUTS ( CURRENCY_ID, strCube, OS_ID, 'CURRENCY_ID');
+CELLPUTS ( CHARTER_NAME, strCube, OS_ID, 'CHARTER_NAME');
+CELLPUTS ( PORT_OF_DEPARTURE, strCube, OS_ID, 'PORT_OF_DEPARTURE');
+CELLPUTS ( DT_START, strCube, OS_ID, 'DT_START');
+CELLPUTS ( DT_END, strCube, OS_ID, 'DT_END');
+CELLPUTS ( OS_DESC, strCube, OS_ID, 'OS_DESC');
+CELLPUTS ( FS_DESC, strCube, OS_ID, 'FS_DESC');
+CELLPUTS ( VOYAGE_DESC, strCube, OS_ID, 'VOYAGE_DESC');
+CELLPUTS ( FM_DESC, strCube, OS_ID, 'FM_DESC');
+CELLPUTS ( FQ_DESC, strCube, OS_ID, 'FQ_DESC');
+CELLPUTS ( FY_DESC, strCube, OS_ID, 'FY_DESC');
+CELLPUTS ( MANUAL_ENTRY, strCube, OS_ID, 'MANUAL_ENTRY');
+CELLPUTS ( OPCO_Voyage_ID, strCube, OS_ID, 'OPCO_Voyage_Id');
+#CELLPUTN ( FS_RATE, strCube, OS_ID, 'FS_RATE');
+
+IF ( FS_RATE =0 );
+	CELLPUTN ( FS_RATE_FIN_STMT, strCube, OS_ID, 'FS_RATE');
+ELSE;
+    CELLPUTN ( FS_RATE, strCube, OS_ID, 'FS_RATE');
+ENDIF;
+
+#IF ( VOYAGE_DESC @<>'');
+#     ATTRPUTS ( OS_DESC , 'cmasOperatingSegment', OS_ID, 'Description');
+#ELSE;
+#     ATTRPUTS ( OS_ID, 'cmasOperatingSegment', OS_ID, 'Description');
+#ENDIF;
+
+ATTRPUTS ( OS_DESC | ' - ' | OS_ID, 'cmasOperatingSegment', OS_ID, 'Description');
+ATTRPUTS ( FS_DESC | ' - ' | FS_ID, 'cmasOperatingSegment', FS_ID, 'Description');
+ATTRPUTS ( VOYAGE_DESC | ' - ' | VOYAGE_ID, 'cmasOperatingSegment', VOYAGE_ID, 'Description');
+
+ATTRPUTS ( subst(OS_DESC, 8, long(OS_DESC)-7) | ' - ' | OS_ID, 'cmasOperatingSegment', OS_ID, 'Alaska_Tax');
+ATTRPUTS ( subst(FS_DESC, 8, long(FS_DESC)-7) | ' - ' | FS_ID, 'cmasOperatingSegment', FS_ID, 'Alaska_Tax');
+ATTRPUTS ( subst(VOYAGE_DESC, 8, long(VOYAGE_DESC)-7) | ' - ' | VOYAGE_ID, 'cmasOperatingSegment', VOYAGE_ID, 'Alaska_Tax');
+
+ATTRPUTS ( OPCO_Voyage_ID, 'cmasOperatingSegment', OS_ID, 'OPCO_Voyage_Id' ) ;
+
+# add fs month id
+
+CELLPUTS ( FM_ID, strCube, FS_ID, 'FM_ID');
+CELLPUTS ( FM_ID, strCube, VOYAGE_ID, 'FM_ID');
+
+
+#endregion
+#region Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+EXECUTEPROCESS ( 'DIM - Rebuild cmasOperating Segments');
+#EXECUTEPROCESS ( 'CMAS - OPCO VOYAGE ID');
+#endregion

@@ -1,0 +1,60 @@
+#region Prolog
+
+cubAgent = 'cccdAgent' ;
+cubControl= '}cccdControls' ;
+
+### Update the file names in the Multi Query Job 35
+
+strFile1 = pBrand | '_TM1_Exp_To_SURF1_FiscalSeg.csv';
+strFile2 = pBrand | '_TM1_Exp_To_SURF2_VoyageDef.csv';
+strFile3 = pBrand | '_TM1_Exp_To_SURF3_VoyageSeg.csv' ;
+strFile4 = pBrand | '_TM1_Exp_To_SURF4_Fiscal_Segment_Custom_Field.csv';
+
+strAgentMsr1 = 'ExportFilePathFileManager1' ;
+strAgentMsr2 = 'ExportFilePathShare1' ;
+strAgentMsr3 = 'ExportFilePathFileManager2' ;
+strAgentMsr4 = 'ExportFilePathShare2' ;
+strAgentMsr5 = 'ExportFilePathFileManager3' ;
+strAgentMsr6 = 'ExportFilePathShare3' ;
+strAgentMsr7 = 'ExportFilePathFileManager4' ;
+strAgentMsr8 = 'ExportFilePathShare4' ;
+
+strJob1 = 'Job 35' ;
+
+CellPutS( strFile1, cubAgent, strJob1, strAgentMsr1);
+CellPutS( strFile1, cubAgent, strJob1, strAgentMsr2);
+CellPutS( strFile2, cubAgent, strJob1, strAgentMsr3);
+CellPutS( strFile2, cubAgent, strJob1, strAgentMsr4);
+CellPutS( strFile3, cubAgent, strJob1, strAgentMsr5);
+CellPutS( strFile3, cubAgent, strJob1, strAgentMsr6);
+CellPutS( strFile4, cubAgent, strJob1, strAgentMsr7);
+CellPutS( strFile4, cubAgent, strJob1, strAgentMsr8);
+
+### Update the parameters for the CALL TI
+strMsr1 = 'TIProcessParamValue1' ;
+strMsr2 = 'TIProcessParamValue2' ;
+strMsr3 = 'TIProcessParamValue3' ;
+
+CellPutS( pYear, cubAgent, strJob1, strMsr1);
+CellPutS( pBrand, cubAgent, strJob1, strMsr2);
+CellPutS( STR( pStartPeriod ,2, 0), cubAgent, strJob1, strMsr3);
+
+### Update the parameters for the SQL Query in the subjobs
+
+strQueryMsr1 = 'QueryParamValue1' ;
+
+strJob2 = 'Job 36' ;
+strJob3 = 'Job 37' ;
+strJob4 = 'Job 38' ;
+strJob5 = 'Job 39' ;
+
+CellPutS( pYear, cubAgent, strJob2, strQueryMsr1);
+CellPutS( pYear, cubAgent, strJob3, strQueryMsr1);
+CellPutS( pYear, cubAgent, strJob4, strQueryMsr1);
+CellPutS( pYear, cubAgent, strJob5, strQueryMsr1);
+
+#endregion
+#region Epilog
+
+
+#endregion

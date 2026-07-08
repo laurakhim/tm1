@@ -1,0 +1,37 @@
+#region Prolog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#endregion
+#region Metadata
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+
+
+strDim = 'cmasOperatingSegment';
+strElem = cmasOperatingSegment;
+strParentTotal= 'Total Voyages';
+strParentDelete = 'Delete';
+
+IF(strElem @= 'Total Voyages' % strElem @= 'Delete');
+  itemskip;
+ENDIF;
+
+IF(ELISANC(strDim, strParentDelete, strElem) = 1 & ELISANC(strDim, strParentTotal, strElem) = 0);
+    DIMENSIONELEMENTDELETE ( strDim, strElem);
+ENDIF;
+
+
+#endregion
+#region Data
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#endregion
+#region Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#endregion

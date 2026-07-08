@@ -1,0 +1,28 @@
+{
+	"@type":"Process",
+	"Name":"DATA - Copy Assumptions",
+	"HasSecurityAccess":true,
+	"Code@Code.link":"DATA - Copy Assumptions.ti",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":
+	[
+		{
+			"Name":"pFilter",
+			"Prompt":"Enter Source dimension and element.  Format: cccdYear�2022&cccdScenario�Forecast",
+			"Value":"cccdYear�2026&cccdScenario�Forecast",
+			"Type":"String"
+		},
+		{
+			"Name":"pEleMapping",
+			"Prompt":"Enter dimension and version from and to.  Format:  cccdScenario�Forecast->Forecast 4",
+			"Value":"cccdScenario�Forecast->Forecast & cccdYear�2026->2027",
+			"Type":"String"
+		}
+	],
+	"Variables":[],
+	"UID": "17670319640000",
+	"VariablesUIData": []
+}

@@ -1,0 +1,107 @@
+#region Prolog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+#===============================
+#Process adds new childern to hierarchies
+#===============================
+
+strDim = 'cmasRevenueType';
+
+
+strReportingParent = 'CMAS Reporting';
+#pRoot = strReportingParent | ' - ' | pRoot;
+pRoot = 'CMAS Reporting';
+
+IF ( DIMIX ( strDim, strReportingParent) = 0);
+     DIMENSIONELEMENTINSERT ( strDim, '', strReportingParent, 'C');
+ENDIF;
+
+#DIMENSIONELEMENTCOMPONENTADD ( strDim, strReportingParent, pRoot, 1);
+
+
+#endregion
+#region Metadata
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+strParent1 = ATTRS ( strDim, cmasRevenueType, 'Parent 1');
+strParent2 = ATTRS ( strDim, cmasRevenueType, 'Parent 2');
+strParent3 = ATTRS ( strDim, cmasRevenueType, 'Parent 3');
+
+
+
+#================= SKIP ELEMENT IF PARENT1 is Blank
+IF ( strParent1 @='');
+    ITEMSKIP;
+ENDIF;
+
+
+#========================
+# Create parents If they do not exist
+#========================
+
+IF ( DIMIX ( strDim, strParent1) = 0 & strParent1 @<>'');
+     DIMENSIONELEMENTINSERT ( strDim, '', strParent1, 'C');
+ENDIF;
+
+IF ( DIMIX ( strDim, strParent2) = 0 & strParent2 @<>'');
+     DIMENSIONELEMENTINSERT ( strDim, '', strParent2, 'C');
+ENDIF;
+
+IF ( DIMIX ( strDim, strParent3) = 0 & strParent3 @<>'');
+     DIMENSIONELEMENTINSERT ( strDim, '', strParent3, 'C');
+ENDIF;
+
+DIMENSIONELEMENTCOMPONENTADD ( strDim, strParent1, cmasRevenueType, 1);
+
+
+IF ( strParent2 @<>'' );
+     DIMENSIONELEMENTCOMPONENTADD ( strDim, strParent2, strParent1, 1);
+ENDIF;
+
+IF ( strParent3 @<>'' );
+     DIMENSIONELEMENTCOMPONENTADD ( strDim, strParent3, strParent2, 1);
+ENDIF;
+
+#==================
+# Last parent filled in is root node
+#==================
+
+IF ( strParent3 @<>'');
+     DIMENSIONELEMENTCOMPONENTADD ( strDim, pRoot, strParent3, 1);
+     ITEMSKIP;
+ENDIF;
+
+
+IF ( strParent2 @<>'');
+     DIMENSIONELEMENTCOMPONENTADD ( strDim, pRoot, strParent2, 1);
+     ITEMSKIP;
+ENDIF;
+
+
+IF ( strParent1 @<>'');
+     DIMENSIONELEMENTCOMPONENTADD ( strDim, pRoot, strParent1, 1);
+     ITEMSKIP;
+ENDIF;
+   
+
+
+
+
+
+
+
+
+
+#endregion
+#region Data
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion
+#region Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion

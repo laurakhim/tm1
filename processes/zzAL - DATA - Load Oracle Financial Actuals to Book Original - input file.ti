@@ -1,0 +1,220 @@
+#region Prolog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+# strFinCube= 'cccdFinance';
+# cubControl= '}cccdControls';
+# strScenario= 'Actuals';
+# strBookOriginal= 'Original';
+# strBookCompany191 = 'Company 191';
+# strBookCompany231 = 'Company 231';
+# strBookCompany232 = 'Company 232';
+# strBookCompany236 = 'Company 236';
+
+# strYear = CELLGETS ( cubControl, 'Value', 'MonthEnd Actual Year' );
+# strPeriod = CELLGETS ( cubControl, 'Value', 'MonthEnd Actual Month' );
+# dimCompany='cccdCompany';
+# dimShip='cccdShip';
+# dimCenter='cccdCenter';
+# dimAccount='cccdAccount';
+# dimAnalysis='cccdAnalysis';
+
+# #====================================================
+# #TURN LOGGING OFF
+# #====================================================
+
+# #CUBESETLOGCHANGES  ( strFinCube , 0 ) ;
+
+# #====================================================
+# #>>> Zeroout
+# #====================================================
+
+
+# EXECUTEPROCESS ('Zero Cube View', 'pCube', strFinCube, 
+# 				'pFilterDim1', 'cccdScenario', 'pFilterElement1', strScenario, 
+# 				'pFilterDim2', 'cccdBook', 'pFilterElement2', strBookOriginal,
+# 				'pFilterDim3', 'cccdYear', 'pFilterElement3', strYear,
+# 				'pFilterDim4', 'cccdPeriod', 'pFilterElement4', strPeriod);
+        
+# EXECUTEPROCESS ('Zero Cube View', 'pCube', strFinCube, 
+# 				'pFilterDim1', 'cccdScenario', 'pFilterElement1', strScenario, 
+# 				'pFilterDim2', 'cccdBook', 'pFilterElement2', strBookCompany191,
+# 				'pFilterDim3', 'cccdYear', 'pFilterElement3', strYear,
+# 				'pFilterDim4', 'cccdPeriod', 'pFilterElement4', strPeriod);
+                
+# EXECUTEPROCESS ('Zero Cube View', 'pCube', strFinCube, 
+# 				'pFilterDim1', 'cccdScenario', 'pFilterElement1', strScenario, 
+# 				'pFilterDim2', 'cccdBook', 'pFilterElement2', strBookCompany231,
+# 				'pFilterDim3', 'cccdYear', 'pFilterElement3', strYear,
+# 				'pFilterDim4', 'cccdPeriod', 'pFilterElement4', strPeriod);
+                
+# EXECUTEPROCESS ('Zero Cube View', 'pCube', strFinCube, 
+# 				'pFilterDim1', 'cccdScenario', 'pFilterElement1', strScenario, 
+# 				'pFilterDim2', 'cccdBook', 'pFilterElement2', strBookCompany232,
+# 				'pFilterDim3', 'cccdYear', 'pFilterElement3', strYear,
+# 				'pFilterDim4', 'cccdPeriod', 'pFilterElement4', strPeriod);
+                
+# EXECUTEPROCESS ('Zero Cube View', 'pCube', strFinCube, 
+# 				'pFilterDim1', 'cccdScenario', 'pFilterElement1', strScenario, 
+# 				'pFilterDim2', 'cccdBook', 'pFilterElement2', strBookCompany236,
+# 				'pFilterDim3', 'cccdYear', 'pFilterElement3', strYear,
+# 				'pFilterDim4', 'cccdPeriod', 'pFilterElement4', strPeriod);
+
+#endregion
+#region Metadata
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+# #asciioutput('temp.txt', vCompany, vShip, vShip_Desc, vCenter, vAccount, vAccount_Desc, vAnalysis, vAnalysis_Desc, vYear, vMonth, str(vValue,10,2));
+
+# #========================
+# #    Account 
+# #========================
+
+# dimRef = dimAccount;
+# strParent = 'Orphan';
+# strChild = vAccount;
+
+# IF (strChild @<> '');
+#    #>>> IF Element Does not exists, add it under the parent and log.
+#    IF (DIMIX(dimRef, strChild) = 0);
+#        DIMENSIONELEMENTINSERT(dimRef, '', strChild, 'N');
+#         IF(DIMIX(dimRef, strParent) = 0);
+#            DIMENSIONELEMENTINSERT(dimRef, '', strParent, 'C');
+#        ENDIF;
+#        DIMENSIONELEMENTCOMPONENTADD(dimRef, strParent, strChild, 1);
+#    ENDIF;
+# ENDIF;
+
+# #========================
+# #    Company
+# #========================
+
+# dimRef = dimCompany;
+# strParent = 'Orphan';
+# strChild = vCompany;
+
+# IF (strChild @<> '');
+#    #>>> IF Element Does not exists, add it under the parent and log.
+#    IF (DIMIX(dimRef, strChild) = 0);
+#        DIMENSIONELEMENTINSERT(dimRef, '', strChild, 'N');
+#         IF(DIMIX(dimRef, strParent) = 0);
+#            DIMENSIONELEMENTINSERT(dimRef, '', strParent, 'C');
+#        ENDIF;
+#        DIMENSIONELEMENTCOMPONENTADD(dimRef, strParent, strChild, 1);
+#    ENDIF;
+# ENDIF;
+ 
+# #========================
+# #    Analysis
+# #========================
+
+# dimRef = dimAnalysis;
+# strParent = 'Orphan';
+# strChild = vAnalysis;
+
+# IF (strChild @<> '');
+#    #>>> IF Element Does not exists, add it under the parent and log.
+#    IF (DIMIX(dimRef, strChild) = 0);
+#        DIMENSIONELEMENTINSERT(dimRef, '', strChild, 'N');
+#        IF(DIMIX(dimRef, strParent) = 0);
+#            DIMENSIONELEMENTINSERT(dimRef, '', strParent, 'C');
+#        ENDIF;
+#        DIMENSIONELEMENTCOMPONENTADD(dimRef, strParent, strChild, 1);
+#    ENDIF;
+# ENDIF;
+
+# #========================
+# #    Ship
+# #========================
+
+# dimRef = dimShip;
+# strParent = 'Orphan';
+# strChild = vShip;
+
+# IF (strChild @<> '');
+#    #>>> IF Element Does not exists, add it under the parent and log.
+#    IF (DIMIX(dimRef, strChild) = 0);
+#        DIMENSIONELEMENTINSERT(dimRef, '', strChild, 'N');
+#        IF(DIMIX(dimRef, strParent) = 0);
+#            DIMENSIONELEMENTINSERT(dimRef, '', strParent, 'C');
+#        ENDIF;
+#        DIMENSIONELEMENTCOMPONENTADD(dimRef, strParent, strChild, 1);
+#    ENDIF;
+# ENDIF;
+
+# #========================
+# #    Center
+# #========================
+
+# dimRef = dimCenter;
+# strParent = 'Orphan';
+# strChild = vCenter;
+
+# IF (strChild @<> '');
+#    #>>> IF Element Does not exists, add it under the parent and log.
+#    IF (DIMIX(dimRef, strChild) = 0);
+#        DIMENSIONELEMENTINSERT(dimRef, '', strChild, 'N');
+#         IF(DIMIX(dimRef, strParent) = 0);
+#            DIMENSIONELEMENTINSERT(dimRef, '', strParent, 'C');
+#        ENDIF;
+#        DIMENSIONELEMENTCOMPONENTADD(dimRef, strParent, strChild, 1);
+#    ENDIF;
+# ENDIF;
+#endregion
+#region Data
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+ASCIIOutput('oracle_test_file1.csv', vCompany, vShip, vShip_Desc, vCenter, vAccount, vAccount_Desc, vAnalysis, vAnalysis_Desc, vYear, vMonth, vPeriod, NumberToString(vValue));
+
+# IF (DIMIX ('cccdCenter',vCenter) = 0);
+#   ITEMSKIP;
+# ENDIF;
+
+# IF (ELISANC ('cccdAccount', 'Stats', vAccount) <> 0);
+#   ITEMSKIP;
+# ENDIF;
+
+
+# #IF (vAnalysis@='7645');
+# #  ITEMSKIP;
+# #ENDIF;
+
+# #Set Book Based on Company (R12 September 2015 Change)
+# IF (vCompany @= '191');
+#   strBook = strBookCompany191;
+# ELSEIF (vCompany @= '231');
+#   strBook = strBookCompany231;
+# ELSEIF (vCompany @= '232');
+#   strBook = strBookCompany232;
+# ELSEIF (vCompany @= '236');
+#   strBook = strBookCompany236;
+# ELSE;
+#   strBook = strBookOriginal;
+# ENDIF;
+
+
+# IF (ELISANC ('cccdAccount', 'Revenue', vAccount) = 1  % ELISANC ('cccdAccount', 'Other Income (Expense)', vAccount) = 1);
+#   numMultiplier=  -1;
+# ELSE;
+#   numMultiplier= 1;
+# ENDIF;
+
+# #=====================================================================================
+# # >>>  LOAD DATA
+# #=====================================================================================
+# IF ( vYear @= strYear & vMonth @= strPeriod);
+# 	CELLPUTN (vValue*numMultiplier, strFinCube, strBook,vCenter, vAnalysis, vShip, strScenario, vAccount, vYear, vMonth);
+# ENDIF;
+
+
+#endregion
+#region Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+# #CUBESETLOGCHANGES  ( strFinCube , 1 ) ;
+
+# EXECUTEPROCESS ( 'DIM - Set Subset Aliases' );
+#endregion

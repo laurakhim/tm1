@@ -1,0 +1,35 @@
+#region Prolog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+#  delete book 'TEST' after
+pLogoutput = 0;
+pStrictErrorHandling = 1;
+pSubN = 0;
+
+strControlCube = '}cccdControls';
+pCube = 'cccdFinance';
+pFilter = 'cccdYear� 2023 + 2024 & cccdScenario� Actuals';
+pFilePath = CELLGETS (strControlCube, 'Value', 'Export_Import Path');
+pFileName = 'cccdFinance_Actuals_export.txt';
+
+    ExecuteProcess( '}bedrock.cube.data.export', 'pLogoutput', pLogoutput,
+      'pStrictErrorHandling', pStrictErrorHandling,
+    	'pCube', pCube, 'pView', '', 'pFilter', pFilter,
+    	'pFilterParallel', '', 'pParallelThreads', 0,
+    	'pDimDelim', '&', 'pEleStartDelim', '�', 'pEleDelim', '+',
+    	'pSuppressZero', 1, 'pSuppressConsol', 1, 'pSuppressRules', 1, 'pSuppressConsolStrings', 1,
+    	'pZeroSource', 0, 'pCubeLogging', 2, 'pTemp', 1,
+    	'pFilePath', '', 'pFileName', pFileName,
+    	'pDelim', ',', 'pQuote', '"', 'pTitleRecord', 1, 'pSandbox', '', 'pSubN', pSubN
+	);
+
+
+
+#endregion
+#region Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#endregion

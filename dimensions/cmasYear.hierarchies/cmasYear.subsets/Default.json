@@ -1,5 +1,0 @@
-{
-	"@type":"Subset",
-	"Name":"Default",
-	"Expression":"{TM1SORT( { EXCEPT( {TM1SUBSETALL( [cmasYear] )}, { [cmasYear].[Total Year] }) }, DESC)}"
-}

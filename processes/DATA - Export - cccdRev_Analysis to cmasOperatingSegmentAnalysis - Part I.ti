@@ -1,0 +1,424 @@
+#region Prolog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+strRevAnalysisCube= 'cccdRev_Analysis';
+strRevInfoCube = 'cccdRev_Info';
+strFxRatesCube = '}cccdFxRates';
+strControlCube = '}cccdControls';
+
+numHeaderFlag = 0;
+ 
+#====================================================
+#>>> Logging Information
+#====================================================
+ 
+#strLogPath = CELLGETS (strControlCube, 'Value', 'Export_Import Path');
+
+#strLog = strLogPath | 'DATA - Export - cccdRev_Analyis to cmasOperatingSegmentAnalysis.log';
+ 
+#strExportFile = strLogPath | 'TM1 export from cccdRev_Analysis to cmasOperatingSegmentAnalysis.csv';
+
+#added 01-22-26
+#strExportFileFolder = '/model_upload/' ;
+strExportFileName = 'TM1 export from cccdRev_Analysis to cmasOperatingSegmentAnalysis.csv';
+
+#====================================================
+#>>> Source View
+#====================================================
+ 
+strCube = strRevAnalysisCube;
+strView = 'zzExportforCMAS';
+strSub = strView;
+ 
+IF ( VIEWEXISTS ( strCube, strView) =1);
+     VIEWDESTROY ( strCube, strView);
+ENDIF;
+ 
+VIEWCREATE ( strCube, strView);
+ 
+
+#------------------------------------------------------------------
+#Scenario
+#------------------------------------------------------------------
+strDim = 'cccdScenario';
+strScenario= pScenario;
+ 
+IF ( SUBSETEXISTS ( strDim, strSub) = 1);
+     SUBSETDESTROY ( strDim, strSub);
+ENDIF;
+ 
+SUBSETCREATE ( strDim, strSub);
+SUBSETELEMENTINSERT ( strDim, strSub, strScenario, 1);
+ 
+VIEWSUBSETASSIGN ( strCube, strView, strDim, strSub);
+
+
+#------------------------------------------------------------------
+#Currency
+#------------------------------------------------------------------
+strDim = 'cccdCurrency';
+strCurr1 = 'Total USD';
+strCurr2 = 'USD';
+strCurr3 = 'GBP';
+strCurr4 = 'EUR';
+strCurr5 = 'AUD';
+ 
+IF ( SUBSETEXISTS ( strDim, strSub) = 1);
+     SUBSETDESTROY ( strDim, strSub);
+ENDIF;
+ 
+SUBSETCREATE ( strDim, strSub);
+SUBSETELEMENTINSERT ( strDim, strSub, strCurr1, 1);
+SUBSETELEMENTINSERT ( strDim, strSub, strCurr2, 1);
+SUBSETELEMENTINSERT ( strDim, strSub, strCurr3, 1);
+SUBSETELEMENTINSERT ( strDim, strSub, strCurr4, 1);
+SUBSETELEMENTINSERT ( strDim, strSub, strCurr5, 1);
+ 
+VIEWSUBSETASSIGN ( strCube, strView, strDim, strSub);
+
+
+#------------------------------------------------------------------
+#Operating Days
+#------------------------------------------------------------------
+strDim ='cccdRev_Operating_Days';
+strElem = 'ALL Operating Days';
+
+IF ( SUBSETEXISTS ( strDim, strSub) =0);
+     SUBSETCREATE ( strDim, strSub);
+ENDIF;
+
+SUBSETDELETEALLELEMENTS ( strDim, strSub);
+
+intLOOP = DIMSIZ ( strDim);
+intCtr = 1;
+
+WHILE ( intCtr <= intLoop);
+      strChild = DIMNM ( strDim, intCtr);
+
+      IF ( ELISANC ( strDim, strElem, strChild) =1);
+              SUBSETELEMENTINSERT ( strDim, strSub, strChild, 1);
+      ENDIF;
+
+intCtr = intCtr +1;
+END;
+
+VIEWSUBSETASSIGN ( strCube, strView, strDim, strSub);
+
+
+#------------------------------------------------------------------
+#Rev Itinerary
+#------------------------------------------------------------------
+strDim ='cccdRev_Itinerary';
+strElem = 'All Itineraries';
+
+IF ( SUBSETEXISTS ( strDim, strSub) =0);
+     SUBSETCREATE ( strDim, strSub);
+ENDIF;
+
+SUBSETDELETEALLELEMENTS ( strDim, strSub);
+
+intLOOP = DIMSIZ ( strDim);
+intCtr = 1;
+
+WHILE ( intCtr <= intLoop);
+      strChild = DIMNM ( strDim, intCtr);
+
+      IF ( ELISANC ( strDim, strElem, strChild) =1);
+              SUBSETELEMENTINSERT ( strDim, strSub, strChild, 1);
+      ENDIF;
+
+intCtr = intCtr +1;
+END;
+
+              SUBSETELEMENTINSERT ( strDim, strSub, 'No Rev_Itinerary', 1);
+
+VIEWSUBSETASSIGN ( strCube, strView, strDim, strSub);
+
+
+#------------------------------------------------------------------
+#Port of Departure
+#------------------------------------------------------------------
+strDim ='cccdRev_PortOfDep';
+strElem = 'All Ports';
+
+IF ( SUBSETEXISTS ( strDim, strSub) =0);
+     SUBSETCREATE ( strDim, strSub);
+ENDIF;
+
+SUBSETDELETEALLELEMENTS ( strDim, strSub);
+
+intLOOP = DIMSIZ ( strDim);
+intCtr = 1;
+
+WHILE ( intCtr <= intLoop);
+      strChild = DIMNM ( strDim, intCtr);
+
+      IF ( ELISANC ( strDim, strElem, strChild) =1);
+              SUBSETELEMENTINSERT ( strDim, strSub, strChild, 1);
+      ENDIF;
+
+intCtr = intCtr +1;
+END;
+
+              SUBSETELEMENTINSERT ( strDim, strSub, 'No Rev_PortOfDep', 1);
+
+VIEWSUBSETASSIGN ( strCube, strView, strDim, strSub);
+
+
+#------------------------------------------------------------------
+#Charter
+#------------------------------------------------------------------
+strDim ='cccdRev_Charter';
+strElem = 'All Charters';
+
+IF ( SUBSETEXISTS ( strDim, strSub) =0);
+     SUBSETCREATE ( strDim, strSub);
+ENDIF;
+
+SUBSETDELETEALLELEMENTS ( strDim, strSub);
+
+intLOOP = DIMSIZ ( strDim);
+intCtr = 1;
+
+WHILE ( intCtr <= intLoop);
+      strChild = DIMNM ( strDim, intCtr);
+
+      IF ( ELISANC ( strDim, strElem, strChild) =1);
+              SUBSETELEMENTINSERT ( strDim, strSub, strChild, 1);
+      ENDIF;
+
+intCtr = intCtr +1;
+END;
+
+              SUBSETELEMENTINSERT ( strDim, strSub, 'No Charter', 1);
+
+VIEWSUBSETASSIGN ( strCube, strView, strDim, strSub);
+
+
+#------------------------------------------------------------------
+#Ship
+#------------------------------------------------------------------
+strDim ='cccdShip';
+strElem = 'All Locs';
+
+IF ( SUBSETEXISTS ( strDim, strSub) =0);
+     SUBSETCREATE ( strDim, strSub);
+ENDIF;
+
+SUBSETDELETEALLELEMENTS ( strDim, strSub);
+
+intLOOP = DIMSIZ ( strDim);
+intCtr = 1;
+
+WHILE ( intCtr <= intLoop);
+      strChild = DIMNM ( strDim, intCtr);
+
+      IF ( ELISANC ( strDim, strElem, strChild) =1);
+              SUBSETELEMENTINSERT ( strDim, strSub, strChild, 1);
+      ENDIF;
+
+intCtr = intCtr +1;
+END;
+
+VIEWSUBSETASSIGN ( strCube, strView, strDim, strSub);
+
+
+#------------------------------------------------------------------
+#Rev Game
+#------------------------------------------------------------------
+strDim ='cccdRev_Game';
+strElem = 'Total Games';
+
+IF ( SUBSETEXISTS ( strDim, strSub) =0);
+     SUBSETCREATE ( strDim, strSub);
+ENDIF;
+
+SUBSETDELETEALLELEMENTS ( strDim, strSub);
+
+intLOOP = DIMSIZ ( strDim);
+intCtr = 1;
+
+WHILE ( intCtr <= intLoop);
+      strChild = DIMNM ( strDim, intCtr);
+
+      IF ( ELISANC ( strDim, strElem, strChild) =1);
+              SUBSETELEMENTINSERT ( strDim, strSub, strChild, 1);
+      ENDIF;
+
+intCtr = intCtr +1;
+END;
+
+VIEWSUBSETASSIGN ( strCube, strView, strDim, strSub);
+
+
+#------------------------------------------------------------------
+#Rev Index
+#------------------------------------------------------------------
+strDim ='cccdRev_Index';
+strElem = 'Total Items';
+
+IF ( SUBSETEXISTS ( strDim, strSub) =0);
+     SUBSETCREATE ( strDim, strSub);
+ENDIF;
+
+SUBSETDELETEALLELEMENTS ( strDim, strSub);
+
+intLOOP = DIMSIZ ( strDim);
+intCtr = 1;
+
+WHILE ( intCtr <= intLoop);
+      strChild = DIMNM ( strDim, intCtr);
+
+      IF ( ELISANC ( strDim, strElem, strChild) =1);
+              SUBSETELEMENTINSERT ( strDim, strSub, strChild, 1);
+      ENDIF;
+
+intCtr = intCtr +1;
+END;
+
+              SUBSETELEMENTINSERT ( strDim, strSub, 'No Rev_Index', 1);
+
+VIEWSUBSETASSIGN ( strCube, strView, strDim, strSub);
+
+ 
+#------------------------------------------------------------------
+#Year
+#------------------------------------------------------------------
+strDim = 'cccdYear';
+strYear = pYear;
+ 
+IF ( SUBSETEXISTS ( strDim, strSub) = 1);
+     SUBSETDESTROY ( strDim, strSub);
+ENDIF;
+ 
+SUBSETCREATE ( strDim, strSub);
+SUBSETELEMENTINSERT ( strDim, strSub, strYear, 1);
+ 
+VIEWSUBSETASSIGN ( strCube, strView, strDim, strSub);
+
+#------------------------------------------------------------------
+#Period
+#------------------------------------------------------------------
+strDim = 'cccdPeriod';
+
+strPeriod1 = 'Dec';
+strPeriod2 = 'Jan';
+strPeriod3 = 'Feb';
+strPeriod4 = 'Mar';
+strPeriod5 = 'Apr';
+strPeriod6 = 'May';
+strPeriod7 = 'Jun';
+strPeriod8 = 'Jul';
+strPeriod9 = 'Aug';
+strPeriod10 = 'Sep';
+strPeriod11 = 'Oct';
+strPeriod12 = 'Nov';
+ 
+IF ( SUBSETEXISTS ( strDim, strSub) = 1);
+     SUBSETDESTROY ( strDim, strSub);
+ENDIF;
+ 
+SUBSETCREATE ( strDim, strSub);
+SUBSETELEMENTINSERT ( strDim, strSub, strPeriod1, 1);
+SUBSETELEMENTINSERT ( strDim, strSub, strPeriod2, 1);
+SUBSETELEMENTINSERT ( strDim, strSub, strPeriod3, 1);
+SUBSETELEMENTINSERT ( strDim, strSub, strPeriod4, 1);
+SUBSETELEMENTINSERT ( strDim, strSub, strPeriod5, 1);
+SUBSETELEMENTINSERT ( strDim, strSub, strPeriod6, 1);
+SUBSETELEMENTINSERT ( strDim, strSub, strPeriod7, 1);
+SUBSETELEMENTINSERT ( strDim, strSub, strPeriod8, 1);
+SUBSETELEMENTINSERT ( strDim, strSub, strPeriod9, 1);
+SUBSETELEMENTINSERT ( strDim, strSub, strPeriod10, 1);
+SUBSETELEMENTINSERT ( strDim, strSub, strPeriod11, 1);
+SUBSETELEMENTINSERT ( strDim, strSub, strPeriod12, 1);
+ 
+VIEWSUBSETASSIGN ( strCube, strView, strDim, strSub);
+
+#------------------------------------------------------------------
+#Measures
+#------------------------------------------------------------------
+strDim = 'cccdRev_Analysis_Msr';
+
+strMsr1 = 'PCD';
+strMsr2 = 'ALBD';
+strMsr3 = 'Pax Count';
+strMsr4 = 'Operating Days';
+strMsr5 = 'Win';
+strMsr6 = 'Coin In';
+strMsr7 = 'Drop';
+ 
+IF ( SUBSETEXISTS ( strDim, strSub) = 1);
+     SUBSETDESTROY ( strDim, strSub);
+ENDIF;
+ 
+SUBSETCREATE ( strDim, strSub);
+SUBSETELEMENTINSERT ( strDim, strSub, strMsr1, 1);
+SUBSETELEMENTINSERT ( strDim, strSub, strMsr2, 1);
+SUBSETELEMENTINSERT ( strDim, strSub, strMsr3, 1);
+SUBSETELEMENTINSERT ( strDim, strSub, strMsr4, 1);
+SUBSETELEMENTINSERT ( strDim, strSub, strMsr5, 1);
+SUBSETELEMENTINSERT ( strDim, strSub, strMsr6, 1);
+SUBSETELEMENTINSERT ( strDim, strSub, strMsr7, 1);
+
+VIEWSUBSETASSIGN ( strCube, strView, strDim, strSub);
+
+ViewExtractSkipCalcsSet (strCube, strView, 1);
+ViewExtractSkipZeroesSet (strCube, strView, 1);
+ViewExtractSkipRuleValuesSet (strCube, strView, 0);
+
+DatasourceCubeview= strView;
+
+#endregion
+#region Metadata
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion
+#region Data
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+IF(numHeaderFlag = 0);
+
+        ASCIIOUTPUT( strExportFileName , 'Scenario','Currency','Operating Days', 'Itinerary', 'Port of Departure', 'Voyage Type', 'Ship', 'Game', 'Rev Index
+', 'Year', 'Month', 'Measure', 'Value', 'Fiscal Segment ID', 'Budget Multiplier', 'CCCD Voyage ID', 'OPCO Voyage ID');
+        numHeaderFlag = 1;
+ENDIF;
+
+strBudget = pScenario;
+
+#Pull FX Rate
+ numFxRate = CELLGETN(strFxRatesCube,vScenario, vYear, vCurrency, 'Rate');
+
+#Pull data from info cube
+
+  strOPCOVoyageID = CELLGETS(strRevInfoCube, vScenario, vYear, vShip, vRev_Index, 'OPCO Voyage ID');
+  strCCCDVoyageID = CELLGETS(strRevInfoCube, vScenario, vYear, vShip, vRev_Index, 'CCCD Voyage ID');
+
+#Create Fin Segment field
+  strFiscalSegmentID = vShip | vYear | vPeriod | vRev_Index;
+
+#Modfiy Currency
+IF(vCurrency @='Total USD');
+     IF(CELLGETS(strRevInfoCube, vScenario, vYear, vShip, vRev_Index, 'Currency')@='Total USD');
+          strCurrency = 'USD';
+     ELSE;
+          ITEMSKIP;
+     ENDIF;
+ELSE;
+     strCurrency = vCurrency;
+ENDIF;
+
+#Write a record to an ASCII file
+
+ASCIIOUTPUT( strExportFileName , strBudget, strCurrency, vRev_Operating_Days, vRev_Itinerary, vRev_PortOfDep, vRev_Charter, vShip, vRev_Game, vRev_Index, 
+            vYear, vPeriod, vRev_Analysis_Msr, STR(vValue, 20, 2), strFiscalSegmentID, STR(numFxRate,20,10), strCCCDVoyageID, strOPCOVoyageID);
+
+#endregion
+#region Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+EXECUTEPROCESS ( 'DATA - Export - cccdRev_Analysis to cmasOperatingSegmentAnalysis - Part II' , 'pYear' , pYear , 'pScen' , pScenario );
+#endregion

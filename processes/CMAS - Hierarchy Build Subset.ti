@@ -1,0 +1,48 @@
+#region Prolog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+EXECUTEPROCESS ( 'CMAS - Remove Childern', 'pDimName', 'cmasRevenueType');
+
+
+#=======================
+# Build Subset To Use in Hierarchy Build
+#=======================
+
+strDim = 'cmasRevenueType';
+strSub = 'zzRevTypeHierarchy';
+
+IF ( SUBSETEXISTS ( strDim, strSub) =0);
+     SUBSETCREATE ( strDim, strSub);
+ENDIF;
+
+
+SUBSETDELETEALLELEMENTS ( strDim, strSub);
+#endregion
+#region Metadata
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+#IF ( ELISANC ( strDim, pRoot, cmasRevenueType) =1 & DTYPE ( strDim, cmasRevenueType) @='N');
+#      SUBSETELEMENTINSERT ( strDim, strSub, cmasRevenueType, 1);
+#ENDIF;
+
+
+IF ( DTYPE ( strDim, cmasRevenueType) @='N');
+      SUBSETELEMENTINSERT ( strDim, strSub, cmasRevenueType, 1);
+ENDIF;
+     
+#endregion
+#region Data
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion
+#region Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+EXECUTEPROCESS ( 'CMAS - Hierarchy Create Based on Root');
+#EXECUTEPROCESS ( 'CMAS - Hierarchy Create Based on Root', 'pRoot', '');
+#endregion

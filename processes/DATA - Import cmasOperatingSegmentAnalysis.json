@@ -1,0 +1,13 @@
+{
+	"@type":"Process",
+	"Name":"DATA - Import cmasOperatingSegmentAnalysis",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"DATA - Import cmasOperatingSegmentAnalysis.ti",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":[],
+	"Variables":[],
+	"UID": "176703196400017"
+}

@@ -1,0 +1,26 @@
+#region Prolog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+EXECUTEPROCESS ( 'ADMIN - Update YearPeriod Subsets');
+EXECUTEPROCESS ('DATA - Load Oracle Financial Actuals to Book Original' );
+EXECUTEPROCESS ('DATA - Load Oracle Financial Actuals to Book COS_AID_IBC_GL' );
+
+#endregion
+#region Metadata
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#endregion
+#region Data
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+
+#endregion
+#region Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#endregion

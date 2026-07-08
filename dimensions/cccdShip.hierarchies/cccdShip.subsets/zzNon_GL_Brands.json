@@ -1,5 +1,0 @@
-{
-	"@type":"Subset",
-	"Name":"zzNon_GL_Brands",
-	"Expression":"{TM1SORT( {TM1FILTERBYLEVEL( {TM1DRILLDOWNMEMBER( {TM1FILTERBYPATTERN( {TM1SUBSETALL( [cccdShip] )}, \"Non-G/L Brands\")}, ALL, RECURSIVE )}, 0)}, ASC)}"
-}

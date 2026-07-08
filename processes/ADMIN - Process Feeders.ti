@@ -1,0 +1,19 @@
+#region Prolog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#CubeProcessFeeders('cmasOperatingSegmentInfo');
+#CubeProcessFeeders('cmasOperatingSegmentAnalysis');
+
+#CubeProcessFeeders('rf_Rev_Ship_Info');
+CubeProcessFeeders('cccdRev_info');
+CubeProcessFeeders('cccdRev_Info_FinPeriod');
+CubeProcessFeeders('cccdRev_Info_Time');
+#CubeProcessFeeders('cccdRev_Analysis');
+
+
+#endregion
+#region Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion

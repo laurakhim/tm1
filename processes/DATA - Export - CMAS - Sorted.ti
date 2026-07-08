@@ -1,0 +1,192 @@
+#region Prolog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+## The upload tool requires the file format to be :  columns separated by commas, no extra spaces in the numbers column 
+
+# No quote character
+DataSourceASCIIQuoteCharacter = '';
+
+strRevAnalysisCube= 'cccdRev_Analysis';
+strRevInfoCube = 'cccdRev_Info';
+strFxRatesCube = '}cccdFxRates';
+strControlCube = '}cccdControls';
+strScenario= pScenario;
+strYear = pYear;
+numHeaderFlag = 0;
+dimFinPeriods = 'cccdFinPeriods';
+strRevInfoFinPeriodCube = 'cccdRev_Info_FinPeriod';
+ 
+#====================================================
+#>>> Logging Information
+#====================================================
+ 
+#strLogPath =  '\\ccluattm1paw\pa_usercontent\' ;
+ 
+#strExportFile = strLogPath | 'TM1 export to CMAS Sorted.csv';
+#strExportFileOPCO = strLogPath | 'TM1 export to CMAS Blank OPCO.csv';
+
+strExportFile = 'TM1 export to CMAS Sorted.csv';
+strExportFileOPCO =  'TM1 export to CMAS Blank OPCO.csv';
+
+#====================================================
+#>>> Source View
+#====================================================
+ 
+strCube = strRevAnalysisCube;
+strView = 'zzExportCMASsorted';
+
+IF ( VIEWEXISTS ( strCube, strView) =1);
+     VIEWDESTROY ( strCube, strView);
+ENDIF;
+
+strViewMDX = 'SELECT NON EMPTY 
+    {[cccdYear].[cccdYear].[' | strYear | ']} 
+    ON 0, NON EMPTY 
+    {ORDER(TM1FILTERBYLEVEL(TM1SUBSETALL([cccdShip].[cccdShip]), 0), [cccdShip].[cccdShip].CURRENTMEMBER.Name, BASC)} *
+#    {ORDER(TM1FILTERBYLEVEL(TM1SUBSETALL([cccdRev_Index].[cccdRev_Index]), 0), [cccdRev_Index].[cccdRev_Index].CURRENTMEMBER.Name, BASC)} *
+    {ORDER(TM1FILTERBYLEVEL(TM1SUBSETALL([cccdPeriod].[cccdPeriod]) , 0) , [cccdPeriod].[cccdPeriod].CURRENTMEMBER.Name , BASC)} *
+    {ORDER(TM1FILTERBYLEVEL(TM1SUBSETALL([cccdRev_Index].[cccdRev_Index]) , 0) , VAL([cccdRev_Index].[cccdRev_Index].CURRENTMEMBER.PROPERTIES("NumForSort")) , BASC)} *
+    {TM1FILTERBYLEVEL(TM1SUBSETALL([cccdRev_Analysis_Msr].[cccdRev_Analysis_Msr]), 0)} *
+    {TM1FILTERBYLEVEL(TM1SUBSETALL([cccdRev_Game].[cccdRev_Game]), 0)} *
+    {TM1FILTERBYLEVEL(TM1SUBSETALL([cccdRev_Charter].[cccdRev_Charter]), 0)} *
+    {TM1FILTERBYLEVEL(TM1SUBSETALL([cccdRev_PortOfDep].[cccdRev_PortOfDep]), 0)} *
+    {TM1FILTERBYLEVEL(TM1SUBSETALL([cccdRev_Itinerary].[cccdRev_Itinerary]), 0)} *
+    {TM1FILTERBYLEVEL(TM1SUBSETALL([cccdRev_Operating_Days].[cccdRev_Operating_Days]), 0)} *
+    EXCEPT(TM1FILTERBYLEVEL(TM1SUBSETALL([cccdCurrency].[cccdCurrency]), 0), {[cccdCurrency].[cccdCurrency].[Total USD]})
+   ON 1 
+FROM [cccdRev_Analysis] 
+WHERE ([cccdScenario].[cccdScenario].[' | strScenario | '])';
+
+ViewCreateByMDX(strCube, strView, strViewMDX );
+
+DatasourceCubeview= strView;
+
+#processbreak;
+
+#endregion
+#region Metadata
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion
+#region Data
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+IF(numHeaderFlag = 0);
+    
+        ASCIIOUTPUT(strExportFile, 'Scenario','Currency','Operating Days', 'Itinerary', 'Port of Departure', 'Voyage Type', 'Ship', 'Game', 'Rev Index
+', 'Year', 'Month',  'Measure', 'Value', 'Fiscal Segment ID', 'Budget Multiplier', 'CCCD Voyage ID', 'OPCO Voyage ID', 'Start Date', 'End Date');
+      
+       ASCIIOUTPUT(strExportFileOPCO, 'Scenario','Currency','Operating Days', 'Itinerary', 'Port of Departure', 'Voyage Type', 'Ship', 'Game', 'Rev Index
+', 'Year', 'Month',  'Measure', 'Value', 'Fiscal Segment ID', 'Budget Multiplier', 'CCCD Voyage ID', 'OPCO Voyage ID', 'Start Date', 'End Date');
+    
+       numHeaderFlag = 1;
+ENDIF;
+
+strBudget = 'Budget';
+
+#Pull FX Rate
+ numFxRate = CELLGETN(strFxRatesCube,vScenario, vYear, vCurrency, 'Rate');
+
+i = 1;
+numDimSize = DIMSIZ(dimFinPeriods);
+WHILE (i <= numDimSize); 
+    strFinPeriod = DIMNM( dimFinPeriods, i );
+
+#    IF ( vShip @<> '251'  );
+#       ITEMSKIP;
+#    ENDIF;
+    
+    IF (CELLGETS(strRevInfoFinPeriodCube, vScenario, vYear, strFinPeriod, vShip, vRev_Index, 'Year' ) @= vYear &
+       CELLGETS(strRevInfoFinPeriodCube, vScenario, vYear, strFinPeriod, vShip, vRev_Index, 'Period' ) @= vPeriod);
+          numStartDate = CELLGETN(strRevInfoFinPeriodCube, vScenario, vYear, strFinPeriod, vShip, vRev_Index, 'Start Date');
+          numEndDate = CELLGETN(strRevInfoFinPeriodCube, vScenario, vYear, strFinPeriod, vShip, vRev_Index, 'End Date');
+
+        #Pull data from info cube
+ 
+          strCCCDVoyageID = CELLGETS(strRevInfoCube, vScenario, vYear, vShip, vRev_Index, 'CCCD Voyage ID');
+
+          strOPCOVoyageID = CELLGETS(strRevInfoCube, vScenario, vYear, vShip, vRev_Index, 'OPCO Voyage ID');
+        
+        # WGA 12/19/25 Convert OPCO Voyage ID from brands to ship id + operating days + mm + dd + yy for CCL
+        
+        IF ( ELISANC ( 'cccdShip' , 'CCL' , vShip ) <> 0  ) ;
+            
+            firstSlash = Scan ( '/' , strOPCOVoyageID) ;
+            remainingText = SubSt( strOPCOVoyageID , firstSlash + 1, Long ( strOPCOVoyageID ) ) ;
+            secondSlashRelative = Scan ( '/' , remainingText) ;
+            secondSlash = firstSlash + secondSlashRelative ;
+    
+            sMonth = Subst ( strOPCOVoyageID , firstSlash -2 , 2 ) ;
+            sDay = Subst ( strOPCOVoyageID , secondSlash -2 , 2 ) ;
+            sYear = Subst ( strOPCOVoyageID , secondSlash + 3, 2) ;
+    
+            #Add 0 prefix to operating days less than 10
+            sOpDays = IF ( firstSlash = 6 , '0' | subst ( strOPCOVoyageID , 3, 1 ) , subst ( strOPCOVoyageID , 3, 2 )  )  ;
+            
+            strOPCOVoyageID = Subst ( strOPCOVoyageID , 1 , 2 ) | sOpDays | sMonth | sDay | sYear ;
+    
+         else;
+            
+            strOPCOVoyageID  = strOPCOVoyageID ;
+        
+        ENDIF;
+        
+        #Create Fin Segment field
+          strFiscalSegmentID = vShip | vYear | vPeriod | vRev_Index;
+        
+        #Modfiy Currency
+         IF(vCurrency @='Total USD');
+           IF(CELLGETS(strRevInfoCube, vScenario, vYear, vShip, vRev_Index, 'Currency')@='Total USD');
+              strCurrency = 'USD';
+           ELSE;
+              ITEMSKIP;
+           ENDIF;
+         ELSE;
+           strCurrency = vCurrency;
+         ENDIF;
+
+        IF( vShip @= '217' % vShip @= '218' ) ;
+            xShip = 'X' | vShip;
+            xstrFiscalSegmentID = 'X' | strFiscalSegmentID ;
+            xstrCCCDVoyageID = 'X' | strCCCDVoyageID ;
+        ELSE;
+            xShip = vShip;
+            xstrFiscalSegmentID = strFiscalSegmentID ;
+            xstrCCCDVoyageID = strCCCDVoyageID ;
+        ENDIF;
+
+
+        ###  10/29/25 WG  Uri says will not load budget $ to CMAS
+        IF ( vRev_Analysis_Msr @= 'WIN' %  vRev_Analysis_Msr @= 'Drop' % vRev_Analysis_Msr @= 'Coin In') ;
+            ItemSkip;
+        ENDIF;
+
+        
+                  ASCIIOUTPUT(strExportFile, strBudget, strCurrency, vRev_Operating_Days, vRev_Itinerary, vRev_PortOfDep, vRev_Charter, xShip, vRev_Game, vRev_Index, 
+        vYear, vPeriod, vRev_Analysis_Msr, 
+                                  NumberToString(vValue), xstrFiscalSegmentID, NumberToString(numFxRate), xstrCCCDVoyageID, strOPCOVoyageID, NumberToString(numStartDate), NumberToString(
+        numEndDate));
+
+        IF( strOPCOVoyageID @= '' & vRev_Analysis_Msr @= 'Operating Days') ;
+
+                  ASCIIOUTPUT(strExportFileOPCO, strBudget, strCurrency, vRev_Operating_Days, vRev_Itinerary, vRev_PortOfDep, vRev_Charter, xShip, vRev_Game, vRev_Index, 
+        vYear, vPeriod, vRev_Analysis_Msr, 
+                                  NumberToString(vValue), xstrFiscalSegmentID, NumberToString(numFxRate), xstrCCCDVoyageID, strOPCOVoyageID, NumberToString(numStartDate), NumberToString(
+        numEndDate));
+
+        ENDIF;
+        
+    ENDIF; 
+    i = i+ 1;
+END;
+
+
+
+#endregion
+#region Epilog
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion

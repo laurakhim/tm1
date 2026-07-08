@@ -1,5 +1,0 @@
-{
-	"@type":"Subset",
-	"Name":"Default",
-	"Expression":"{[cccdVoyage1].[cccdVoyage1].MEMBERS}"
-}

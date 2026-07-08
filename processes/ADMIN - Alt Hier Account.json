@@ -1,0 +1,51 @@
+{
+	"@type":"Process",
+	"Name":"ADMIN - Alt Hier Account",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"ADMIN - Alt Hier Account.ti",
+	"DataSource":
+	{
+		"Type":"ASCII",
+		"dataSourceNameForServer":"//cclprdtm1pa/tm1/tm1server/Upload/cccdAccount_AltHier.txt",
+		"dataSourceNameForClient":"\\\\cclprdtm1pa\\tm1\\tm1server\\Upload\\cccdAccount_AltHier.txt",
+		"asciiHeaderRecords":1,
+		"asciiQuoteCharacter":"\"",
+		"asciiDecimalSeparator":".",
+		"asciiThousandSeparator":",",
+		"asciiDelimiterType":"Character",
+		"asciiDelimiterChar":"\t"
+	},
+	"Parameters":[],
+	"Variables":
+	[
+		{
+			"Name":"ChildType",
+			"Type":"String",
+			"Position":1,
+			"StartByte":0,
+			"EndByte":0
+		},
+		{
+			"Name":"Child",
+			"Type":"String",
+			"Position":2,
+			"StartByte":0,
+			"EndByte":0
+		},
+		{
+			"Name":"Parent",
+			"Type":"String",
+			"Position":3,
+			"StartByte":0,
+			"EndByte":0
+		},
+		{
+			"Name":"Weight",
+			"Type":"Numeric",
+			"Position":4,
+			"StartByte":0,
+			"EndByte":0
+		}
+	],
+	"UID": "17670319420004"
+}
